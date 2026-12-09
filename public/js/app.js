@@ -154,8 +154,8 @@ async function getBooksList() {
             category: b.category_id || b.categoryId || (b.category ? b.category.slug : null) || b.category || localBook?.category || 'all',
             readTime: b.read_time || b.readTime || localBook?.readTime || '180 phút',
             audioDuration: b.audio_duration || b.audioDuration || localBook?.audioDuration || '4 giờ',
-            coverImage: b.cover_image || b.coverImage || localBook?.coverImage || `assets/covers/${b.slug || b.id || 'suy-tuong'}.svg`,
-            fallbackCover: b.fallback_cover || b.fallbackCover || localBook?.fallbackCover || `assets/covers/${b.slug || b.id || 'suy-tuong'}.svg`,
+            coverImage: b.cover_image || b.coverImage || localBook?.coverImage || `/assets/covers/${b.slug || b.id || 'suy-tuong'}.svg`,
+            fallbackCover: b.fallback_cover || b.fallbackCover || localBook?.fallbackCover || `/assets/covers/${b.slug || b.id || 'suy-tuong'}.svg`,
             bgmTheme: b.bgm_theme || b.bgmTheme || localBook?.bgmTheme || 'Giai điệu thiền tịnh thư phòng',
             rating: b.rating || localBook?.rating || 5.0,
             chaptersCount: b.chapters_count !== undefined ? b.chapters_count : (b.chapters ? b.chapters.length : (localBook?.chapters ? localBook.chapters.length : 12)),
@@ -753,11 +753,11 @@ function renderStudioAudiobooksGrid() {
   if (!grid) return;
 
   const books = [
-    { id: 'suy-tuong', title: 'Suy Tưởng', author: 'Marcus Aurelius', school: 'Khắc Kỷ', cover: 'assets/covers/suy-tuong.svg', chapters: '12 Quyển' },
-    { id: 'dao-duc-kinh', title: 'Đạo Đức Kinh', author: 'Lão Tử', school: 'Đạo Gia', cover: 'assets/covers/dao-duc-kinh.svg', chapters: '81 Chương' },
-    { id: 'zarathustra', title: 'Zarathustra', author: 'F. Nietzsche', school: 'Hiện Sinh', cover: 'assets/covers/zarathustra.svg', chapters: '4 Phần' },
-    { id: 'cong-hoa', title: 'Cộng Hòa', author: 'Plato', school: 'Cổ Điển', cover: 'assets/covers/cong-hoa.svg', chapters: '10 Quyển' },
-    { id: 'ban-ve-tu-do', title: 'Bàn Về Tự Do', author: 'J.S. Mill', school: 'Khai Sáng', cover: 'assets/covers/ban-ve-tu-do.svg', chapters: '5 Chương' }
+    { id: 'suy-tuong', title: 'Suy Tưởng', author: 'Marcus Aurelius', school: 'Khắc Kỷ', cover: '/assets/covers/suy-tuong.svg', chapters: '12 Quyển' },
+    { id: 'dao-duc-kinh', title: 'Đạo Đức Kinh', author: 'Lão Tử', school: 'Đạo Gia', cover: '/assets/covers/dao-duc-kinh.svg', chapters: '81 Chương' },
+    { id: 'zarathustra', title: 'Zarathustra', author: 'F. Nietzsche', school: 'Hiện Sinh', cover: '/assets/covers/zarathustra.svg', chapters: '4 Phần' },
+    { id: 'cong-hoa', title: 'Cộng Hòa', author: 'Plato', school: 'Cổ Điển', cover: '/assets/covers/cong-hoa.svg', chapters: '10 Quyển' },
+    { id: 'ban-ve-tu-do', title: 'Bàn Về Tự Do', author: 'J.S. Mill', school: 'Khai Sáng', cover: '/assets/covers/ban-ve-tu-do.svg', chapters: '5 Chương' }
   ];
 
   grid.innerHTML = books.map(b => {
@@ -802,7 +802,7 @@ function updateStudioTrackInfo(bookId) {
   const syncedTextEl = document.getElementById('studio-synced-text');
   const soundscapeSelect = document.getElementById('studio-soundscape-select');
 
-  if (coverImg) coverImg.src = book.coverImage || `assets/covers/${book.id}.svg`;
+  if (coverImg) coverImg.src = book.coverImage || `/assets/covers/${book.id}.svg`;
   if (titleEl) titleEl.textContent = book.title;
   if (chapterEl) chapterEl.textContent = book.chapters && book.chapters[0] ? `${book.chapters[0].number || 'Chương 1'}: ${book.chapters[0].title || ''}` : 'Chương 1: Khởi Đầu Chiêm Nghiệm';
   if (schoolEl) schoolEl.textContent = book.school ? book.school.split('(')[0] : 'Minh Triết';
@@ -1033,7 +1033,7 @@ window.toggleModalPlan = function(plan) {
 window.proceedToPaymentStep = async function() {
   const user = getLoggedInUser();
   if (!user) {
-    window.location.href = 'login.html?next=pricing.html';
+    window.location.href = '/login?next=/pricing';
     return;
   }
 
@@ -1207,10 +1207,10 @@ window.handleAdminEntryClick = function(event) {
   );
 
   if (isAdmin) {
-    window.location.href = 'admin.html';
+    window.location.href = '/admin';
   } else if (!user) {
     sessionStorage.setItem('auth_redirect_msg', 'Vui lòng đăng nhập tài khoản Quản trị để tiếp tục.');
-    window.location.href = 'login.html?next=admin.html';
+    window.location.href = '/login?next=/admin';
   } else {
     if (typeof Toast !== 'undefined') {
       Toast.error('Khu vực này chỉ dành riêng cho Quản trị viên (Admin). Tài khoản Độc giả không có quyền truy cập.');
@@ -1258,7 +1258,7 @@ window.openBookAnnotationModal = async function(bookId) {
 
       <!-- Header with Cover thumbnail -->
       <div class="flex items-start gap-4 pr-8">
-        <img src="${book.coverImage || 'assets/covers/suy-tuong.svg'}" 
+        <img src="${book.coverImage || '/assets/covers/suy-tuong.svg'}" 
              alt="${safeTitle}" 
              class="w-16 h-24 object-cover rounded-xl shadow-md border border-amber-500/30 shrink-0">
         <div>
@@ -1350,7 +1350,7 @@ async function loadHomeBlogPosts() {
       container.innerHTML = `
         <div class="col-span-full py-10 px-4 text-center rounded-2xl bg-stone-50 dark:bg-emerald-950/30 border border-stone-200 dark:border-emerald-800/40">
           <p class="text-sm font-reading text-stone-500 dark:text-stone-400">Chưa có bài viết nào được xuất bản.</p>
-          <a href="/admin.html" class="inline-block mt-3 text-xs font-semibold text-amber-600 dark:text-amber-400 hover:underline">
+          <a href="/admin" class="inline-block mt-3 text-xs font-semibold text-amber-600 dark:text-amber-400 hover:underline">
             Vào Bảng Quản Trị để đăng bài viết đầu tiên &rarr;
           </a>
         </div>
@@ -1359,7 +1359,7 @@ async function loadHomeBlogPosts() {
     }
 
     container.innerHTML = posts.map(post => {
-      const cover = post.cover_image || 'assets/blog/blog-default.jpg';
+      const cover = post.cover_image || '/assets/blog/blog-default.jpg';
       const date = new Date(post.created_at).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
       const readTime = post.reading_time || 5;
       const safeTitle = (post.title || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -1371,7 +1371,7 @@ async function loadHomeBlogPosts() {
       return `
         <article class="group bg-white dark:bg-[#0E1A13] rounded-2xl border border-stone-200/90 dark:border-emerald-900/60 overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col h-full hover:-translate-y-1 duration-300">
           <a href="/blog/${safeSlug}" class="block aspect-video overflow-hidden relative">
-            <img src="${cover}" alt="${safeTitle}" onerror="this.onerror=null; this.src='assets/blog/blog-default.jpg';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+            <img src="${cover}" alt="${safeTitle}" onerror="this.onerror=null; this.src='/assets/blog/blog-default.jpg';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
             <span class="absolute top-3 left-3 px-2.5 py-1 text-[11px] font-semibold bg-emerald-950/80 backdrop-blur-md text-amber-300 rounded-full border border-amber-500/30">
               ${safeCategory}
             </span>

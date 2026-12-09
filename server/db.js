@@ -6,13 +6,25 @@
 
 const { DatabaseSync } = require('node:sqlite');
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 
 const DATA_DIR = path.join(__dirname, '..', 'data');
 let DB_PATH = path.join(DATA_DIR, 'sophia.db');
 
-// Hỗ trợ môi trường Serverless (Vercel / AWS Lambda): sao chép sang /tmp để có quyền đọc-ghi
-if (process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME) {
+// Cách ly DB trong môi trường test (Vitest) để không làm bẩn data/sophia.db
+if (process.env.VITEST || process.env.NODE_ENV === 'test') {
+  const testDbPath = path.join(os.tmpdir(), `sophia-test-${process.pid}.db`);
+  try {
+    if (fs.existsSync(DB_PATH)) {
+      fs.copyFileSync(DB_PATH, testDbPath);
+    }
+    DB_PATH = testDbPath;
+  } catch (err) {
+    console.warn('[SQLite] Không thể sao chép DB test sang tmpdir:', err.message);
+  }
+} else if (process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME) {
+  // Hỗ trợ môi trường Serverless (Vercel / AWS Lambda): sao chép sang /tmp để có quyền đọc-ghi
   const tmpDbPath = path.join('/tmp', 'sophia.db');
   try {
     if (!fs.existsSync(tmpDbPath) && fs.existsSync(DB_PATH)) {
@@ -484,7 +496,7 @@ function formatBookRow(book) {
   book.originalTitle = book.original_title || book.originalTitle || '';
   book.authorRole = book.author_role || book.authorRole || '';
   book.readersCount = book.readers_count || book.readersCount || '0';
-  book.coverImage = book.cover_image || book.coverImage || 'assets/covers/suy-tuong.svg';
+  book.coverImage = book.cover_image || book.coverImage || '/assets/covers/suy-tuong.svg';
   book.fallbackCover = book.fallback_cover || book.fallbackCover || '';
   book.bgmTheme = book.bgm_theme || book.bgmTheme || '';
   book.studioAudioUrl = book.studio_audio_url || book.studioAudioUrl || '';
@@ -609,7 +621,7 @@ function createBook(book) {
     book.readers_count || book.readersCount || '0',
     book.featured ? 1 : 0,
     book.tagline || '',
-    book.cover_image || book.coverImage || 'assets/covers/suy-tuong.svg',
+    book.cover_image || book.coverImage || '/assets/covers/suy-tuong.svg',
     book.fallback_cover || book.fallbackCover || '',
     book.bgm_theme || book.bgmTheme || '',
     book.studio_audio_url || book.studioAudioUrl || '',

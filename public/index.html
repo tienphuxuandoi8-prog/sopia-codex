@@ -84,13 +84,14 @@
       "url": "https://www.vusitien.click",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://www.vusitien.click/assets/covers/suy-tuong.svg",
+        "url": "https://www.vusitien.click/assets/images/logo.png",
+        "width": 256,
+        "height": 256,
         "caption": "Sophia Codex - Thư Viện Triết Học Toàn Cầu"
       },
       "description": "Nền tảng thư viện triết học số toàn văn, lưu trữ và truyền bá tư tưởng tinh hoa nhân loại kết hợp trí tuệ nhân tạo chiêm nghiệm.",
       "sameAs": [
-        "https://github.com/tienphuxuandoi8-prog/sopia-codex",
-        "https://twitter.com"
+        "https://github.com/tienphuxuandoi8-prog/sopia-codex"
       ]
     },
     {
@@ -104,7 +105,7 @@
       "inLanguage": "vi",
       "potentialAction": {
         "@type": "SearchAction",
-        "target": "https://www.vusitien.click/library.html?q={search_term_string}",
+        "target": "https://www.vusitien.click/thu-vien?q={search_term_string}",
         "query-input": "required name=search_term_string"
       }
     },
@@ -337,21 +338,21 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
   
   <!-- Preload Critical LCP Asset -->
-  <link rel="preload" as="image" href="assets/covers/suy-tuong.svg" type="image/svg+xml" fetchpriority="high">
+  <link rel="preload" as="image" href="/assets/covers/suy-tuong.svg" type="image/svg+xml" fetchpriority="high">
   <!-- Pre-compiled Static Tailwind CSS (High Performance) -->
-  <link rel="stylesheet" href="css/tailwind.min.css">
+  <link rel="stylesheet" href="/css/tailwind.min.css">
 
   <!-- PWA App Manifest & Theme Color -->
-  <link rel="manifest" href="manifest.json">
+  <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#181E1A">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Lucide Icons (Deferred for faster LCP/TBT) -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
 
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 <body class="min-h-screen flex flex-col bg-[#F8F5EE] text-[#181E1A] selection:bg-amber-200 selection:text-emerald-950 font-ui">
 
@@ -370,21 +371,21 @@
 
   <!-- ==================== TOP NAVIGATION BAR ==================== -->
   <header class="sticky top-0 z-40 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#E4D9C0] dark:bg-[#0E1A13]/95 dark:border-emerald-900/60 transition-colors">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-1.5 sm:gap-4">
       
       <!-- Brand & Mobile Toggle -->
-      <div class="flex items-center gap-3">
-        <button id="mobile-menu-toggle" class="p-2 -ml-2 rounded-xl text-stone-700 dark:text-stone-300 hover:bg-stone-200/60 dark:hover:bg-emerald-900 md:hidden">
+      <div class="flex items-center gap-1.5 sm:gap-3 min-w-0 shrink-0">
+        <button id="mobile-menu-toggle" type="button" aria-label="Mở menu điều hướng" class="min-w-[44px] min-h-[44px] flex items-center justify-center p-2 -ml-1.5 rounded-xl text-stone-700 dark:text-stone-300 hover:bg-stone-200/60 dark:hover:bg-emerald-900 md:hidden shrink-0">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
 
-        <a href="/" onclick="if(window.readerEngine) window.readerEngine.closeReader()" class="flex items-center gap-2.5 group">
-          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-950 to-[#0A1610] border border-amber-500/50 flex items-center justify-center text-amber-400 shadow-md group-hover:scale-105 transition-transform">
-            <i data-lucide="book-open" class="w-5 h-5"></i>
+        <a href="/" onclick="if(window.readerEngine) window.readerEngine.closeReader()" class="flex items-center gap-2 sm:gap-2.5 group shrink-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-br from-emerald-950 to-[#0A1610] border border-amber-500/50 flex items-center justify-center text-amber-400 shadow-md group-hover:scale-105 transition-transform shrink-0">
+            <i data-lucide="book-open" class="w-4 h-4 sm:w-5 sm:h-5"></i>
           </div>
           <div>
-            <span class="font-display font-bold text-lg md:text-xl tracking-wider text-emerald-950 dark:text-amber-300">SOPHIA</span>
-            <span class="font-serif italic text-[11px] block text-stone-500 -mt-1 dark:text-stone-400">CODEX • Thư Viện Minh Triết</span>
+            <span class="font-display font-bold text-base sm:text-lg md:text-xl tracking-wider text-emerald-950 dark:text-amber-300">SOPHIA</span>
+            <span class="hidden sm:block font-serif italic text-[11px] text-stone-600 -mt-1 dark:text-stone-400">CODEX • Thư Viện Minh Triết</span>
           </div>
         </a>
       </div>
@@ -412,51 +413,51 @@
       </div>
 
       <!-- Action Items: Theme & Auth & AI Companion Trigger -->
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-1 sm:gap-2 shrink-0">
         <!-- Theme Controls -->
-        <div class="flex items-center bg-stone-200/70 dark:bg-emerald-950 p-1 rounded-full border border-stone-300/60 dark:border-emerald-800/60 text-xs">
-          <button class="theme-btn px-2.5 py-1 rounded-full font-medium transition-all" data-theme="light" title="Giấy ngà ban ngày">☀️</button>
-          <button class="theme-btn px-2.5 py-1 rounded-full font-medium transition-all" data-theme="sepia" title="Giấy cổ Sepia">📜</button>
-          <button class="theme-btn px-2.5 py-1 rounded-full font-medium transition-all" data-theme="dark" title="Đêm học viện">🌙</button>
+        <div class="hidden sm:flex items-center bg-stone-200/70 dark:bg-emerald-950 p-1 rounded-full border border-stone-300/60 dark:border-emerald-800/60 text-xs">
+          <button type="button" class="theme-btn px-2 py-1 rounded-full font-medium transition-all" data-theme="light" title="Giấy ngà ban ngày" aria-label="Chế độ giấy ngà ban ngày">☀️</button>
+          <button type="button" class="theme-btn px-2 py-1 rounded-full font-medium transition-all" data-theme="sepia" title="Giấy cổ Sepia" aria-label="Chế độ giấy cổ Sepia">📜</button>
+          <button type="button" class="theme-btn px-2 py-1 rounded-full font-medium transition-all" data-theme="dark" title="Đêm học viện" aria-label="Chế độ đêm học viện">🌙</button>
         </div>
 
         <!-- Auth Buttons (Logged Out) -->
-        <div data-auth="logged-out" class="flex items-center gap-1.5">
-          <a href="login.html" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-950 hover:bg-emerald-900 text-amber-200 border border-amber-600/30 transition-all shadow-sm">
+        <div data-auth="logged-out" class="flex items-center gap-1 sm:gap-1.5">
+          <a href="/login" class="px-2.5 sm:px-3.5 py-2 rounded-full text-xs font-semibold bg-emerald-950 hover:bg-emerald-900 text-amber-200 border border-amber-600/30 transition-all shadow-sm whitespace-nowrap">
             Đăng Nhập
           </a>
-          <a href="register.html" class="hidden sm:inline-block px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-500 hover:bg-amber-600 text-stone-950 transition-all shadow-sm">
+          <a href="/register" class="hidden sm:inline-block px-3.5 py-2 rounded-full text-xs font-semibold bg-amber-500 hover:bg-amber-600 text-stone-950 transition-all shadow-sm whitespace-nowrap">
             Đăng Ký
           </a>
         </div>
 
         <!-- Auth Menu (Logged In) -->
-        <div data-auth="logged-in" class="hidden flex items-center gap-1.5">
-          <a href="library.html" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-stone-200/80 dark:bg-emerald-900/60 hover:bg-stone-300 dark:hover:bg-emerald-900 text-stone-800 dark:text-stone-200 border border-stone-300/60 dark:border-emerald-800/60 transition-all" title="Tủ Sách & Ghi Chú">
-            <i data-lucide="bookmark" class="w-3.5 h-3.5 text-amber-500"></i>
+        <div data-auth="logged-in" class="hidden flex items-center gap-1 sm:gap-1.5">
+          <a href="/thu-vien" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-full text-xs font-semibold bg-stone-200/80 dark:bg-emerald-900/60 hover:bg-stone-300 dark:hover:bg-emerald-900 text-stone-800 dark:text-stone-200 border border-stone-300/60 dark:border-emerald-800/60 transition-all" title="Tủ Sách & Ghi Chú">
+            <i data-lucide="bookmark" class="w-3.5 h-3.5 text-amber-600"></i>
             <span class="hidden sm:inline">Tủ Sách</span>
           </a>
-          <a href="account.html" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-500/10 hover:bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-600/30 transition-all" title="Quản Lý Tài Khoản">
-            <i data-lucide="user" class="w-3.5 h-3.5 text-amber-500"></i>
-            <span data-auth-name class="max-w-[80px] truncate">Tài Khoản</span>
+          <a href="/account" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-full text-xs font-semibold bg-amber-500/10 hover:bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-600/30 transition-all" title="Quản Lý Tài Khoản">
+            <i data-lucide="user" class="w-3.5 h-3.5 text-amber-600"></i>
+            <span data-auth-name class="max-w-[70px] sm:max-w-[80px] truncate">Tài Khoản</span>
           </a>
         </div>
 
         <!-- Admin Portal Link (Nút Quản Trị - Chỉ hiện cho tài khoản Quản trị) -->
-        <a href="admin.html" onclick="handleAdminEntry(event)" data-auth="admin" class="hidden flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-500/10 hover:bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-600/30 transition-all" title="Trang Quản Trị Hệ Thống">
-          <i data-lucide="shield" class="w-3.5 h-3.5 text-amber-500"></i>
-          <span>Quản Trị</span>
+        <a href="/admin" onclick="handleAdminEntry(event)" data-auth="admin" class="hidden flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-full text-xs font-semibold bg-amber-500/10 hover:bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-600/30 transition-all" title="Trang Quản Trị Hệ Thống">
+          <i data-lucide="shield" class="w-3.5 h-3.5 text-amber-600"></i>
+          <span class="hidden sm:inline">Quản Trị</span>
         </a>
 
         <!-- Blog Link -->
-        <a href="/blog" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-stone-200/80 dark:bg-emerald-900/60 hover:bg-stone-300 dark:hover:bg-emerald-900 text-stone-800 dark:text-stone-200 border border-stone-300/60 dark:border-emerald-800/60 transition-all" title="Blog Minh Triết">
-          <i data-lucide="newspaper" class="w-3.5 h-3.5 text-amber-500"></i>
+        <a href="/blog" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-full text-xs font-semibold bg-stone-200/80 dark:bg-emerald-900/60 hover:bg-stone-300 dark:hover:bg-emerald-900 text-stone-800 dark:text-stone-200 border border-stone-300/60 dark:border-emerald-800/60 transition-all whitespace-nowrap" title="Blog Minh Triết">
+          <i data-lucide="newspaper" class="w-3.5 h-3.5 text-amber-700 dark:text-amber-400"></i>
           <span>Blog</span>
         </a>
 
         <!-- AI Companion Sidebar Toggle -->
-        <button id="ai-toggle-btn" 
-                class="flex items-center gap-2 bg-gradient-to-r from-emerald-950 to-[#10241A] hover:opacity-95 text-amber-200 px-3.5 py-2 rounded-full text-xs md:text-sm font-semibold shadow-md border border-amber-500/40 transition-all hover:scale-[1.02]">
+        <button id="ai-toggle-btn" type="button" aria-label="Mở trợ lý triết học Socrates AI"
+                class="flex items-center gap-1.5 sm:gap-2 bg-gradient-to-r from-emerald-950 to-[#10241A] hover:opacity-95 text-amber-200 px-2.5 sm:px-3.5 py-2 rounded-full text-xs md:text-sm font-semibold shadow-md border border-amber-500/40 transition-all hover:scale-[1.02] shrink-0">
           <span class="relative flex h-2 w-2">
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
             <span class="relative inline-flex rounded-full h-2 w-2 bg-amber-400"></span>
@@ -490,7 +491,7 @@
       
       <div class="space-y-6 px-3">
         <!-- User Profile Widget (Logged In) -->
-        <a href="account.html" data-auth="logged-in" class="hidden flex items-center gap-3 p-2.5 rounded-2xl bg-amber-500/10 border border-amber-500/25 hover:bg-amber-500/20 transition-all">
+        <a href="/account" data-auth="logged-in" class="hidden flex items-center gap-3 p-2.5 rounded-2xl bg-amber-500/10 border border-amber-500/25 hover:bg-amber-500/20 transition-all">
           <div class="w-10 h-10 rounded-full bg-emerald-950 text-amber-300 flex items-center justify-center font-bold text-sm shadow-sm border border-amber-600/30 overflow-hidden">
             <i data-lucide="user" class="w-5 h-5"></i>
           </div>
@@ -504,8 +505,8 @@
         <div data-auth="logged-out" class="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-xs text-center space-y-2">
           <p class="text-stone-700 dark:text-stone-300 font-medium text-[11px]">Đăng nhập để đồng bộ tiến độ & ghi chú</p>
           <div class="flex gap-1.5 justify-center">
-            <a href="login.html" class="w-full py-1.5 rounded-xl bg-emerald-950 text-amber-300 font-semibold text-[11px] shadow-sm hover:opacity-90">Đăng Nhập</a>
-            <a href="register.html" class="w-full py-1.5 rounded-xl bg-amber-500 text-stone-950 font-semibold text-[11px] shadow-sm hover:opacity-90">Đăng Ký</a>
+            <a href="/login" class="w-full py-1.5 rounded-xl bg-emerald-950 text-amber-300 font-semibold text-[11px] shadow-sm hover:opacity-90">Đăng Nhập</a>
+            <a href="/register" class="w-full py-1.5 rounded-xl bg-amber-500 text-stone-950 font-semibold text-[11px] shadow-sm hover:opacity-90">Đăng Ký</a>
           </div>
         </div>
 
@@ -523,7 +524,7 @@
           <!-- 2. Tủ Sách & Trích Dẫn -->
           <a id="nav-btn-library" 
              data-nav-id="library"
-             href="library.html" 
+             href="/thu-vien" 
              class="sidebar-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-stone-700 dark:text-stone-300 hover:bg-stone-200/60 dark:hover:bg-emerald-900/60 border border-transparent transition-all text-left" 
              title="Tủ Sách Cá Nhân & Sổ Tay Ghi Chú">
             <i data-lucide="bookmark" class="nav-icon w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0"></i>
@@ -684,7 +685,7 @@
             <div class="shrink-0 w-48 md:w-56 real-book-cover cursor-pointer hover:shadow-2xl transition-all" onclick="openBookReader('suy-tuong')" title="Nhấp để mở đọc toàn văn">
               <div class="bookmark-ribbon"></div>
               <div class="book-foil-frame"></div>
-              <img src="assets/covers/suy-tuong.svg" 
+              <img src="/assets/covers/suy-tuong.svg" 
                    alt="Suy Tưởng - Marcus Aurelius (Bìa Cổ Dát Vàng)" 
                    width="224" height="320"
                    fetchpriority="high"
@@ -787,7 +788,7 @@
                 <div class="real-book-cover mb-4 cursor-pointer relative" onclick="openBookReader('suy-tuong')">
                   <div class="bookmark-ribbon"></div>
                   <div class="book-foil-frame"></div>
-                  <img src="assets/covers/suy-tuong.svg" alt="Bìa sách Suy Tưởng - Marcus Aurelius bản dịch tiếng Việt trọn vẹn" class="book-art" loading="lazy" width="280" height="420" decoding="async" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&auto=format&fit=crop&q=80'">
+                  <img src="/assets/covers/suy-tuong.svg" alt="Bìa sách Suy Tưởng - Marcus Aurelius bản dịch tiếng Việt trọn vẹn" class="book-art" loading="lazy" width="280" height="420" decoding="async" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&auto=format&fit=crop&q=80'">
                   <div class="book-title-plaque">
                     <span class="inline-block px-2.5 py-0.5 rounded text-[9px] uppercase tracking-wider bg-amber-500/30 text-amber-200 border border-amber-400/40 mb-1.5 font-display">Chủ nghĩa Khắc Kỷ</span>
                     <h3 class="font-display font-bold text-base md:text-lg text-white leading-tight drop-shadow-md group-hover:text-amber-300 transition-colors">Suy Tưởng (Meditations)</h3>
@@ -821,7 +822,7 @@
                 <div class="real-book-cover mb-4 cursor-pointer relative" onclick="openBookReader('cong-hoa')">
                   <div class="bookmark-ribbon"></div>
                   <div class="book-foil-frame"></div>
-                  <img src="assets/covers/cong-hoa.svg" alt="Bìa sách Cộng Hòa (The Republic) - Plato bản dịch kinh điển" class="book-art" loading="lazy" width="280" height="420" decoding="async" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1532012197267-da84d127e765?w=400&auto=format&fit=crop&q=80'">
+                  <img src="/assets/covers/cong-hoa.svg" alt="Bìa sách Cộng Hòa (The Republic) - Plato bản dịch kinh điển" class="book-art" loading="lazy" width="280" height="420" decoding="async" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1532012197267-da84d127e765?w=400&auto=format&fit=crop&q=80'">
                   <div class="book-title-plaque">
                     <span class="inline-block px-2.5 py-0.5 rounded text-[9px] uppercase tracking-wider bg-amber-500/30 text-amber-200 border border-amber-400/40 mb-1.5 font-display">Hy Lạp Cổ Đại</span>
                     <h3 class="font-display font-bold text-base md:text-lg text-white leading-tight drop-shadow-md group-hover:text-amber-300 transition-colors">Cộng Hòa (The Republic)</h3>
@@ -855,7 +856,7 @@
                 <div class="real-book-cover mb-4 cursor-pointer relative" onclick="openBookReader('dao-duc-kinh')">
                   <div class="bookmark-ribbon"></div>
                   <div class="book-foil-frame"></div>
-                  <img src="assets/covers/dao-duc-kinh.svg" alt="Bìa sách Đạo Đức Kinh - Lão Tử toàn văn 81 chương" class="book-art" loading="lazy" width="280" height="420" decoding="async" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=400&auto=format&fit=crop&q=80'">
+                  <img src="/assets/covers/dao-duc-kinh.svg" alt="Bìa sách Đạo Đức Kinh - Lão Tử toàn văn 81 chương" class="book-art" loading="lazy" width="280" height="420" decoding="async" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=400&auto=format&fit=crop&q=80'">
                   <div class="book-title-plaque">
                     <span class="inline-block px-2.5 py-0.5 rounded text-[9px] uppercase tracking-wider bg-amber-500/30 text-amber-200 border border-amber-400/40 mb-1.5 font-display">Phương Đông</span>
                     <h3 class="font-display font-bold text-base md:text-lg text-white leading-tight drop-shadow-md group-hover:text-amber-300 transition-colors">Đạo Đức Kinh (Tao Te Ching)</h3>
@@ -889,7 +890,7 @@
                 <div class="real-book-cover mb-4 cursor-pointer relative" onclick="openBookReader('zarathustra')">
                   <div class="bookmark-ribbon"></div>
                   <div class="book-foil-frame"></div>
-                  <img src="assets/covers/zarathustra.svg" alt="Bìa sách Zarathustra Đã Nói Như Thế - Friedrich Nietzsche" class="book-art" loading="lazy" width="280" height="420" decoding="async" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=400&auto=format&fit=crop&q=80'">
+                  <img src="/assets/covers/zarathustra.svg" alt="Bìa sách Zarathustra Đã Nói Như Thế - Friedrich Nietzsche" class="book-art" loading="lazy" width="280" height="420" decoding="async" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=400&auto=format&fit=crop&q=80'">
                   <div class="book-title-plaque">
                     <span class="inline-block px-2.5 py-0.5 rounded text-[9px] uppercase tracking-wider bg-amber-500/30 text-amber-200 border border-amber-400/40 mb-1.5 font-display">Hiện Sinh</span>
                     <h3 class="font-display font-bold text-base md:text-lg text-white leading-tight drop-shadow-md group-hover:text-amber-300 transition-colors">Zarathustra Đã Nói Như Thế</h3>
@@ -923,7 +924,7 @@
                 <div class="real-book-cover mb-4 cursor-pointer relative" onclick="openBookReader('ban-ve-tu-do')">
                   <div class="bookmark-ribbon"></div>
                   <div class="book-foil-frame"></div>
-                  <img src="assets/covers/ban-ve-tu-do.svg" alt="Bìa sách Bàn Về Tự Do - John Stuart Mill" class="book-art" loading="lazy" width="280" height="420" decoding="async" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=400&auto=format&fit=crop&q=80'">
+                  <img src="/assets/covers/ban-ve-tu-do.svg" alt="Bìa sách Bàn Về Tự Do - John Stuart Mill" class="book-art" loading="lazy" width="280" height="420" decoding="async" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=400&auto=format&fit=crop&q=80'">
                   <div class="book-title-plaque">
                     <span class="inline-block px-2.5 py-0.5 rounded text-[9px] uppercase tracking-wider bg-amber-500/30 text-amber-200 border border-amber-400/40 mb-1.5 font-display">Khai Sáng</span>
                     <h3 class="font-display font-bold text-base md:text-lg text-white leading-tight drop-shadow-md group-hover:text-amber-300 transition-colors">Bàn Về Tự Do (On Liberty)</h3>
@@ -1415,7 +1416,7 @@
           </div>
         </div>
 
-        <button id="ai-close-btn" class="p-1.5 rounded-xl text-stone-400 hover:text-stone-700 hover:bg-stone-200 dark:hover:bg-emerald-900">
+        <button id="ai-close-btn" type="button" aria-label="Đóng khung trò chuyện Socrates AI" class="min-w-[44px] min-h-[44px] flex items-center justify-center p-1.5 rounded-xl text-stone-500 hover:text-stone-700 hover:bg-stone-200 dark:hover:bg-emerald-900">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -1456,7 +1457,7 @@
         <div class="relative flex items-center">
           <input type="text" id="ai-chat-input" placeholder="Hỏi AI bất kỳ điều gì về triết học..." 
                  class="w-full pl-4 pr-12 py-3 rounded-2xl text-xs md:text-sm bg-white dark:bg-emerald-950 border border-stone-200 dark:border-emerald-800 focus:outline-none focus:ring-2 focus:ring-amber-500/50 shadow-inner">
-          <button id="ai-chat-send" 
+          <button id="ai-chat-send" type="button" aria-label="Gửi câu hỏi tới Socrates AI"
                   class="absolute right-2 p-2 rounded-xl bg-emerald-950 hover:bg-emerald-900 text-amber-300 transition-all shadow-sm">
             <i data-lucide="send" class="w-4 h-4"></i>
           </button>
@@ -1539,8 +1540,8 @@
           <i data-lucide="skip-back" class="w-4 h-4"></i>
         </button>
 
-        <button id="audio-play-btn" 
-                class="w-10 h-10 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 flex items-center justify-center shadow-lg transition-transform hover:scale-105">
+        <button id="audio-play-btn" type="button" aria-label="Phát hoặc tạm dừng audio sách nói"
+                class="w-11 h-11 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 flex items-center justify-center shadow-lg transition-transform hover:scale-105">
           <i id="audio-play-icon" data-lucide="play" class="w-5 h-5 fill-current"></i>
         </button>
 
@@ -1584,21 +1585,27 @@
         <p class="text-xs text-stone-400 max-w-sm leading-relaxed font-ui">
           Nền tảng thư viện triết học toàn cầu mở, cung cấp toàn văn các kiệt tác triết học cổ kim, kết hợp trợ lý AI đối thoại Socratic và hệ thống sách nói Studio Audio chân thực.
         </p>
-        <p class="text-[11px] text-stone-500 font-ui">© 2026 Sophia Codex. Thiết kế dành cho người đi làm và sinh viên yêu tri thức.</p>
+        <p class="text-xs text-stone-300 font-ui">© 2026 Sophia Codex. Thiết kế dành cho người đi làm và sinh viên yêu tri thức.</p>
+        <div class="flex flex-wrap items-center gap-4 text-xs pt-1">
+          <a href="/privacy" class="py-1.5 text-stone-300 hover:text-amber-300 transition-colors">Chính sách bảo mật</a>
+          <a href="/terms" class="py-1.5 text-stone-300 hover:text-amber-300 transition-colors">Điều khoản dịch vụ</a>
+          <a href="/pricing" class="py-1.5 text-stone-300 hover:text-amber-300 transition-colors">Đặc quyền hội viên</a>
+          <a href="/blog" class="py-1.5 text-stone-300 hover:text-amber-300 transition-colors">Blog Minh Triết</a>
+        </div>
       </div>
 
       <div class="space-y-2 text-xs font-ui">
-        <h5 class="font-display font-bold text-amber-300 uppercase tracking-wider">Trường Phái Triết Học</h5>
-        <ul class="space-y-1 text-stone-400">
-          <li><a href="#school-stoicism" onclick="filterBooks('stoicism')" class="hover:text-amber-200">Chủ nghĩa Khắc Kỷ (Stoicism)</a></li>
-          <li><a href="#school-eastern" onclick="filterBooks('eastern')" class="hover:text-amber-200">Đạo Gia & Phương Đông</a></li>
-          <li><a href="#school-existentialism" onclick="filterBooks('existentialism')" class="hover:text-amber-200">Chủ nghĩa Hiện sinh</a></li>
-          <li><a href="#school-classical" onclick="filterBooks('classical')" class="hover:text-amber-200">Hy Lạp & La Mã Cổ Đại</a></li>
+        <h3 class="font-display font-bold text-amber-300 uppercase tracking-wider text-sm">Trường Phái Triết Học</h3>
+        <ul class="space-y-1 text-stone-300">
+          <li><a href="#school-stoicism" onclick="filterBooks('stoicism')" class="inline-block py-1.5 hover:text-amber-200">Chủ nghĩa Khắc Kỷ (Stoicism)</a></li>
+          <li><a href="#school-eastern" onclick="filterBooks('eastern')" class="inline-block py-1.5 hover:text-amber-200">Đạo Gia & Phương Đông</a></li>
+          <li><a href="#school-existentialism" onclick="filterBooks('existentialism')" class="inline-block py-1.5 hover:text-amber-200">Chủ nghĩa Hiện sinh</a></li>
+          <li><a href="#school-classical" onclick="filterBooks('classical')" class="inline-block py-1.5 hover:text-amber-200">Hy Lạp & La Mã Cổ Đại</a></li>
         </ul>
       </div>
 
       <div class="space-y-2 text-xs font-ui">
-        <h5 class="font-display font-bold text-amber-300 uppercase tracking-wider">Tính Năng Đẳng Cấp</h5>
+        <h3 class="font-display font-bold text-amber-300 uppercase tracking-wider text-sm">Tính Năng Đẳng Cấp</h3>
         <ul class="space-y-1 text-stone-400">
           <li>📖 Đọc toàn văn font Merriweather, Lora & Be Vietnam</li>
           <li>🎵 Nhạc nền minh họa thiền định cho từng tác phẩm</li>
@@ -1773,7 +1780,7 @@
                 </div>
               </div>
               <div class="relative z-10 w-full h-full rounded-2xl overflow-hidden shadow-2xl border-2 border-amber-500/60 bg-black">
-                <img id="studio-cover-img" src="assets/covers/suy-tuong.svg" alt="Cover" class="w-full h-full object-cover">
+                <img id="studio-cover-img" src="/assets/covers/suy-tuong.svg" alt="Cover" class="w-full h-full object-cover">
               </div>
             </div>
           </div>
@@ -1970,11 +1977,11 @@
 
           <!-- Action Buttons -->
           <div class="space-y-2.5 pt-2">
-            <a href="register.html?next=pricing.html" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-stone-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 transition-all">
+            <a href="/register?next=/pricing" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-stone-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 transition-all">
               <i data-lucide="user-plus" class="w-4 h-4 fill-stone-950"></i>
               <span>Đăng Ký Tài Khoản Mới (Miễn Phí)</span>
             </a>
-            <a href="login.html?next=pricing.html" class="w-full py-2.5 px-4 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors border border-stone-700">
+            <a href="/login?next=/pricing" class="w-full py-2.5 px-4 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors border border-stone-700">
               <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
               <span>Đã Có Tài Khoản? Đăng Nhập Ngay</span>
             </a>
@@ -1992,7 +1999,7 @@
                 <span id="premium-status-text">Tài khoản Quản Trị Viên sở hữu toàn quyền Premium vĩnh viễn.</span>
               </div>
             </div>
-            <a id="btn-admin-portal-link" href="admin.html" class="hidden shrink-0 px-2.5 py-1 text-[11px] font-bold rounded-lg bg-amber-500 text-stone-950 hover:bg-amber-400 transition-colors">
+            <a id="btn-admin-portal-link" href="/admin" class="hidden shrink-0 px-2.5 py-1 text-[11px] font-bold rounded-lg bg-amber-500 text-stone-950 hover:bg-amber-400 transition-colors">
               Vào Admin
             </a>
           </div>
@@ -2066,7 +2073,7 @@
               <span>Tiến Hành Đăng Ký & Nhận Mã Chuyển Khoản</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </button>
-            <a href="pricing.html" class="w-full py-2.5 px-4 rounded-xl bg-stone-100 hover:bg-stone-200 dark:bg-emerald-950 dark:hover:bg-emerald-900 text-stone-700 dark:text-stone-300 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors border border-stone-300 dark:border-emerald-800">
+            <a href="/pricing" class="w-full py-2.5 px-4 rounded-xl bg-stone-100 hover:bg-stone-200 dark:bg-emerald-950 dark:hover:bg-emerald-900 text-stone-700 dark:text-stone-300 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors border border-stone-300 dark:border-emerald-800">
               <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
               <span>Xem Chi Tiết Bảng Giá & So Sánh Quyền Lợi</span>
             </a>
@@ -2094,7 +2101,7 @@
           <!-- VietQR Code Section -->
           <div class="text-center p-4 rounded-2xl bg-stone-50 dark:bg-emerald-950/40 border border-stone-200 dark:border-emerald-900">
             <div class="inline-block relative p-2 bg-white rounded-2xl shadow-md border border-stone-200 mb-2">
-              <img id="modal-vietqr-img" src="" alt="VietQR Thanh Toán" class="w-48 h-48 mx-auto object-contain">
+              <img id="modal-vietqr-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="192" height="192" alt="VietQR Thanh Toán" class="w-48 h-48 mx-auto object-contain">
               <div class="text-[10px] font-bold text-emerald-900 mt-1 flex items-center justify-center gap-1">
                 <i data-lucide="check-check" class="w-3 h-3 text-emerald-600"></i> VietQR Chuẩn Ngân Hàng 24/7
               </div>
@@ -2238,18 +2245,18 @@
 
 
   <!-- Application Scripts (Deferred for Performance) -->
-  <script defer src="js/core/api.js"></script>
-  <script defer src="js/core/auth.js"></script>
-  <script defer src="js/core/payment-config.js"></script>
-  <script defer src="js/core/dom.js"></script>
-  <script defer src="js/pages/data.js"></script>
-  <script defer src="js/pages/bgm.js"></script>
-  <script defer src="js/pages/audio.js"></script>
-  <script defer src="js/pages/quote-card.js"></script>
-  <script defer src="js/pages/ai-chat.js"></script>
-  <script defer src="js/pages/reader.js"></script>
-  <script defer src="js/pages/app.js"></script>
-  <script defer src="js/seo-tracking.js"></script>
+  <script defer src="/js/core/api.js"></script>
+  <script defer src="/js/core/auth.js"></script>
+  <script defer src="/js/core/payment-config.js"></script>
+  <script defer src="/js/core/dom.js"></script>
+  <script defer src="/js/pages/data.js"></script>
+  <script defer src="/js/pages/bgm.js"></script>
+  <script defer src="/js/pages/audio.js"></script>
+  <script defer src="/js/pages/quote-card.js"></script>
+  <script defer src="/js/pages/ai-chat.js"></script>
+  <script defer src="/js/pages/reader.js"></script>
+  <script defer src="/js/pages/app.js"></script>
+  <script defer src="/js/seo-tracking.js"></script>
 
   <!-- PWA Service Worker Registration -->
   <script>
@@ -2276,10 +2283,10 @@
           localUser.email === 'admin@sophiacodex.vn'
         );
         if (isAdmin) {
-          window.location.href = 'admin.html';
+          window.location.href = '/admin';
         } else if (!localUser) {
           sessionStorage.setItem('auth_redirect_msg', 'Vui lòng đăng nhập tài khoản Quản trị để truy cập trang này.');
-          window.location.href = 'login.html?next=admin.html';
+          window.location.href = 'login.html?next=/admin';
         } else {
           if (typeof Toast !== 'undefined') {
             Toast.error('Khu vực này chỉ dành riêng cho Quản trị viên (Admin). Tài khoản Độc giả không có quyền truy cập.');
@@ -2288,7 +2295,7 @@
           }
         }
       } catch (e) {
-        window.location.href = 'login.html?next=admin.html';
+        window.location.href = 'login.html?next=/admin';
       }
     }
   </script>

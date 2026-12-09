@@ -1,14 +1,14 @@
 {
   "version": 2,
+  "framework": null,
   "buildCommand": "npm run build",
   "outputDirectory": "public",
-  "cleanUrls": true,
   "trailingSlash": false,
   "functions": {
     "api/index.js": {
       "memory": 256,
       "maxDuration": 30,
-      "includeFiles": "{data/**,views/**}"
+      "includeFiles": "{data/**,views/**,public/index.html,public/404.html,sitemap.xml,robots.txt,llms.txt,llms-full.txt}"
     }
   },
   "redirects": [
@@ -84,8 +84,18 @@
       "permanent": true
     },
     {
+      "source": "/payment-result.html",
+      "destination": "/payment-result",
+      "permanent": true
+    },
+    {
       "source": "/admin.html",
       "destination": "/admin",
+      "permanent": true
+    },
+    {
+      "source": "/bai-viet/:slug",
+      "destination": "/blog/:slug",
       "permanent": true
     }
   ],
@@ -131,20 +141,20 @@
       "destination": "/verify-email.html"
     },
     {
+      "source": "/payment-result",
+      "destination": "/payment-result.html"
+    },
+    {
       "source": "/admin",
-      "destination": "/admin.html"
+      "destination": "/api/index.js"
     },
     {
       "source": "/kinh-dien/:bookId",
-      "destination": "/index.html?book=:bookId"
+      "destination": "/api/index.js"
     },
     {
       "source": "/triet-gia/:philosopherId",
-      "destination": "/index.html?philosopher=:philosopherId"
-    },
-    {
-      "source": "/bai-viet/:slug",
-      "destination": "/blog/:slug"
+      "destination": "/api/index.js"
     },
     {
       "source": "/blog",
@@ -176,6 +186,36 @@
     }
   ],
   "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    },
+    {
+      "source": "/(login|register|forgot-password|reset-password|verify-email|account|payment-result|admin|404)(\\.html)?",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
     {
       "source": "/api/(.*)",
       "headers": [

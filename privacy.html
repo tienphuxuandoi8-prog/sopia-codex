@@ -1,90 +1,183 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chính Sách Bảo Mật — Sophia Codex</title>
-    <meta name="description" content="Chính sách bảo mật thông tin và quyền riêng tư của độc giả tại Thư viện Triết học Sophia Codex.">
-    <link rel="canonical" href="https://www.vusitien.click/privacy">
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Chính Sách Bảo Mật — Sophia Codex">
-    <meta property="og:url" content="https://www.vusitien.click/privacy">
-    <link rel="stylesheet" href="css/style.css">
-    <style>
-        body {
-            background-color: var(--bg-color, #faf9f6);
-            color: var(--text-color, #2c2c2c);
-            font-family: 'Georgia', serif;
-            line-height: 1.8;
-            padding: 2rem;
-            margin: 0;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chính Sách Bảo Mật — Sophia Codex</title>
+  <meta name="description" content="Chính sách bảo mật thông tin, xử lý dữ liệu cá nhân theo Nghị định 13/2023/NĐ-CP và quyền riêng tư của độc giả tại Thư viện Triết học Sophia Codex.">
+  <link rel="canonical" href="https://www.vusitien.click/privacy">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Chính Sách Bảo Mật — Sophia Codex">
+  <meta property="og:description" content="Cam kết bảo vệ dữ liệu cá nhân, mã hóa Argon2id, quyền truy cập và xóa dữ liệu của độc giả Sophia Codex.">
+  <meta property="og:url" content="https://www.vusitien.click/privacy">
+  <meta property="og:image" content="https://www.vusitien.click/assets/images/logo.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.vusitien.click/privacy#webpage",
+        "url": "https://www.vusitien.click/privacy",
+        "name": "Chính Sách Bảo Mật — Sophia Codex",
+        "description": "Chính sách bảo mật thông tin và quyền riêng tư của độc giả tại Thư viện Triết học Sophia Codex.",
+        "inLanguage": "vi",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://www.vusitien.click/#website",
+          "name": "Sophia Codex",
+          "url": "https://www.vusitien.click/"
         }
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            background: #fff;
-            padding: 3rem;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            border-radius: 8px;
-        }
-        h1 {
-            font-size: 2.5rem;
-            font-weight: 400;
-            text-align: center;
-            margin-bottom: 2rem;
-            border-bottom: 1px solid #eee;
-            padding-bottom: 1rem;
-        }
-        h2 {
-            font-size: 1.5rem;
-            font-weight: 400;
-            margin-top: 2rem;
-            margin-bottom: 1rem;
-            color: var(--primary-color, #1a1a1a);
-        }
-        p, ul {
-            margin-bottom: 1.5rem;
-        }
-        li {
-            margin-bottom: 0.5rem;
-        }
-    </style>
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.vusitien.click/privacy#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Trang Chủ", "item": "https://www.vusitien.click/" },
+          { "@type": "ListItem", "position": 2, "name": "Chính Sách Bảo Mật", "item": "https://www.vusitien.click/privacy" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    body {
+      background-color: var(--bg-parchment, #faf9f6);
+      color: var(--text-main, #2c2c2c);
+      font-family: 'Georgia', serif;
+      line-height: 1.8;
+      margin: 0;
+    }
+    .legal-nav {
+      background: #0B1510;
+      color: #F8F5EE;
+      border-bottom: 1px solid rgba(197, 155, 75, 0.35);
+      font-family: var(--font-ui, sans-serif);
+    }
+    .legal-nav-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .legal-brand {
+      color: #FCD34D;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 0.06em;
+    }
+    .legal-links {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      font-size: 0.875rem;
+    }
+    .legal-links a {
+      color: #E7E5E4;
+      text-decoration: none;
+      padding: 0.25rem 0;
+    }
+    .legal-links a:hover { color: #FCD34D; }
+    .container {
+      max-width: 820px;
+      margin: 2rem auto;
+      background: #fff;
+      padding: 2.5rem 2.25rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      border-radius: 12px;
+      border: 1px solid #E4D9C0;
+    }
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 1rem;
+      color: #10261C;
+    }
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-top: 2rem;
+      margin-bottom: 0.85rem;
+      color: #10261C;
+    }
+    p, ul { margin-bottom: 1.25rem; }
+    li { margin-bottom: 0.5rem; }
+    .legal-footer {
+      max-width: 820px;
+      margin: 0 auto 2.5rem;
+      padding: 0 1.5rem;
+      text-align: center;
+      font-family: var(--font-ui, sans-serif);
+      font-size: 0.85rem;
+      color: #57534E;
+    }
+    .legal-footer a { color: #064E3B; text-decoration: underline; margin: 0 0.5rem; }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Chính Sách Bảo Mật</h1>
-        <p>Tuân thủ theo Nghị định 13/2023/NĐ-CP về Bảo vệ Dữ liệu Cá nhân tại Việt Nam, Sophia Codex cam kết bảo vệ sự riêng tư và dữ liệu của bạn.</p>
-
-        <h2>1. Mục Đích Thu Thập</h2>
-        <p>Chúng tôi chỉ thu thập dữ liệu nhằm mục đích cung cấp trải nghiệm đọc triết học cá nhân hóa, duy trì tài khoản và cải thiện chất lượng dịch vụ của nền tảng.</p>
-
-        <h2>2. Dữ Liệu Thu Thập</h2>
-        <ul>
-            <li><strong>Thông tin cơ bản:</strong> Email để xác thực tài khoản và liên lạc khi cần thiết.</li>
-            <li><strong>Dữ liệu sử dụng:</strong> Tiến độ đọc các tác phẩm triết học, đánh dấu trang và các trích dẫn cá nhân do bạn tạo ra.</li>
-        </ul>
-
-        <h2>3. Biện Pháp Bảo Mật</h2>
-        <p>Dữ liệu của bạn được bảo vệ qua các lớp bảo mật tiêu chuẩn ngành:</p>
-        <ul>
-            <li>Mật khẩu được mã hóa an toàn bằng thuật toán <strong>argon2id</strong>.</li>
-            <li>Toàn bộ lưu lượng truy cập được mã hóa qua <strong>SSL/TLS</strong>.</li>
-            <li>Quản lý phiên đăng nhập (sessions revocable) cho phép bạn chủ động thu hồi quyền truy cập từ các thiết bị khác.</li>
-        </ul>
-
-        <h2>4. Quyền Của Người Dùng</h2>
-        <p>Bạn có toàn quyền kiểm soát dữ liệu cá nhân của mình:</p>
-        <ul>
-            <li><strong>Quyền xem và sửa:</strong> Truy cập và chỉnh sửa thông tin cá nhân bất kỳ lúc nào trong phần cài đặt tài khoản.</li>
-            <li><strong>Quyền xóa vĩnh viễn:</strong> Yêu cầu xóa tài khoản và toàn bộ dữ liệu liên quan. Quá trình này không thể đảo ngược.</li>
-        </ul>
-
-        <h2>5. Liên Hệ Bảo Mật</h2>
-        <p>Mọi thắc mắc hoặc yêu cầu liên quan đến quyền riêng tư, vui lòng liên hệ với bộ phận hỗ trợ của chúng tôi qua email: security@sophiacodex.com.</p>
+  <header class="legal-nav">
+    <div class="legal-nav-inner">
+      <a href="/" class="legal-brand">SOPHIA CODEX</a>
+      <nav class="legal-links" aria-label="Điều hướng chính">
+        <a href="/">Trang Chủ</a>
+        <a href="/thu-vien">Thư Viện</a>
+        <a href="/blog">Blog Minh Triết</a>
+        <a href="/pricing">Gói Hội Viên</a>
+      </nav>
     </div>
-    <!-- SEO, GEO & Retention Tracking Engine -->
-    <script defer src="js/seo-tracking.js"></script>
+  </header>
+
+  <main class="container">
+    <h1>Chính Sách Bảo Mật</h1>
+    <p>Tuân thủ theo Nghị định 13/2023/NĐ-CP về Bảo vệ Dữ liệu Cá nhân tại Việt Nam, <strong>Sophia Codex</strong> (<code>https://www.vusitien.click</code>) cam kết tôn trọng và bảo vệ tuyệt đối sự riêng tư, dữ liệu tài khoản và lịch sử đọc sách triết học của mọi độc giả.</p>
+
+    <h2>1. Mục Đích Thu Thập Dữ Liệu</h2>
+    <p>Chúng tôi chỉ thu thập dữ liệu ở mức tối thiểu cần thiết nhằm cung cấp trải nghiệm đọc triết học cá nhân hóa, đồng bộ tiến độ đọc giữa các thiết bị, duy trì phiên đăng nhập an toàn, kích hoạt đặc quyền hội viên Premium và cải thiện chất lượng nội dung học thuật trên nền tảng.</p>
+
+    <h2>2. Các Nhóm Dữ Liệu Được Thu Thập</h2>
+    <ul>
+      <li><strong>Thông tin định danh tài khoản:</strong> Địa chỉ email và tên hiển thị dùng để đăng nhập, xác thực tài khoản, khôi phục mật khẩu và liên hệ hỗ trợ kỹ thuật.</li>
+      <li><strong>Dữ liệu học tập &amp; chiêm nghiệm:</strong> Tiến độ đọc các tác phẩm kinh điển, chương đã đánh dấu (bookmark), ghi chú cá nhân, danh ngôn đã lưu và lịch sử câu hỏi tương tác với Trợ lý Socrates AI.</li>
+      <li><strong>Dữ liệu đo lường ẩn danh:</strong> Thống kê lượt xem trang, thời lượng đọc và tương tác tính năng thông qua Google Analytics 4 (GA4) nhằm tối ưu hiệu năng hiển thị và tốc độ tải trang; chúng tôi không bán hoặc chia sẻ dữ liệu cá nhân cho bên thứ ba vì mục đích quảng cáo.</li>
+    </ul>
+
+    <h2>3. Cookie, Phiên Đăng Nhập &amp; Lưu Trữ Cục Bộ</h2>
+    <p>Sophia Codex sử dụng cookie phiên thiết yếu có gắn cờ bảo mật (<code>HttpOnly</code>, <code>SameSite=Lax</code>, <code>Secure</code> trên HTTPS) để duy trì trạng thái đăng nhập và chống giả mạo yêu cầu (CSRF). Tùy chọn giao diện đọc (Sáng/Sepia/Tối, cỡ chữ) được lưu tại bộ nhớ cục bộ của trình duyệt (<code>localStorage</code>) nhằm mang lại trải nghiệm mượt mà nhất.</p>
+
+    <h2>4. Biện Pháp Bảo Mật &amp; Thời Gian Lưu Trữ</h2>
+    <p>Mọi dữ liệu của bạn đều được bảo vệ theo tiêu chuẩn bảo mật hiện đại:</p>
+    <ul>
+      <li>Mật khẩu được băm một chiều an toàn bằng thuật toán <strong>Argon2id</strong>, không bao giờ lưu ở dạng văn bản thuần.</li>
+      <li>Toàn bộ lưu lượng truyền tải giữa trình duyệt và máy chủ được mã hóa bằng giao thức <strong>HTTPS (SSL/TLS)</strong>.</li>
+      <li>Cơ chế quản lý phiên đăng nhập có thể thu hồi (revocable sessions) giúp bạn đăng xuất từ xa và tự động dọn dẹp phiên/token hết hạn định kỳ hằng ngày.</li>
+      <li>Dữ liệu tài khoản được lưu trữ trong suốt thời gian bạn sử dụng dịch vụ và sẽ bị xóa hoàn toàn khi có yêu cầu xóa tài khoản.</li>
+    </ul>
+
+    <h2>5. Quyền Của Chủ Thể Dữ Liệu</h2>
+    <p>Bạn có toàn quyền kiểm soát thông tin cá nhân của mình trên Sophia Codex:</p>
+    <ul>
+      <li><strong>Quyền truy cập &amp; chỉnh sửa:</strong> Xem, cập nhật hồ sơ cá nhân và đổi mật khẩu bất kỳ lúc nào tại trang <a href="/account">Quản lý tài khoản</a>.</li>
+      <li><strong>Quyền rút lại sự đồng ý &amp; xóa dữ liệu:</strong> Yêu cầu xóa vĩnh viễn tài khoản cùng toàn bộ lịch sử đọc, ghi chú và phiên đăng nhập liên quan.</li>
+    </ul>
+
+    <h2>6. Liên Hệ Về Quyền Riêng Tư</h2>
+    <p>Mọi câu hỏi, khiếu nại hoặc yêu cầu thực thi quyền bảo vệ dữ liệu cá nhân, vui lòng liên hệ đội ngũ bảo mật Sophia Codex qua email: <strong>security@sophiacodex.com</strong>. Chúng tôi phản hồi trong vòng 48 giờ làm việc.</p>
+  </main>
+
+  <footer class="legal-footer">
+    <p>© 2026 Sophia Codex — Thư Viện Triết Học Toàn Văn. <a href="/">Trang Chủ</a> • <a href="/thu-vien">Thư Viện</a> • <a href="/terms">Điều Khoản Dịch Vụ</a></p>
+  </footer>
+  <!-- SEO, GEO & Retention Tracking Engine -->
+  <script defer src="/js/seo-tracking.js"></script>
 </body>
 </html>

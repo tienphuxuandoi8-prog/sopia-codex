@@ -81,8 +81,8 @@ const PHILOSOPHY_DATA = {
       title: "Hoàng đế Triết gia La Mã",
       era: "121 – 180 SCN",
       school: "Chủ nghĩa Khắc Kỷ (Stoicism)",
-      avatar: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Marcus_Aurelius_Louvre_MR561_n01.jpg/400px-Marcus_Aurelius_Louvre_MR561_n01.jpg",
-      fallbackAvatar: "https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=300&auto=format&fit=crop&q=80",
+      avatar: "/assets/philosophers/marcus-aurelius.jpg",
+      fallbackAvatar: "/assets/philosophers/marcus-aurelius.jpg",
       quote: "Hạnh phúc cuộc đời bạn phụ thuộc vào chất lượng những suy nghĩ của bạn.",
       bio: "Vị hoàng đế cuối cùng trong thời kỳ 'Năm vị minh quân' của Đế quốc La Mã. Giữa sa trường và đại dịch Antonine, ông viết 'Suy Tưởng' như một tấm gương soi chiếu nội tâm.",
       bookId: "suy-tuong",
@@ -94,8 +94,8 @@ const PHILOSOPHY_DATA = {
       title: "Cội nguồn Triết học Phương Tây",
       era: "428 – 348 TCN",
       school: "Triết học Cổ điển Hy Lạp",
-      avatar: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg/400px-%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg",
-      fallbackAvatar: "https://images.unsplash.com/photo-1544717305-2782549b5136?w=300&auto=format&fit=crop&q=80",
+      avatar: "/assets/philosophers/socrates-plato.jpg",
+      fallbackAvatar: "/assets/philosophers/socrates-plato.jpg",
       quote: "Một cuộc đời không có sự chất vấn và tự soi chiếu là một cuộc đời không đáng sống.",
       bio: "Học trò xuất sắc của Socrates và thầy của Aristotle. Ông sáng lập Viện Hàn lâm Athens - cơ sở giáo dục đại học đầu tiên của thế giới phương Tây.",
       bookId: "cong-hoa",
@@ -107,8 +107,8 @@ const PHILOSOPHY_DATA = {
       title: "Bậc thầy Đạo Gia",
       era: "Thế kỷ 6 TCN",
       school: "Triết học Phương Đông",
-      avatar: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Zhang_Lu-Laozi_Riding_an_Ox.jpg/400px-Zhang_Lu-Laozi_Riding_an_Ox.jpg",
-      fallbackAvatar: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=300&auto=format&fit=crop&q=80",
+      avatar: "/assets/philosophers/lao-tzu.jpg",
+      fallbackAvatar: "/assets/philosophers/lao-tzu.jpg",
       quote: "Biết người là thông minh, biết mình mới là bậc đại giác ngộ.",
       bio: "Triết gia huyền thoại của Trung Hoa cổ đại, người sáng lập trường phái Đạo gia với tư tưởng Vô vi (thuận theo quy luật tự nhiên, không cưỡng cầu tư lợi).",
       bookId: "dao-duc-kinh",
@@ -120,8 +120,8 @@ const PHILOSOPHY_DATA = {
       title: "Nhà tư tưởng Hiện sinh Đức",
       era: "1844 – 1900",
       school: "Chủ nghĩa Hiện sinh",
-      avatar: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg/400px-Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg",
-      fallbackAvatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&auto=format&fit=crop&q=80",
+      avatar: "/assets/philosophers/nietzsche.jpg",
+      fallbackAvatar: "/assets/philosophers/nietzsche.jpg",
       quote: "Kẻ nào có một lý do 'Tại sao' để sống, kẻ đó có thể chịu đựng hầu hết mọi 'Như thế nào'.",
       bio: "Nhà triết học văn hóa người Đức với những tư tưởng chấn động về cái chết của Thượng đế, Ý chí quyền lực và hình mẫu Con người siêu việt (Übermensch).",
       bookId: "zarathustra",
@@ -133,8 +133,8 @@ const PHILOSOPHY_DATA = {
       title: "Nhà tư tưởng Tự do & Khai Sáng",
       era: "1806 – 1873",
       school: "Thời kỳ Khai Sáng",
-      avatar: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/John_Stuart_Mill_by_London_Stereoscopic_Company%2C_c1870.jpg/400px-John_Stuart_Mill_by_London_Stereoscopic_Company%2C_c1870.jpg",
-      fallbackAvatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&auto=format&fit=crop&q=80",
+      avatar: "/assets/philosophers/john-stuart-mill.jpg",
+      fallbackAvatar: "/assets/philosophers/john-stuart-mill.jpg",
       quote: "Tự do tư tưởng và tự do tranh luận là điều kiện tiên quyết cho sự tiến bộ của toàn thể nhân loại.",
       bio: "Triết gia kinh tế học chính trị người Anh, người đặt nền móng vĩ đại bảo vệ quyền tự do cá nhân trước sự độc đoán của số đông xã hội.",
       bookId: "ban-ve-tu-do",
@@ -158,8 +158,8 @@ const PHILOSOPHY_DATA = {
       readersCount: "48,500+",
       featured: true,
       tagline: "Tuyệt tác triết học về Đạo tự nhiên, Vô vi và sự hài hòa tối thượng",
-      coverImage: "assets/covers/dao-duc-kinh.svg",
-      fallbackCover: "assets/covers/dao-duc-kinh.svg",
+      coverImage: "/assets/covers/dao-duc-kinh.svg",
+      fallbackCover: "/assets/covers/dao-duc-kinh.svg",
       bgmTheme: "Giai điệu Sáo Trúc & Chuông Thiền Ngũ Cung",
       studioAudioUrl: "https://cdn.freesound.org/previews/416/416174_5121236-lq.mp3",
       coverTheme: {
@@ -190,8 +190,8 @@ const PHILOSOPHY_DATA = {
       readersCount: "38,200+",
       featured: true,
       tagline: "Nhật ký tự rèn luyện nội tâm của vị Hoàng đế vĩ đại nhất thành Rome",
-      coverImage: "assets/covers/suy-tuong.svg",
-      fallbackCover: "assets/covers/suy-tuong.svg",
+      coverImage: "/assets/covers/suy-tuong.svg",
+      fallbackCover: "/assets/covers/suy-tuong.svg",
       bgmTheme: "Giai điệu Đàn Hạc Thư Phòng & Sa Trường",
       studioAudioUrl: "https://cdn.freesound.org/previews/519/519065_9329737-lq.mp3",
       coverTheme: {
@@ -222,8 +222,8 @@ const PHILOSOPHY_DATA = {
       readersCount: "44,600+",
       featured: true,
       tagline: "Khảo sát vĩ đại nhất về Công lý, Nhà nước lý tưởng và Chân lý tối thượng",
-      coverImage: "assets/covers/cong-hoa.svg",
-      fallbackCover: "assets/covers/cong-hoa.svg",
+      coverImage: "/assets/covers/cong-hoa.svg",
+      fallbackCover: "/assets/covers/cong-hoa.svg",
       bgmTheme: "Giai điệu Đàn Lia Hy Lạp Cổ",
       studioAudioUrl: "https://cdn.freesound.org/previews/588/588234_11861866-lq.mp3",
       coverTheme: {
@@ -254,8 +254,8 @@ const PHILOSOPHY_DATA = {
       readersCount: "31,200+",
       featured: false,
       tagline: "Bản hùng ca triết học về sự thức tỉnh, lòng can đảm và Siêu nhân (Übermensch)",
-      coverImage: "assets/covers/zarathustra.svg",
-      fallbackCover: "assets/covers/zarathustra.svg",
+      coverImage: "/assets/covers/zarathustra.svg",
+      fallbackCover: "/assets/covers/zarathustra.svg",
       bgmTheme: "Giai điệu Vĩ Cầm Trầm Mặc Đỉnh Núi Tuyết",
       studioAudioUrl: "https://cdn.freesound.org/previews/469/469989_9083316-lq.mp3",
       coverTheme: {
@@ -286,8 +286,8 @@ const PHILOSOPHY_DATA = {
       readersCount: "25,600+",
       featured: false,
       tagline: "Tuyên ngôn bất hủ bảo vệ quyền tự do tư tưởng và giới hạn quyền lực xã hội",
-      coverImage: "assets/covers/ban-ve-tu-do.svg",
-      fallbackCover: "assets/covers/ban-ve-tu-do.svg",
+      coverImage: "/assets/covers/ban-ve-tu-do.svg",
+      fallbackCover: "/assets/covers/ban-ve-tu-do.svg",
       bgmTheme: "Giai điệu Thính Phòng Cổ Điển Oxford",
       studioAudioUrl: "https://cdn.freesound.org/previews/519/519065_9329737-lq.mp3",
       coverTheme: {
@@ -433,7 +433,28 @@ if (fs.existsSync(dbPath)) {
       );
     });
   }
-  console.log(`  ✓ Đã đồng bộ thành công ${totalChapters} chương vào SQLite sophia.db!`);
+
+  // Đồng bộ bảng philosophers (ảnh local, bio, quote) vào SQLite
+  const upsertPhil = db.prepare(`
+    INSERT OR REPLACE INTO philosophers (id, name, title, era, school, avatar, fallback_avatar, quote, bio, book_id, color)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `);
+  for (const p of PHILOSOPHY_DATA.philosophers) {
+    upsertPhil.run(
+      p.id,
+      p.name,
+      p.title || '',
+      p.era || '',
+      p.school || '',
+      p.avatar || '',
+      p.fallbackAvatar || '',
+      p.quote || '',
+      p.bio || '',
+      p.bookId || '',
+      p.color || ''
+    );
+  }
+  console.log(`  ✓ Đã đồng bộ thành công ${totalChapters} chương và ${PHILOSOPHY_DATA.philosophers.length} triết gia vào SQLite sophia.db!`);
 }
 
 // 5. Đồng bộ sang thư mục public/ (nếu tồn tại)
@@ -484,8 +505,14 @@ if (fs.existsSync(publicDir)) {
     fs.writeFileSync(pubIndexHtml, rootHtml, 'utf8');
   }
 
-  // Đồng bộ các file tĩnh quan trọng sang public/ (SEO, GEO, AEO, Library)
-  const syncFiles = ['library.html', 'sitemap.xml', 'robots.txt', 'llms.txt', 'llms-full.txt', 'pricing.html', 'privacy.html', 'terms.html', '404.html'];
+  // Đồng bộ các file tĩnh quan trọng sang public/ (SEO, GEO, AEO, Library, Auth; TUYỆT ĐỐI KHÔNG copy admin.html vào public/)
+  const syncFiles = [
+    'library.html', 'sitemap.xml', 'robots.txt', 'llms.txt', 'llms-full.txt',
+    'pricing.html', 'privacy.html', 'terms.html', '404.html',
+    'login.html', 'register.html', 'forgot-password.html', 'reset-password.html',
+    'verify-email.html', 'account.html', 'payment-result.html', 'sw.js',
+    'favicon-32x32.png', 'favicon-16x16.png'
+  ];
   syncFiles.forEach(f => {
     const src = path.join(__dirname, '..', f);
     const dest = path.join(publicDir, f);

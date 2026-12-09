@@ -27,6 +27,7 @@ const Auth = (() => {
         _isPremium = data.isPremium || false;
         _premiumUntil = data.premiumUntil || null;
         _aiQuota = data.aiQuota || null;
+      } catch (err) {
         // Fallback đọc user từ localStorage (hỗ trợ chế độ ngoại tuyến / file mode)
         const localUser = localStorage.getItem('sophia_user');
         if (localUser) {

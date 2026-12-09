@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
     <title>Đăng nhập — Sophia Codex</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,7 +28,7 @@
         }
     </script>
     <script src="https://unpkg.com/lucide@latest"></script>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="/css/style.css">
     <style>
         .loading-spinner { border: 2px solid transparent; border-top-color: currentColor; border-radius: 50%; width: 1.25rem; height: 1.25rem; animation: spin 1s linear infinite; display: none; }
         @keyframes spin { to { transform: rotate(360deg); } }
@@ -46,7 +47,7 @@
         <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-emerald-900 via-gold-500 to-emerald-900"></div>
         
         <div class="text-center mb-6">
-            <a href="index.html" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-emerald-950 text-parchment-100 mb-4 hover:scale-105 transition-transform shadow-md">
+            <a href="/" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-emerald-950 text-parchment-100 mb-4 hover:scale-105 transition-transform shadow-md">
                 <i data-lucide="feather"></i>
             </a>
             <h1 class="font-display text-3xl font-bold text-emerald-950 mb-2">Sophia Codex</h1>
@@ -75,7 +76,7 @@
             <div>
                 <div class="flex items-center justify-between mb-1">
                     <label for="password" class="block text-sm font-medium text-slate-700 font-sans">Mật khẩu</label>
-                    <a href="forgot-password.html" class="text-xs font-sans text-emerald-800 hover:text-emerald-950 hover:underline">Quên mật khẩu?</a>
+                    <a href="/forgot-password" class="text-xs font-sans text-emerald-800 hover:text-emerald-950 hover:underline">Quên mật khẩu?</a>
                 </div>
                 <div class="relative">
                     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -96,20 +97,20 @@
 
         <div class="mt-6 text-center text-sm font-sans">
             <span class="text-slate-600">Chưa có tài khoản?</span>
-            <a href="register.html" class="font-medium text-emerald-800 hover:text-emerald-950 hover:underline ml-1">Đăng ký ngay</a>
+            <a href="/register" class="font-medium text-emerald-800 hover:text-emerald-950 hover:underline ml-1">Đăng ký ngay</a>
         </div>
         
         <div class="mt-6 pt-5 border-t border-parchment-200 text-center">
-            <a href="index.html" class="inline-flex items-center text-sm font-sans text-slate-500 hover:text-emerald-950 transition-colors">
+            <a href="/" class="inline-flex items-center text-sm font-sans text-slate-500 hover:text-emerald-950 transition-colors">
                 <i data-lucide="arrow-left" class="h-4 w-4 mr-1"></i> Về Thư viện Độc giả
             </a>
         </div>
     </div>
 
     <!-- Scripts -->
-    <script src="js/core/api.js"></script>
-    <script src="js/core/auth.js"></script>
-    <script src="js/core/dom.js"></script>
+    <script src="/js/core/api.js"></script>
+    <script src="/js/core/auth.js"></script>
+    <script src="/js/core/dom.js"></script>
     <script>
         lucide.createIcons();
 
@@ -133,7 +134,7 @@
                 // Nếu muốn vào admin mà đã là admin thì mới tự chuyển hướng
                 if (next && next.includes('admin')) {
                     if (isAdmin) {
-                        window.location.href = 'admin.html';
+                        window.location.href = '/admin';
                         return;
                     }
                 } else if (next) {
@@ -229,11 +230,11 @@
                     Toast.success('Đăng nhập thành công!');
                 }
 
-                let targetUrl = 'index.html';
-                if (next && next !== '/' && next !== '/login.html' && next !== 'login.html') {
+                let targetUrl = '/';
+                if (next && next !== '/' && next !== '/login.html' && next !== '/login') {
                     targetUrl = next.replace(/^\//, '');
                 } else if (isAdmin) {
-                    targetUrl = 'admin.html';
+                    targetUrl = '/admin';
                 }
 
                 setTimeout(() => {

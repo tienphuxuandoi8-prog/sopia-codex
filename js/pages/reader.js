@@ -543,7 +543,7 @@ class ReaderEngine {
           Bạn vừa đọc xong phần trích đoạn mở đầu. Để chiêm nghiệm trọn vẹn toàn bộ văn bản gốc cùng các chú giải triết học sâu sắc và đàm đạo không giới hạn với Socrates AI, hãy nâng cấp tài khoản của bạn.
         </p>
         <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-          <a href="/pricing.html" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 font-bold text-sm shadow-md transition-all">
+          <a href="/pricing" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 font-bold text-sm shadow-md transition-all">
             ✨ Mở Khóa Toàn Bộ Chỉ Từ 49.000đ
           </a>
           <button onclick="if(window.Auth && !window.Auth.isLoggedIn()) window.location.href='/login.html?next='+encodeURIComponent(window.location.pathname+window.location.search);" class="px-5 py-2.5 rounded-full bg-stone-800/80 hover:bg-stone-700 text-stone-200 text-sm border border-stone-700 transition-all">

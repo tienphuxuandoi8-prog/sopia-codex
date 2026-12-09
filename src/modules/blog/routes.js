@@ -154,8 +154,9 @@ router.get('/:slug', (req, res) => {
     }
 
     const defaultHost = 'www.vusitien.click';
-    const host = req.get('host') || defaultHost;
-    const isLocal = host.includes('localhost') || host.includes('127.0.0.1');
+    const reqHost = req.get('host') || defaultHost;
+    const isLocal = reqHost.includes('localhost') || reqHost.includes('127.0.0.1');
+    const host = isLocal ? reqHost : defaultHost;
     const protocol = isLocal ? 'http' : 'https';
     const canonicalUrl = `${protocol}://${host}/blog/${post.slug}`;
     let rawCover = post.cover_image || '/assets/blog/blog-default.jpg';

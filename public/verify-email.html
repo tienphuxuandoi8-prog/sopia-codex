@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Xác thực Email - Sopia Codex</title>
+  <meta name="robots" content="noindex, nofollow">
+    <title>Xác thực Email - Sophia Codex</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -27,7 +28,7 @@
         }
     </script>
     <script src="https://unpkg.com/lucide@latest"></script>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="/css/style.css">
     <style>
         .loader {
             border: 4px solid #eee8d5;
@@ -45,6 +46,7 @@
     <div class="max-w-md w-full bg-white/80 backdrop-blur-md rounded-2xl shadow-xl border border-parchment-200 p-8 text-center relative overflow-hidden" id="card">
         <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-emerald-900 via-gold-500 to-emerald-900"></div>
         
+        <h1 class="sr-only">Xác Thực Email — Sophia Codex</h1>
         <div id="loadingState">
             <div class="loader mb-4"></div>
             <h2 class="font-display text-xl font-bold text-emerald-950 mb-2">Đang xác thực email...</h2>
@@ -57,7 +59,7 @@
             </div>
             <h2 class="font-display text-2xl font-bold text-emerald-950 mb-4">Thành công!</h2>
             <p class="text-slate-600 font-sans text-sm mb-6">Tài khoản của bạn đã được kích hoạt thành công!</p>
-            <a href="login.html" class="w-full flex justify-center items-center py-2.5 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-parchment-50 bg-emerald-950 hover:bg-emerald-900 font-sans transition-colors">
+            <a href="/login" class="w-full flex justify-center items-center py-2.5 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-parchment-50 bg-emerald-950 hover:bg-emerald-900 font-sans transition-colors">
                 Đăng nhập ngay
             </a>
         </div>
@@ -86,9 +88,9 @@
         </div>
     </div>
 
-    <script src="js/core/api.js"></script>
-    <script src="js/core/auth.js"></script>
-    <script src="js/core/dom.js"></script>
+    <script src="/js/core/api.js"></script>
+    <script src="/js/core/auth.js"></script>
+    <script src="/js/core/dom.js"></script>
     <script>
         lucide.createIcons();
 

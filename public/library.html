@@ -36,26 +36,12 @@
 
         gtag('config', 'G-S9D1Q8DP1L');
     </script>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/app.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        parchment: { 50: '#fdfbf7', 100: '#f6f2e6', 200: '#ebe3c8', 300: '#dfd1a1', 400: '#d1ba74', 500: '#c5a350', 600: '#b7893d', 700: '#996932', 800: '#80562e', 900: '#684728', 950: '#3c2714' },
-                        forest: { 50: '#f2f8f5', 100: '#e1f0e8', 200: '#c3dfd1', 300: '#95c6b1', 400: '#60a68a', 500: '#418b6f', 600: '#306e57', 700: '#285847', 800: '#22473a', 900: '#1d3b31', 950: '#0f211c' },
-                        gold: { 400: '#fbbf24', 500: '#d4af37', 600: '#aa8c2c' }
-                    },
-                    fontFamily: {
-                        serif: ['"Playfair Display"', '"Merriweather"', 'serif'],
-                        sans: ['"Inter"', 'system-ui', 'sans-serif'],
-                    }
-                }
-            }
-        };
-    </script>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="/css/style.css">
     <style>
         body { background-color: #fdfbf7; color: #1a202c; }
         .tab-content { display: none; }
@@ -246,17 +232,17 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16 items-center">
                 <div class="flex items-center space-x-4">
-                    <a href="index.html" class="flex items-center space-x-2 group">
+                    <a href="/" class="flex items-center space-x-2 group">
                         <i class="fas fa-book-open text-gold-500 text-xl group-hover:scale-110 transition-transform"></i>
                         <span class="font-serif text-xl font-bold tracking-wider text-gold-500">Sophia Codex</span>
                     </a>
                 </div>
                 <div class="flex items-center space-x-4 sm:space-x-6">
-                    <a href="index.html" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-gold-500/20 hover:bg-gold-500/30 text-gold-400 border border-gold-500/30 transition-all">
+                    <a href="/" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-gold-500/20 hover:bg-gold-500/30 text-gold-400 border border-gold-500/30 transition-all">
                         <i class="fas fa-arrow-left"></i>
                         <span>Về Khám Phá Sách</span>
                     </a>
-                    <a href="account.html" class="hover:text-gold-500 transition-colors text-sm"><i class="fas fa-user-circle mr-1"></i> <span id="navUserName">Tài Khoản</span></a>
+                    <a href="/account" class="hover:text-gold-500 transition-colors text-sm"><i class="fas fa-user-circle mr-1"></i> <span id="navUserName">Tài Khoản</span></a>
                     <button id="logoutBtn" class="text-xs sm:text-sm border border-parchment-300 hover:bg-parchment-200 hover:text-forest-900 px-3 py-1 rounded transition-colors">Đăng xuất</button>
                 </div>
             </div>
@@ -270,7 +256,7 @@
                 <i class="fas fa-info-circle text-amber-600"></i>
                 <span>Bạn đang xem Tủ Sách ở chế độ Khách (dữ liệu lưu trên trình duyệt này). Đăng nhập để đồng bộ đám mây!</span>
             </span>
-            <a href="login.html?next=library.html" class="px-3 py-1 bg-forest-900 text-gold-400 font-semibold rounded-lg text-xs hover:bg-forest-800 transition-colors ml-3 shrink-0">Đăng Nhập Ngay</a>
+            <a href="/login?next=/thu-vien" class="px-3 py-1 bg-forest-900 text-gold-400 font-semibold rounded-lg text-xs hover:bg-forest-800 transition-colors ml-3 shrink-0">Đăng Nhập Ngay</a>
         </div>
     </div>
 
@@ -428,7 +414,7 @@
         document.getElementById('logoutBtn')?.addEventListener('click', () => {
             localStorage.removeItem('token');
             localStorage.removeItem('sophia_user');
-            window.location.href = 'login.html';
+            window.location.href = '/login';
         });
 
         // Tab Switching
@@ -883,6 +869,6 @@
         }
     </script>
     <!-- SEO, GEO & Retention Tracking Engine -->
-    <script defer src="js/seo-tracking.js"></script>
+    <script defer src="/js/seo-tracking.js"></script>
 </body>
 </html>

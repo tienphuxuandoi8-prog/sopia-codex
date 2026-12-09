@@ -1,6 +1,6 @@
 # ==========================================
 # SOPHIA CODEX - ROBOTS.TXT
-# Chuẩn hóa Technical SEO, AEO & GEO
+# Chuẩn hóa Technical SEO, AEO & GEO (100% Clean URLs)
 # ==========================================
 
 # 1. Cấu hình chung cho mọi Web Crawler & Search Engine
@@ -16,99 +16,157 @@ Allow: /kinh-dien/
 Allow: /triet-gia/
 Allow: /blog
 Allow: /blog/
-Allow: /library.html
-Allow: /pricing.html
-Allow: /privacy.html
-Allow: /terms.html
-Allow: /views/blog-list.html
-Allow: /views/blog-detail.html
 Allow: /assets/
 Allow: /css/
 Allow: /js/
 
-# Chặn thu thập dữ liệu khu vực bảo mật, tài khoản và quản trị
+# Chặn thu thập dữ liệu khu vực bảo mật, tài khoản, quản trị và thư mục nội bộ
 Disallow: /admin
 Disallow: /admin.html
-Disallow: /views/admin.html
+Disallow: /views/
 Disallow: /account
 Disallow: /account.html
 Disallow: /login
+Disallow: /login.html
 Disallow: /register
+Disallow: /register.html
 Disallow: /forgot-password
+Disallow: /forgot-password.html
 Disallow: /reset-password
+Disallow: /reset-password.html
 Disallow: /verify-email
+Disallow: /verify-email.html
+Disallow: /payment-result
+Disallow: /payment-result.html
 Disallow: /api/admin/
 Disallow: /api/auth/
 Disallow: /api/payments/
 Disallow: /data/
 Disallow: /server/
 Disallow: /prisma/
-Disallow: /login.html
-Disallow: /register.html
-Disallow: /forgot-password.html
-Disallow: /reset-password.html
-Disallow: /verify-email.html
 
 # 2. Cấu hình tối ưu hóa cho AI Search & GEO (Generative Engine Optimization)
-# Cho phép GPTBot (OpenAI / ChatGPT Search) cào nội dung triết học để trích dẫn
 User-agent: GPTBot
 Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /admin
 Disallow: /admin.html
+Disallow: /account
 Disallow: /account.html
+Disallow: /login
+Disallow: /register
+Disallow: /views/
 Disallow: /api/admin/
+Disallow: /api/auth/
+Disallow: /api/payments/
+Disallow: /data/
+Disallow: /server/
+Disallow: /prisma/
 
-# Cho phép PerplexityBot (Perplexity AI) trích dẫn nguồn học thuật
 User-agent: PerplexityBot
 Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /admin
 Disallow: /admin.html
+Disallow: /account
 Disallow: /account.html
+Disallow: /login
+Disallow: /register
+Disallow: /views/
 Disallow: /api/admin/
+Disallow: /api/auth/
+Disallow: /api/payments/
+Disallow: /data/
+Disallow: /server/
+Disallow: /prisma/
 
-# Cho phép Google-Extended (Google Gemini & AI Overviews)
 User-agent: Google-Extended
 Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /admin
 Disallow: /admin.html
+Disallow: /account
 Disallow: /account.html
+Disallow: /login
+Disallow: /register
+Disallow: /views/
 Disallow: /api/admin/
+Disallow: /api/auth/
+Disallow: /api/payments/
+Disallow: /data/
+Disallow: /server/
+Disallow: /prisma/
 
-# Cho phép ClaudeBot (Anthropic)
 User-agent: ClaudeBot
 Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /admin
 Disallow: /admin.html
+Disallow: /account
 Disallow: /account.html
+Disallow: /login
+Disallow: /register
+Disallow: /views/
 Disallow: /api/admin/
+Disallow: /api/auth/
+Disallow: /api/payments/
+Disallow: /data/
+Disallow: /server/
+Disallow: /prisma/
 
-# Cho phép Applebot-Extended (Apple Intelligence)
 User-agent: Applebot-Extended
 Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /admin
 Disallow: /admin.html
+Disallow: /account
 Disallow: /account.html
+Disallow: /login
+Disallow: /register
+Disallow: /views/
 Disallow: /api/admin/
+Disallow: /api/auth/
+Disallow: /api/payments/
+Disallow: /data/
+Disallow: /server/
+Disallow: /prisma/
 
-# Cho phép Cohere AI Crawler
 User-agent: cohere-ai
 Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /admin
 Disallow: /admin.html
+Disallow: /account
 Disallow: /account.html
+Disallow: /login
+Disallow: /register
+Disallow: /views/
 Disallow: /api/admin/
+Disallow: /api/auth/
+Disallow: /api/payments/
+Disallow: /data/
+Disallow: /server/
+Disallow: /prisma/
 
-# 3. Cấu hình chuyên biệt cho các Search Engines Quốc tế (Bing, Yandex, Baidu, Naver, Yahoo Japan)
-# Microsoft Bing / Bingbot
+# 3. Cấu hình chuyên biệt cho các Search Engines Quốc tế (Bing, Yandex, Baidu, Naver)
 User-agent: Bingbot
 Allow: /
 Crawl-delay: 1
 
-# Nga & Đông Âu: Yandex
 User-agent: YandexBot
 Allow: /
 Crawl-delay: 1
 
-# Trung Quốc: Baidu
 User-agent: Baiduspider
 Allow: /
 Crawl-delay: 1
 
-# Hàn Quốc: Naver Yeti
 User-agent: Yeti
 Allow: /
 Crawl-delay: 1

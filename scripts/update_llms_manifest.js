@@ -92,6 +92,8 @@ publishedPosts.forEach((p, idx) => {
 let llmsFull = fs.readFileSync('llms-full.txt', 'utf8');
 llmsFull = llmsFull.replace(/library\.html\?book=/g, 'kinh-dien/');
 llmsFull = llmsFull.replace(/library\.html\?philosopher=/g, 'triet-gia/');
+llmsFull = llmsFull.replace(/https:\/\/www\.vusitien\.click\/library\.html/g, 'https://www.vusitien.click/thu-vien');
+llmsFull = llmsFull.replace(/https:\/\/www\.vusitien\.click\/views\/blog-list\.html/g, 'https://www.vusitien.click/blog');
 
 const clusterHeader = '## 3. BÀI PHÂN TÍCH HỌC THUẬT & CHUYÊN LUẬN (TOPIC CLUSTERS)';
 if (llmsFull.includes(clusterHeader)) {

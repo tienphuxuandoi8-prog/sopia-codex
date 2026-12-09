@@ -20,10 +20,10 @@
     "@graph": [
       {
         "@type": "Product",
-        "@id": "https://www.vusitien.click/pricing.html#membership",
+        "@id": "https://www.vusitien.click/pricing#membership",
         "name": "Gói Hội Viên Triết Học Sophia Codex Premium",
         "description": "Mở khóa toàn văn 124 chương kinh điển, Audio Studio AI và đối thoại phản tư không giới hạn cùng Socrates AI.",
-        "image": "https://www.vusitien.click/assets/covers/suy-tuong.svg",
+        "image": "https://www.vusitien.click/assets/philosophers/marcus-aurelius.jpg",
         "brand": {
           "@type": "Brand",
           "name": "Sophia Codex"
@@ -40,16 +40,18 @@
               "name": "Gói Tầm Đạo (Theo Tháng)",
               "price": "49000",
               "priceCurrency": "VND",
+              "priceValidUntil": "2026-12-31",
               "availability": "https://schema.org/InStock",
-              "url": "https://www.vusitien.click/pricing.html"
+              "url": "https://www.vusitien.click/pricing"
             },
             {
               "@type": "Offer",
               "name": "Gói Triết Gia (Theo Năm / Trọn Đời)",
               "price": "399000",
               "priceCurrency": "VND",
+              "priceValidUntil": "2026-12-31",
               "availability": "https://schema.org/InStock",
-              "url": "https://www.vusitien.click/pricing.html"
+              "url": "https://www.vusitien.click/pricing"
             }
           ]
         }
@@ -67,7 +69,7 @@
             "@type": "ListItem",
             "position": 2,
             "name": "Đặc Quyền Hội Viên",
-            "item": "https://www.vusitien.click/pricing.html"
+            "item": "https://www.vusitien.click/pricing"
           }
         ]
       }
@@ -79,36 +81,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            ui: ['"Be Vietnam Pro"', 'sans-serif'],
-            display: ['"Playfair Display"', 'serif'],
-            reading: ['Lora', 'serif'],
-          },
-          colors: {
-            scholar: {
-              50: '#F5F8F6',
-              100: '#E4ECE7',
-              800: '#2A4339',
-              900: '#1D3028',
-            },
-            gold: {
-              400: '#D4AF37',
-              500: '#C5A028',
-              600: '#B08E20',
-            }
-          }
-        }
-      }
-    }
-  </script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="/css/style.css">
   <style>
     body { font-family: 'Be Vietnam Pro', sans-serif; background-color: #F5F8F6; color: #1f2937; }
     .font-display { font-family: 'Playfair Display', serif; }
@@ -119,20 +94,20 @@
   <!-- Nav -->
   <nav class="bg-white/80 backdrop-blur-md border-b border-scholar-100 sticky top-0 z-50">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-2 group">
+      <a href="/" class="flex items-center gap-2 group">
         <div class="w-8 h-8 bg-scholar-900 rounded-sm flex items-center justify-center transform group-hover:rotate-12 transition-transform duration-300">
           <i data-lucide="book-open" class="text-white w-5 h-5"></i>
         </div>
         <span class="font-display font-bold text-xl text-scholar-900 tracking-tight group-hover:text-gold-600 transition-colors">Sophia Codex</span>
       </a>
       <div class="flex items-center gap-4">
-        <a href="index.html" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-950 text-amber-200 border border-amber-500/30 hover:opacity-90 transition-all">
+        <a href="/" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-950 text-amber-200 border border-amber-500/30 hover:opacity-90 transition-all">
           <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
           <span>Về Thư Viện</span>
         </a>
-        <a href="library.html" class="text-sm font-medium text-gray-600 hover:text-scholar-900 transition-colors">Tủ Sách</a>
-        <a href="account.html" class="text-sm font-medium text-gray-600 hover:text-scholar-900 transition-colors" id="navAccountBtn" style="display: none;">Tài Khoản</a>
-        <a href="login.html" class="text-sm font-medium text-white bg-scholar-900 px-4 py-2 rounded-lg hover:bg-scholar-800 transition-colors" id="navLoginBtn">Đăng Nhập</a>
+        <a href="/thu-vien" class="text-sm font-medium text-gray-600 hover:text-scholar-900 transition-colors">Tủ Sách</a>
+        <a href="/account" class="text-sm font-medium text-gray-600 hover:text-scholar-900 transition-colors" id="navAccountBtn" style="display: none;">Tài Khoản</a>
+        <a href="/login" class="text-sm font-medium text-white bg-scholar-900 px-4 py-2 rounded-lg hover:bg-scholar-800 transition-colors" id="navLoginBtn">Đăng Nhập</a>
       </div>
     </div>
   </nav>
@@ -168,7 +143,7 @@
             <li class="flex gap-3 items-start text-gray-400 line-through"><i data-lucide="x" class="w-5 h-5 text-gray-300 mt-0.5 shrink-0"></i> <span>Giọng Đọc AI Trầm Ấm & Nhạc Thiền Định (Premium)</span></li>
           </ul>
         </div>
-        <a href="index.html" class="block w-full text-center py-3 px-4 rounded-xl border border-gray-300 text-gray-700 font-medium hover:bg-gray-50 transition-colors">Đang Sử Dụng</a>
+        <a href="/" class="block w-full text-center py-3 px-4 rounded-xl border border-gray-300 text-gray-700 font-medium hover:bg-gray-50 transition-colors">Đang Sử Dụng</a>
       </div>
 
       <!-- Premium Card -->
@@ -282,11 +257,11 @@
           </div>
 
           <div class="space-y-2 pt-2">
-            <a href="register.html?next=pricing.html" class="w-full py-3 px-4 rounded-xl bg-scholar-900 hover:bg-scholar-800 text-amber-200 font-bold text-xs flex items-center justify-center gap-2 shadow-md transition-colors">
+            <a href="/register?next=/pricing" class="w-full py-3 px-4 rounded-xl bg-scholar-900 hover:bg-scholar-800 text-amber-200 font-bold text-xs flex items-center justify-center gap-2 shadow-md transition-colors">
               <i data-lucide="user-plus" class="w-4 h-4"></i>
               <span>Đăng Ký Tài Khoản Mới (Miễn Phí)</span>
             </a>
-            <a href="login.html?next=pricing.html" class="w-full py-2.5 px-4 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors">
+            <a href="/login?next=/pricing" class="w-full py-2.5 px-4 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors">
               <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
               <span>Đã Có Tài Khoản? Đăng Nhập Ngay</span>
             </a>
@@ -428,13 +403,13 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/core/api.js"></script>
-  <script src="js/core/auth.js"></script>
-  <script src="js/core/payment-config.js"></script>
+  <script src="/js/core/api.js"></script>
+  <script src="/js/core/auth.js"></script>
+  <script src="/js/core/payment-config.js"></script>
   <script>
-    if (window.lucide) {
-      window.lucide.createIcons();
-    }
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) window.lucide.createIcons();
+    });
 
     // UI state
     let selectedPlan = 'month'; // 'month' or 'year'
@@ -653,6 +628,6 @@
     };
   </script>
   <!-- SEO, GEO & Retention Tracking Engine -->
-  <script defer src="js/seo-tracking.js"></script>
+  <script defer src="/js/seo-tracking.js"></script>
 </body>
 </html>

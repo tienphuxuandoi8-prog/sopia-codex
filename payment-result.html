@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
   <title>Kết Quả Thanh Toán - Sophia Codex</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,7 +38,7 @@
     }
   </script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="/css/style.css">
   <style>
     body { font-family: 'Be Vietnam Pro', sans-serif; background-color: #F5F8F6; color: #1f2937; }
     .font-display { font-family: 'Playfair Display', serif; }
@@ -50,6 +51,7 @@
     <div class="h-2 w-full bg-gradient-to-r from-scholar-900 via-gold-500 to-scholar-900"></div>
     
     <div class="p-8 text-center" id="resultContainer">
+      <h1 class="sr-only">Kết Quả Thanh Toán — Sophia Codex</h1>
       <!-- Loading State -->
       <div id="loadingState" class="flex flex-col items-center justify-center py-8">
         <div class="relative w-16 h-16 mb-6">
@@ -84,8 +86,8 @@
         </div>
 
         <div class="space-y-3 w-full">
-          <a href="index.html" class="block w-full py-3 px-4 rounded-lg bg-scholar-900 text-white font-medium hover:bg-scholar-800 transition-colors shadow-md text-center">Vào Tủ Sách Bắt Đầu Đọc Ngay</a>
-          <a href="account.html" class="block w-full py-3 px-4 rounded-lg bg-white border border-gray-300 text-gray-700 font-medium hover:bg-gray-50 transition-colors text-center">Quản Lý Tài Khoản</a>
+          <a href="/" class="block w-full py-3 px-4 rounded-lg bg-scholar-900 text-white font-medium hover:bg-scholar-800 transition-colors shadow-md text-center">Vào Tủ Sách Bắt Đầu Đọc Ngay</a>
+          <a href="/account" class="block w-full py-3 px-4 rounded-lg bg-white border border-gray-300 text-gray-700 font-medium hover:bg-gray-50 transition-colors text-center">Quản Lý Tài Khoản</a>
         </div>
       </div>
 
@@ -97,14 +99,14 @@
         <h2 class="text-2xl font-display font-bold text-gray-900 mb-2">Thanh Toán Thất Bại</h2>
         <p class="text-gray-600 mb-8" id="failedMessage">Thanh toán chưa hoàn tất hoặc đã bị hủy.</p>
         
-        <a href="pricing.html" class="block w-full py-3 px-4 rounded-lg bg-scholar-900 text-white font-medium hover:bg-scholar-800 transition-colors shadow-md text-center">Thử Lại</a>
+        <a href="/pricing" class="block w-full py-3 px-4 rounded-lg bg-scholar-900 text-white font-medium hover:bg-scholar-800 transition-colors shadow-md text-center">Thử Lại</a>
       </div>
 
     </div>
   </div>
 
-  <script src="js/core/api.js"></script>
-  <script src="js/core/payment-config.js"></script>
+  <script src="/js/core/api.js"></script>
+  <script src="/js/core/payment-config.js"></script>
   <script>
     if (window.lucide) {
       window.lucide.createIcons();

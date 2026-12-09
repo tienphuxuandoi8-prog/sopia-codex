@@ -87,13 +87,13 @@ Mục đích: Bản manifest toàn diện cung cấp dữ liệu cấu trúc ng�
 ---
 
 ## 4. BẢN ĐỒ LIÊN KẾT ĐIỀU HƯỚNG NHANH
-- Thư viện toàn văn: https://www.vusitien.click/library.html
+- Thư viện toàn văn: https://www.vusitien.click/thu-vien
 - Marcus Aurelius: https://www.vusitien.click/triet-gia/marcus-aurelius
 - Lão Tử: https://www.vusitien.click/triet-gia/lao-tzu
 - Socrates: https://www.vusitien.click/triet-gia/socrates
 - Friedrich Nietzsche: https://www.vusitien.click/triet-gia/nietzsche
 - John Stuart Mill: https://www.vusitien.click/triet-gia/john-stuart-mill
-- Bài viết chuyên sâu: https://www.vusitien.click/views/blog-list.html
+- Bài viết chuyên sâu: https://www.vusitien.click/blog
 
 ---
 

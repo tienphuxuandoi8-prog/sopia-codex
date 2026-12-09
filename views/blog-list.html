@@ -30,7 +30,9 @@
         "url": "https://www.vusitien.click/",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://www.vusitien.click/assets/covers/suy-tuong.svg"
+          "url": "https://www.vusitien.click/assets/images/logo.png",
+          "width": 256,
+          "height": 256
         }
       },
       {
@@ -87,46 +89,10 @@
     gtag('config', 'G-S9D1Q8DP1L');
   </script>
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            ui: ['"Be Vietnam Pro"', 'Inter', 'sans-serif'],
-            reading: ['Lora', 'Merriweather', 'serif'],
-            display: ['"Playfair Display"', 'Merriweather', 'serif'],
-            heading: ['"Playfair Display"', 'Merriweather', 'serif'],
-          },
-          colors: {
-            scholar: {
-              50: '#F5F8F6',
-              100: '#E4ECE7',
-              700: '#234C38',
-              800: '#163526',
-              900: '#10261C',
-              950: '#0B1A13'
-            },
-            parchment: {
-              50: '#FDFBF7',
-              100: '#F8F4EB',
-              200: '#EFE8D8',
-              300: '#E4D8BE'
-            },
-            gold: {
-              400: '#DDB35D',
-              500: '#C59B4B',
-              600: '#A97F33'
-            }
-          }
-        }
-      }
-    }
-  </script>
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Compiled Tailwind CSS (Zero render-blocking CDN JS) -->
+  <link rel="stylesheet" href="/css/app.css">
+  <!-- Lucide Icons (Deferred) -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body class="bg-parchment-50 dark:bg-[#0A1610] text-stone-900 dark:text-stone-100 font-ui antialiased min-h-screen flex flex-col transition-colors">
 
@@ -145,18 +111,18 @@
 
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
         <a href="/" class="text-stone-600 dark:text-stone-300 hover:text-amber-600 dark:hover:text-amber-400 transition-colors">Trang Chủ</a>
-        <a href="/library.html" class="text-stone-600 dark:text-stone-300 hover:text-amber-600 dark:hover:text-amber-400 transition-colors">Tủ Sách</a>
+        <a href="/thu-vien" class="text-stone-600 dark:text-stone-300 hover:text-amber-600 dark:hover:text-amber-400 transition-colors">Tủ Sách</a>
         <a href="/blog" class="text-amber-600 dark:text-amber-400 font-bold border-b-2 border-amber-500 pb-0.5">Blog & Chiêm Nghiệm</a>
-        <a href="/pricing.html" class="text-stone-600 dark:text-stone-300 hover:text-amber-600 dark:hover:text-amber-400 transition-colors">Gói Hội Viên</a>
+        <a href="/pricing" class="text-stone-600 dark:text-stone-300 hover:text-amber-600 dark:hover:text-amber-400 transition-colors">Gói Hội Viên</a>
       </nav>
 
       <div class="flex items-center gap-3">
         <!-- Nút Theme -->
-        <button id="theme-toggle" class="p-2 rounded-full hover:bg-stone-200 dark:hover:bg-emerald-900 text-stone-600 dark:text-stone-300 transition-colors">
+        <button id="theme-toggle" type="button" aria-label="Chuyển đổi giao diện sáng tối" class="min-w-[44px] min-h-[44px] flex items-center justify-center p-2 rounded-full hover:bg-stone-200 dark:hover:bg-emerald-900 text-stone-600 dark:text-stone-300 transition-colors">
           <i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
           <i data-lucide="sun" class="w-5 h-5 hidden dark:block text-amber-400"></i>
         </button>
-        <a href="/login.html" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-emerald-950 hover:bg-emerald-900 text-amber-200 border border-amber-600/30 transition-all shadow-sm">
+        <a href="/login" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-emerald-950 hover:bg-emerald-900 text-amber-200 border border-amber-600/30 transition-all shadow-sm">
           Đăng Nhập
         </a>
       </div>
@@ -202,7 +168,9 @@
   </footer>
 
   <script>
-    lucide.createIcons();
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) window.lucide.createIcons();
+    });
     const themeToggle = document.getElementById('theme-toggle');
     themeToggle.addEventListener('click', () => {
       document.documentElement.classList.toggle('dark');

@@ -29,8 +29,8 @@ const BOOK_METADATA_MAP = {
     title: 'Suy Tưởng (Meditations)',
     author: 'Marcus Aurelius',
     school: 'Chủ nghĩa Khắc Kỷ (Stoicism)',
-    cover_image: 'assets/covers/suy-tuong.svg',
-    fallback_cover: 'assets/covers/suy-tuong.svg',
+    cover_image: '/assets/covers/suy-tuong.svg',
+    fallback_cover: '/assets/covers/suy-tuong.svg',
     total_seconds: 81472,
     sessions_count: 121,
     views_count: 15420,
@@ -49,8 +49,8 @@ const BOOK_METADATA_MAP = {
     title: 'Cộng Hòa (The Republic)',
     author: 'Plato',
     school: 'Triết học Cổ điển Hy Lạp',
-    cover_image: 'assets/covers/cong-hoa.svg',
-    fallback_cover: 'assets/covers/cong-hoa.svg',
+    cover_image: '/assets/covers/cong-hoa.svg',
+    fallback_cover: '/assets/covers/cong-hoa.svg',
     total_seconds: 79687,
     sessions_count: 105,
     views_count: 12350,
@@ -69,8 +69,8 @@ const BOOK_METADATA_MAP = {
     title: 'Đạo Đức Kinh (Tao Te Ching)',
     author: 'Lão Tử',
     school: 'Triết học Phương Đông',
-    cover_image: 'assets/covers/dao-duc-kinh.svg',
-    fallback_cover: 'assets/covers/dao-duc-kinh.svg',
+    cover_image: '/assets/covers/dao-duc-kinh.svg',
+    fallback_cover: '/assets/covers/dao-duc-kinh.svg',
     total_seconds: 73310,
     sessions_count: 105,
     views_count: 18900,
@@ -89,8 +89,8 @@ const BOOK_METADATA_MAP = {
     title: 'Zarathustra Đã Nói Như Thế',
     author: 'Friedrich Nietzsche',
     school: 'Chủ nghĩa Hiện sinh & Ý chí Quyền lực',
-    cover_image: 'assets/covers/zarathustra.svg',
-    fallback_cover: 'assets/covers/zarathustra.svg',
+    cover_image: '/assets/covers/zarathustra.svg',
+    fallback_cover: '/assets/covers/zarathustra.svg',
     total_seconds: 86719,
     sessions_count: 105,
     views_count: 14210,
@@ -109,8 +109,8 @@ const BOOK_METADATA_MAP = {
     title: 'Bàn Về Tự Do (On Liberty)',
     author: 'John Stuart Mill',
     school: 'Thời kỳ Khai Sáng',
-    cover_image: 'assets/covers/ban-ve-tu-do.svg',
-    fallback_cover: 'assets/covers/ban-ve-tu-do.svg',
+    cover_image: '/assets/covers/ban-ve-tu-do.svg',
+    fallback_cover: '/assets/covers/ban-ve-tu-do.svg',
     total_seconds: 48320,
     sessions_count: 68,
     views_count: 9800,
@@ -166,8 +166,8 @@ function normalizeBookData(book) {
     title: book.title || 'Tác phẩm Triết học',
     author: book.author || 'Tác giả',
     school: book.school || 'Triết học Kinh điển',
-    cover_image: book.cover_image || book.coverImage || 'assets/covers/suy-tuong.svg',
-    fallback_cover: 'assets/covers/suy-tuong.svg',
+    cover_image: book.cover_image || book.coverImage || '/assets/covers/suy-tuong.svg',
+    fallback_cover: '/assets/covers/suy-tuong.svg',
     total_seconds: 36000,
     sessions_count: 45,
     theme: {
@@ -181,9 +181,9 @@ function normalizeBookData(book) {
     }
   };
 
-  const coverImage = (book.cover_image && book.cover_image !== 'assets/covers/suy-tuong.svg')
+  const coverImage = (book.cover_image && book.cover_image !== '/assets/covers/suy-tuong.svg')
     ? book.cover_image
-    : (book.coverImage && book.coverImage !== 'assets/covers/suy-tuong.svg')
+    : (book.coverImage && book.coverImage !== '/assets/covers/suy-tuong.svg')
       ? book.coverImage
       : defaultMeta.cover_image;
 
@@ -273,11 +273,11 @@ async function loadOverviewDashboard() {
         activeReaders: '68,400+'
       },
       topBooks: [
-        { id: 'zarathustra', title: 'Zarathustra Đã Nói Như Thế', author: 'Friedrich Nietzsche', school: 'Chủ nghĩa Hiện sinh & Ý chí Quyền lực', total_seconds: 73098, sessions_count: 90, cover_image: 'assets/covers/zarathustra.svg' },
-        { id: 'suy-tuong', title: 'Suy Tưởng (Meditations)', author: 'Marcus Aurelius', school: 'Chủ nghĩa Khắc Kỷ (Stoicism)', total_seconds: 70109, sessions_count: 104, cover_image: 'assets/covers/suy-tuong.svg' },
-        { id: 'cong-hoa', title: 'Cộng Hòa (The Republic)', author: 'Plato', school: 'Triết học Cổ điển Hy Lạp', total_seconds: 65825, sessions_count: 90, cover_image: 'assets/covers/cong-hoa.svg' },
-        { id: 'dao-duc-kinh', title: 'Đạo Đức Kinh (Tao Te Ching)', author: 'Lão Tử', school: 'Triết học Phương Đông', total_seconds: 62286, sessions_count: 90, cover_image: 'assets/covers/dao-duc-kinh.svg' },
-        { id: 'ban-ve-tu-do', title: 'Bàn Về Tự Do (On Liberty)', author: 'John Stuart Mill', school: 'Thời kỳ Khai Sáng', total_seconds: 36000, sessions_count: 45, cover_image: 'assets/covers/ban-ve-tu-do.svg' }
+        { id: 'zarathustra', title: 'Zarathustra Đã Nói Như Thế', author: 'Friedrich Nietzsche', school: 'Chủ nghĩa Hiện sinh & Ý chí Quyền lực', total_seconds: 73098, sessions_count: 90, cover_image: '/assets/covers/zarathustra.svg' },
+        { id: 'suy-tuong', title: 'Suy Tưởng (Meditations)', author: 'Marcus Aurelius', school: 'Chủ nghĩa Khắc Kỷ (Stoicism)', total_seconds: 70109, sessions_count: 104, cover_image: '/assets/covers/suy-tuong.svg' },
+        { id: 'cong-hoa', title: 'Cộng Hòa (The Republic)', author: 'Plato', school: 'Triết học Cổ điển Hy Lạp', total_seconds: 65825, sessions_count: 90, cover_image: '/assets/covers/cong-hoa.svg' },
+        { id: 'dao-duc-kinh', title: 'Đạo Đức Kinh (Tao Te Ching)', author: 'Lão Tử', school: 'Triết học Phương Đông', total_seconds: 62286, sessions_count: 90, cover_image: '/assets/covers/dao-duc-kinh.svg' },
+        { id: 'ban-ve-tu-do', title: 'Bàn Về Tự Do (On Liberty)', author: 'John Stuart Mill', school: 'Thời kỳ Khai Sáng', total_seconds: 36000, sessions_count: 45, cover_image: '/assets/covers/ban-ve-tu-do.svg' }
       ],
       schoolDistribution: [
         { name: 'Chủ nghĩa Khắc Kỷ', book_count: 1 },

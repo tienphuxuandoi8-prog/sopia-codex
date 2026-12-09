@@ -1,6 +1,7 @@
 const express = require('express');
 const cookieParser = require('cookie-parser');
 const path = require('path');
+const fs = require('fs');
 const { securityMiddleware } = require('./middleware/security');
 const { sessionMiddleware } = require('./middleware/session');
 const { csrfProtection, csrfToken } = require('./middleware/csrf');
@@ -64,7 +65,7 @@ app.use('/', seoRoutes);
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 app.use(express.static(PUBLIC_DIR, {
   maxAge: process.env.NODE_ENV === 'production' ? '1d' : 0,
-  etag: true
+  etag: true,
 }));
 
 // --- 4. Authentication & Session ---
@@ -178,32 +179,230 @@ function requireAdminSession(req, res, next) {
   );
 
   if (!isAdmin) {
-    // Redirect về login với thông báo
-    return res.redirect('/login.html?next=admin.html&reason=auth_required');
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    return res.redirect('/login?next=/admin&reason=auth_required');
   }
   next();
 }
 
 app.get('/admin', requireAdminSession, (req, res) => {
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
   res.sendFile(path.join(__dirname, '..', 'views', 'admin.html'));
 });
 
-// Trang Admin Studio direct file route
 app.get('/admin.html', requireAdminSession, (req, res) => {
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
   res.sendFile(path.join(__dirname, '..', 'views', 'admin.html'));
 });
 
-// --- 8. Clean URL Routing & Fallback cho Single Page / Client Pages ---
-app.get(['/thu-vien', '/library'], (req, res) => {
+// --- 8. Clean URL Routing, SSR SEO Metadata & Real HTTP 404 ---
+const CANONICAL_BASE = 'https://www.vusitien.click';
+const BOOK_IMAGE_MAP = {
+  'dao-duc-kinh': `${CANONICAL_BASE}/assets/philosophers/lao-tzu.jpg`,
+  'suy-tuong': `${CANONICAL_BASE}/assets/philosophers/marcus-aurelius.jpg`,
+  'cong-hoa': `${CANONICAL_BASE}/assets/philosophers/socrates-plato.jpg`,
+  'zarathustra': `${CANONICAL_BASE}/assets/philosophers/nietzsche.jpg`,
+  'ban-ve-tu-do': `${CANONICAL_BASE}/assets/philosophers/john-stuart-mill.jpg`,
+};
+const BOOK_WIKIDATA_MAP = {
+  'dao-duc-kinh': 'https://www.wikidata.org/wiki/Q129772',
+  'suy-tuong': 'https://www.wikidata.org/wiki/Q660086',
+  'cong-hoa': 'https://www.wikidata.org/wiki/Q123397',
+  'zarathustra': 'https://www.wikidata.org/wiki/Q193630',
+  'ban-ve-tu-do': 'https://www.wikidata.org/wiki/Q1053913',
+};
+const PHILOSOPHER_IMAGE_MAP = {
+  'marcus-aurelius': `${CANONICAL_BASE}/assets/philosophers/marcus-aurelius.jpg`,
+  'socrates': `${CANONICAL_BASE}/assets/philosophers/socrates-plato.jpg`,
+  'lao-tzu': `${CANONICAL_BASE}/assets/philosophers/lao-tzu.jpg`,
+  'nietzsche': `${CANONICAL_BASE}/assets/philosophers/nietzsche.jpg`,
+  'john-stuart-mill': `${CANONICAL_BASE}/assets/philosophers/john-stuart-mill.jpg`,
+};
+const PHILOSOPHER_WIKIDATA_MAP = {
+  'marcus-aurelius': ['https://www.wikidata.org/wiki/Q1430', 'https://vi.wikipedia.org/wiki/Marcus_Aurelius'],
+  'socrates': ['https://www.wikidata.org/wiki/Q859', 'https://vi.wikipedia.org/wiki/Plato'],
+  'lao-tzu': ['https://www.wikidata.org/wiki/Q9333', 'https://vi.wikipedia.org/wiki/L%C3%A3o_T%E1%BB%AD'],
+  'nietzsche': ['https://www.wikidata.org/wiki/Q9358', 'https://vi.wikipedia.org/wiki/Friedrich_Nietzsche'],
+  'john-stuart-mill': ['https://www.wikidata.org/wiki/Q50020', 'https://vi.wikipedia.org/wiki/John_Stuart_Mill'],
+};
+
+function escapeAttr(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function sendNotFoundHtml(res) {
+  res.status(404);
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  const notFoundPath = path.join(PUBLIC_DIR, '404.html');
+  if (fs.existsSync(notFoundPath)) {
+    return res.sendFile(notFoundPath);
+  }
+  return res.type('text/plain').send('404 - Trang không tồn tại');
+}
+
+function renderIndexWithSeo(res, { title, description, canonicalUrl, ogImage, schemaObj }) {
+  const indexPath = path.join(PUBLIC_DIR, 'index.html');
+  let html = fs.readFileSync(indexPath, 'utf8');
+  const safeTitle = escapeAttr(title);
+  const safeDesc = escapeAttr(description);
+  const safeUrl = escapeAttr(canonicalUrl);
+  const safeImg = escapeAttr(ogImage || `${CANONICAL_BASE}/assets/philosophers/marcus-aurelius.jpg`);
+
+  html = html
+    .replace(/<title>[\s\S]*?<\/title>/i, `<title>${safeTitle}</title>`)
+    .replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i, `<meta name="description" content="${safeDesc}">`)
+    .replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, `<link rel="canonical" href="${safeUrl}">`)
+    .replace(/<link\s+rel="alternate"\s+hreflang="vi"\s+href="[^"]*"\s*\/?>/i, `<link rel="alternate" hreflang="vi" href="${safeUrl}">`)
+    .replace(/<link\s+rel="alternate"\s+hreflang="x-default"\s+href="[^"]*"\s*\/?>/i, `<link rel="alternate" hreflang="x-default" href="${safeUrl}">`)
+    .replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:url" content="${safeUrl}">`)
+    .replace(/<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:title" content="${safeTitle}">`)
+    .replace(/<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:description" content="${safeDesc}">`)
+    .replace(/<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:image" content="${safeImg}">`)
+    .replace(/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:title" content="${safeTitle}">`)
+    .replace(/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:description" content="${safeDesc}">`)
+    .replace(/<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:image" content="${safeImg}">`);
+
+  if (schemaObj) {
+    const extraScript = `\n  <!-- SSR Page-Specific Structured Data -->\n  <script type="application/ld+json">\n${JSON.stringify(schemaObj, null, 2)}\n  </script>\n</head>`;
+    html = html.replace('</head>', extraScript);
+  }
+
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  return res.send(html);
+}
+
+app.get('/library', (req, res) => {
+  res.redirect(301, '/thu-vien');
+});
+
+app.get('/thu-vien', (req, res) => {
   res.sendFile(path.join(PUBLIC_DIR, 'library.html'));
 });
 
+app.get('/pricing', (req, res) => {
+  res.sendFile(path.join(PUBLIC_DIR, 'pricing.html'));
+});
+
+app.get('/privacy', (req, res) => {
+  res.sendFile(path.join(PUBLIC_DIR, 'privacy.html'));
+});
+
+app.get('/terms', (req, res) => {
+  res.sendFile(path.join(PUBLIC_DIR, 'terms.html'));
+});
+
+const NOINDEX_PAGES = [
+  { route: '/login', file: 'login.html' },
+  { route: '/register', file: 'register.html' },
+  { route: '/forgot-password', file: 'forgot-password.html' },
+  { route: '/reset-password', file: 'reset-password.html' },
+  { route: '/verify-email', file: 'verify-email.html' },
+  { route: '/account', file: 'account.html' },
+  { route: '/payment-result', file: 'payment-result.html' },
+];
+NOINDEX_PAGES.forEach(({ route, file }) => {
+  app.get(route, (req, res) => {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    res.sendFile(path.join(PUBLIC_DIR, file));
+  });
+});
+
 app.get('/kinh-dien/:bookId', (req, res) => {
-  res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
+  try {
+    const dbService = require('../server/db');
+    const bookId = String(req.params.bookId || '').trim();
+    const book = dbService.getBookById ? dbService.getBookById(bookId) : null;
+    if (!book || (book.status && book.status !== 'published')) {
+      return sendNotFoundHtml(res);
+    }
+
+    const canonicalUrl = `${CANONICAL_BASE}/kinh-dien/${encodeURIComponent(book.id)}`;
+    const ogImage = BOOK_IMAGE_MAP[book.id] || `${CANONICAL_BASE}/assets/philosophers/marcus-aurelius.jpg`;
+    const title = `${book.title} — ${book.author} | Bản Dịch Toàn Văn | Sophia Codex`;
+    const description = (book.summary || book.tagline || `Đọc trọn bộ tác phẩm ${book.title} của ${book.author} kèm âm thanh thiền định và đối thoại Socrates AI tại Sophia Codex.`).slice(0, 160);
+    const schemaObj = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Book',
+          '@id': `${canonicalUrl}#book`,
+          name: book.title,
+          alternateName: book.originalTitle || undefined,
+          author: { '@type': 'Person', name: book.author },
+          url: canonicalUrl,
+          inLanguage: 'vi',
+          image: ogImage,
+          description,
+          sameAs: BOOK_WIKIDATA_MAP[book.id] || undefined,
+          publisher: { '@type': 'Organization', '@id': `${CANONICAL_BASE}/#organization`, name: 'Sophia Codex' }
+        },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': `${canonicalUrl}#breadcrumb`,
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: `${CANONICAL_BASE}/` },
+            { '@type': 'ListItem', position: 2, name: 'Thư viện Kinh điển', item: `${CANONICAL_BASE}/thu-vien` },
+            { '@type': 'ListItem', position: 3, name: book.title, item: canonicalUrl }
+          ]
+        }
+      ]
+    };
+
+    return renderIndexWithSeo(res, { title, description, canonicalUrl, ogImage, schemaObj });
+  } catch (err) {
+    logger.error({ err }, 'Lỗi render SSR /kinh-dien/:bookId');
+    return sendNotFoundHtml(res);
+  }
 });
 
 app.get('/triet-gia/:philosopherId', (req, res) => {
-  res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
+  try {
+    const dbService = require('../server/db');
+    const philId = String(req.params.philosopherId || '').trim();
+    const philosophers = dbService.getAllPhilosophers ? dbService.getAllPhilosophers() : [];
+    const phil = philosophers.find(p => p.id === philId);
+    if (!phil) {
+      return sendNotFoundHtml(res);
+    }
+
+    const canonicalUrl = `${CANONICAL_BASE}/triet-gia/${encodeURIComponent(phil.id)}`;
+    const ogImage = PHILOSOPHER_IMAGE_MAP[phil.id] || `${CANONICAL_BASE}/assets/philosophers/marcus-aurelius.jpg`;
+    const title = `${phil.name} — ${phil.title || 'Triết Gia Kinh Điển'} | Sophia Codex`;
+    const description = (phil.bio || `Khám phá cuộc đời, tư tưởng và tác phẩm kinh điển của ${phil.name} tại Thư viện Triết học Sophia Codex.`).slice(0, 160);
+    const schemaObj = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Person',
+          '@id': `${canonicalUrl}#person`,
+          name: phil.name,
+          description,
+          url: canonicalUrl,
+          image: ogImage,
+          sameAs: PHILOSOPHER_WIKIDATA_MAP[phil.id] || undefined,
+          mainEntityOfPage: canonicalUrl
+        },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': `${canonicalUrl}#breadcrumb`,
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: `${CANONICAL_BASE}/` },
+            { '@type': 'ListItem', position: 2, name: 'Triết gia', item: `${CANONICAL_BASE}/thu-vien` },
+            { '@type': 'ListItem', position: 3, name: phil.name, item: canonicalUrl }
+          ]
+        }
+      ]
+    };
+
+    return renderIndexWithSeo(res, { title, description, canonicalUrl, ogImage, schemaObj });
+  } catch (err) {
+    logger.error({ err }, 'Lỗi render SSR /triet-gia/:philosopherId');
+    return sendNotFoundHtml(res);
+  }
 });
 
 app.get('/bai-viet/:slug', (req, res) => {
@@ -212,6 +411,14 @@ app.get('/bai-viet/:slug', (req, res) => {
 
 app.get('/', (req, res) => {
   res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
+});
+
+// Fallback 404 thực cho các đường dẫn không tồn tại (chấm dứt Soft-404)
+app.use((req, res) => {
+  if (req.originalUrl.startsWith('/api')) {
+    return res.status(404).json({ error: { code: 'NOT_FOUND', message: 'API endpoint không tồn tại' } });
+  }
+  return sendNotFoundHtml(res);
 });
 
 // --- 9. Xử lý lỗi tập trung ---

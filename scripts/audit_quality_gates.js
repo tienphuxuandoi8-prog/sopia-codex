@@ -108,10 +108,30 @@ assert(publicIndexHtml.includes('seo-tracking.js'), 'public/index.html đã nhú
 assert(libraryHtml.includes('seo-tracking.js'), 'library.html đã nhúng seo-tracking.js');
 assert(blogListHtml.includes('seo-tracking.js'), 'blog-list.html đã nhúng seo-tracking.js');
 
+// --- GATE 8: PRODUCTION SAFETY, JS SYNTAX, RELATIVE PATHS & SECURITY ---
+console.log('\n--- GATE 8: Production Safety, JS Syntax & Security ---');
+const { execFileSync } = require('child_process');
+let jsSyntaxOk = true;
+for (const jsFile of ['public/js/core/auth.js', 'js/core/auth.js', 'public/js/pages/app.js', 'src/app.js']) {
+  try {
+    execFileSync(process.execPath, ['--check', jsFile], { stdio: 'pipe' });
+  } catch (e) {
+    jsSyntaxOk = false;
+  }
+}
+assert(jsSyntaxOk, 'Cú pháp JS hợp lệ 100% (auth.js, app.js, src/app.js)');
+assert(vercelJson.cleanUrls !== true, 'vercel.json không bật cleanUrls: true (tránh 404 /api/index.js & /thu-vien)');
+assert(!fs.existsSync('public/admin.html'), 'public/admin.html đã bị gỡ (bắt buộc qua requireAdminSession)');
+assert(fs.existsSync('public/assets/images/logo.png'), 'public/assets/images/logo.png tồn tại (PNG cho Schema)');
+const relMatches = publicIndexHtml.match(/(?:href|src)="(?:css\/|js\/|assets\/|login\.html|library\.html|pricing\.html)/g) || [];
+assert(relMatches.length === 0, 'public/index.html không còn đường dẫn tương đối vỡ subpath', `Còn ${relMatches.length} đường dẫn`);
+const dataJsContent = fs.readFileSync('public/js/pages/data.js', 'utf8');
+assert(!dataJsContent.includes('upload.wikimedia.org'), 'public/js/pages/data.js không còn link ảnh Wikimedia lỗi 400');
+
 console.log('\n====================================================');
 console.log(`KẾT QUẢ KIỂM TOÁN: ${passCount} PASSED, ${failCount} FAILED.`);
 if (failCount === 0) {
-  console.log('🎉 TẤT CẢ 7 QUALITY GATES ĐẠT CHUẨN 100%! HỆ THỐNG SẴN SÀNG PRODUCTION!');
+  console.log('🎉 TẤT CẢ 8 QUALITY GATES ĐẠT CHUẨN 100%! HỆ THỐNG SẴN SÀNG PRODUCTION!');
 } else {
   console.log('⚠️ Cần xử lý các tiêu chí failed phía trên.');
   process.exit(1);
