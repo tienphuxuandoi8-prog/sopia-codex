@@ -88,6 +88,8 @@ describe('Routing, SSR SEO Metadata, Security & Anti-Regression Tests', () => {
       { slug: 'y-chi-hung-cuong-amor-fati-nietzsche-nghe-thuat-yeu-nghich-canh', needle: 'Amor Fati Là Gì?' },
       { slug: 'dao-duc-kinh-triet-ly-vo-vi-nghe-thuat-song-thuan-tu-nhien', needle: 'Vô Vi Nhi Vô Bất Vi' },
       { slug: 'an-du-hang-dong-plato-thuc-tai-hay-ao-anh-thuat-toan', needle: 'Cái hang Plato' },
+      { slug: 'chu-nghia-khac-ky-la-gi-toan-tap', needle: 'Chủ Nghĩa Khắc Kỷ Là Gì?' },
+      { slug: 'sach-triet-hoc-kinh-dien-nen-doc', needle: 'Top 5 Cuốn Sách Triết Học Kinh Điển' },
     ];
     for (const c of checks) {
       const res = await request(app).get(`/blog/${c.slug}`);

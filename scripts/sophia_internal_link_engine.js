@@ -105,7 +105,7 @@ function runAudit() {
 
   console.log('-'.repeat(70));
   if (totalErrors === 0) {
-    console.log('🎉 TẤT CẢ 8 BÀI VIẾT ĐẠT 100% TIÊU CHUẨN SOPHIA-INTERNAL-LINK!');
+    console.log(`🎉 TẤT CẢ ${posts.length} BÀI VIẾT ĐẠT 100% TIÊU CHUẨN SOPHIA-INTERNAL-LINK!`);
   } else {
     console.log(`⚠️ PHÁT HIỆN TỔNG CỘNG ${totalErrors} VẤN ĐỀ CẦN TỐI ƯU.`);
   }

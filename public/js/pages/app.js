@@ -233,8 +233,11 @@ async function renderBooksGrid(category = 'all', searchQuery = '') {
           
           <img src="${book.coverImage}" 
                alt="${book.title}" 
+               width="240"
+               height="344"
                class="book-art"
                loading="lazy"
+               decoding="async"
                onerror="this.onerror=null; this.src='${book.fallbackCover}'">
 
           <!-- Gold Plaque Typography -->
@@ -362,13 +365,17 @@ async function renderPhilosophers() {
           <div class="relative w-14 h-14 rounded-full p-1 border-2 border-amber-500/50 group-hover:border-amber-500 transition-all shadow-md overflow-hidden bg-stone-200 shrink-0">
             <img src="${phil.avatar}" 
                  alt="${phil.name}" 
+                 width="56"
+                 height="56"
+                 loading="lazy"
+                 decoding="async"
                  class="w-full h-full object-cover rounded-full filter contrast-105"
                  onerror="this.onerror=null; this.src='${phil.fallbackAvatar}'">
           </div>
           <div>
-            <h5 class="font-display font-bold text-sm text-stone-900 dark:text-stone-100 group-hover:text-emerald-900 dark:group-hover:text-amber-300 transition-colors">
+            <h3 class="font-display font-bold text-sm text-stone-900 dark:text-stone-100 group-hover:text-emerald-900 dark:group-hover:text-amber-300 transition-colors">
               ${phil.name}
-            </h5>
+            </h3>
             <span class="text-[11px] text-amber-700 dark:text-amber-400 font-medium">${phil.school}</span>
             <p class="text-[10px] text-stone-400 font-mono">${phil.era}</p>
           </div>
@@ -764,7 +771,7 @@ function renderStudioAudiobooksGrid() {
     const isCurrent = b.id === currentStudioBookId;
     return `
       <div onclick="selectStudioBook('${b.id}')" class="p-2.5 rounded-xl border ${isCurrent ? 'border-amber-500 bg-amber-500/15' : 'border-emerald-900/40 bg-black/30 hover:bg-white/5'} cursor-pointer transition-all flex items-center gap-2.5 group">
-        <img src="${b.cover}" alt="${b.title}" class="w-10 h-14 rounded-lg object-cover shrink-0 shadow-md border border-amber-600/30">
+        <img src="${b.cover}" alt="${b.title}" width="40" height="56" loading="lazy" decoding="async" class="w-10 h-14 rounded-lg object-cover shrink-0 shadow-md border border-amber-600/30">
         <div class="min-w-0 flex-1">
           <h6 class="text-xs font-bold truncate text-white group-hover:text-amber-300 transition-colors">${b.title}</h6>
           <p class="text-[10px] text-stone-400 truncate">${b.author}</p>

@@ -22,7 +22,7 @@ function escapeHtml(str) {
 router.get('/', (req, res) => {
   try {
     const page = parseInt(req.query.page) || 1;
-    const limit = 9;
+    const limit = 24;
     const offset = (page - 1) * limit;
     const category = req.query.category || 'ALL';
     const search = req.query.q || '';

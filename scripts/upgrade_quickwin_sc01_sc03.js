@@ -86,7 +86,7 @@ Một trong những ngộ nhận lớn nhất về Nietzsche là đồng nhất 
 
 ## 4. Điểm Giao Thoa Giữa Nietzsche Và Chủ Nghĩa Khắc Kỷ Marcus Aurelius
 
-Dù Nietzsche phê phán gay gắt nhiều hệ thống đạo đức truyền thống, tinh thần **Amor Fati** của ông có điểm gặp gỡ kỳ diệu với triết học Khắc kỷ La Mã. Hơn mười bảy thế kỷ trước, trong [nguyên tác Suy Tưởng](/kinh-dien/suy-tuong) (Quyển IV, đoạn 23), Hoàng đế Marcus Aurelius đã viết lời tự nhủ sâu thẳm: *"Mọi điều hài hòa với ngươi, hỡi Vũ trụ, đều hài hòa với ta. Không điều gì xảy đến đúng lúc với ngươi lại là quá sớm hay quá muộn đối với ta."*
+Dù Nietzsche phê phán gay gắt nhiều hệ thống đạo đức truyền thống, tinh thần **Amor Fati** của ông có điểm gặp gỡ kỳ diệu với [chủ nghĩa Khắc kỷ](/blog/chu-nghia-khac-ky-la-gi-toan-tap) La Mã. Hơn mười bảy thế kỷ trước, trong [nguyên tác Suy Tưởng](/kinh-dien/suy-tuong) (Quyển IV, đoạn 23), Hoàng đế Marcus Aurelius đã viết lời tự nhủ sâu thẳm: *"Mọi điều hài hòa với ngươi, hỡi Vũ trụ, đều hài hòa với ta. Không điều gì xảy đến đúng lúc với ngươi lại là quá sớm hay quá muộn đối với ta."*
 
 Và trong Quyển V, đoạn 20, vị Hoàng đế khẳng định: *"Chướng ngại vật trên đường hành động thúc đẩy chính hành động; cái cản trở con đường trở thành chính con đường."* Nếu [nghệ thuật Khắc kỷ](/blog/nghe-thuat-khac-ky-trong-doi-song-so) giúp ta giữ sự tĩnh tại lý tính để không bị cuốn trôi bởi cơn bão cảm xúc, thì Nietzsche đẩy tinh thần ấy thêm một nấc rực cháy: không chỉ bình thản chấp thuận, mà còn biến chính vết nứt của cuộc đời thành nguồn sáng tạo mới.
 

@@ -55,9 +55,9 @@ function generateSitemap() {
     { loc: `${BASE_URL}/`, priority: '1.0', changefreq: 'daily', lastmod: today, image: `${BASE_URL}/assets/philosophers/marcus-aurelius.jpg` },
     { loc: `${BASE_URL}/thu-vien`, priority: '0.9', changefreq: 'daily', lastmod: today, image: `${BASE_URL}/assets/philosophers/marcus-aurelius.jpg` },
     { loc: `${BASE_URL}/blog`, priority: '0.9', changefreq: 'daily', lastmod: today, image: `${BASE_URL}/assets/blog/stoicism-digital-age.jpg` },
-    { loc: `${BASE_URL}/pricing.html`, priority: '0.8', changefreq: 'weekly', lastmod: today },
-    { loc: `${BASE_URL}/privacy.html`, priority: '0.3', changefreq: 'yearly', lastmod: '2026-01-01' },
-    { loc: `${BASE_URL}/terms.html`, priority: '0.3', changefreq: 'yearly', lastmod: '2026-01-01' }
+    { loc: `${BASE_URL}/pricing`, priority: '0.8', changefreq: 'weekly', lastmod: today },
+    { loc: `${BASE_URL}/privacy`, priority: '0.3', changefreq: 'yearly', lastmod: today },
+    { loc: `${BASE_URL}/terms`, priority: '0.3', changefreq: 'yearly', lastmod: today }
   ];
 
   urls.push(...staticPages);

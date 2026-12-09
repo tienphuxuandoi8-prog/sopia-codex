@@ -140,7 +140,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://www.vusitien.click/blog/khac-ky-tri-chung-overthinking-phao-dai-noi-tam-marcus-aurelius</loc>
+    <loc>https://www.vusitien.click/blog/chu-nghia-khac-ky-la-gi-toan-tap</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -149,8 +149,26 @@
     </image:image>
   </url>
   <url>
-    <loc>https://www.vusitien.click/blog/triet-ly-vo-vi-quan-tri-nang-luong-ca-nhan-nghe-thuat-buong-bo</loc>
+    <loc>https://www.vusitien.click/blog/sach-triet-hoc-kinh-dien-nen-doc</loc>
     <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vusitien.click/assets/blog/stoicism-digital-age.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.vusitien.click/blog/khac-ky-tri-chung-overthinking-phao-dai-noi-tam-marcus-aurelius</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.vusitien.click/assets/philosophers/marcus-aurelius.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.vusitien.click/blog/triet-ly-vo-vi-quan-tri-nang-luong-ca-nhan-nghe-thuat-buong-bo</loc>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -159,7 +177,7 @@
   </url>
   <url>
     <loc>https://www.vusitien.click/blog/marcus-aurelius-nghe-thuat-yeu-thuong-tha-nhan-tinh-yeu-khac-ky</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -195,7 +213,7 @@
   </url>
   <url>
     <loc>https://www.vusitien.click/blog/nguyen-ly-gay-hai-john-stuart-mill-ranh-gioi-tu-do-ca-nhan</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -204,7 +222,7 @@
   </url>
   <url>
     <loc>https://www.vusitien.click/blog/nghe-thuat-khac-ky-trong-doi-song-so</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
