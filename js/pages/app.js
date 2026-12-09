@@ -174,7 +174,7 @@ async function getBooksList() {
   } catch (e) {}
   cachedBooks = masterBooks.map(b => ({
     ...b,
-    chaptersCount: b.chapters ? b.chapters.length : 12
+    chaptersCount: b.chaptersCount || (b.chapters ? b.chapters.length : 12)
   }));
   return cachedBooks;
 }

@@ -61,6 +61,22 @@ app.use((req, res, next) => {
 // --- 3. SEO & AI Engine Routes (Ưu tiên động cho sitemap.xml, robots.txt, llms.txt) ---
 app.use('/', seoRoutes);
 
+// --- 3.05 Chuyển hướng 301 URL tham số cũ (?book=, ?philosopher=) sang Clean URL trước static index.html ---
+// Giữ nguyên luồng Socrates Deep-Link (?chat=socrates&book=...)
+const VALID_LEGACY_BOOKS = new Set(['dao-duc-kinh', 'suy-tuong', 'cong-hoa', 'zarathustra', 'ban-ve-tu-do']);
+const VALID_LEGACY_PHILS = new Set(['marcus-aurelius', 'socrates', 'lao-tzu', 'nietzsche', 'john-stuart-mill']);
+app.use((req, res, next) => {
+  if ((req.path === '/' || req.path === '/index.html') && !req.query.chat) {
+    if (req.query.book && VALID_LEGACY_BOOKS.has(String(req.query.book))) {
+      return res.redirect(301, `/kinh-dien/${encodeURIComponent(String(req.query.book))}`);
+    }
+    if (req.query.philosopher && VALID_LEGACY_PHILS.has(String(req.query.philosopher))) {
+      return res.redirect(301, `/triet-gia/${encodeURIComponent(String(req.query.philosopher))}`);
+    }
+  }
+  next();
+});
+
 // --- 3.1 Static Assets (phục vụ frontend từ public/) ---
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 app.use(express.static(PUBLIC_DIR, {

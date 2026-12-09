@@ -69,4 +69,32 @@ describe('Routing, SSR SEO Metadata, Security & Anti-Regression Tests', () => {
       expect(res.text).toContain('noindex, nofollow');
     }
   });
+
+  it('Legacy query URLs (?book=, ?philosopher=) redirect 301 to Clean URLs while preserving Socrates Deep-Link (?chat=socrates)', async () => {
+    const rBook = await request(app).get('/?book=suy-tuong');
+    expect(rBook.status).toBe(301);
+    expect(rBook.headers.location).toBe('/kinh-dien/suy-tuong');
+
+    const rPhil = await request(app).get('/?philosopher=lao-tzu');
+    expect(rPhil.status).toBe(301);
+    expect(rPhil.headers.location).toBe('/triet-gia/lao-tzu');
+
+    const rChat = await request(app).get('/?chat=socrates&book=suy-tuong&prompt=test');
+    expect(rChat.status).toBe(200);
+  });
+
+  it('Upgraded Quick-Win SC-01..03 blog posts render AEO Direct Answer & FAQPage schema', async () => {
+    const checks = [
+      { slug: 'y-chi-hung-cuong-amor-fati-nietzsche-nghe-thuat-yeu-nghich-canh', needle: 'Amor Fati Là Gì?' },
+      { slug: 'dao-duc-kinh-triet-ly-vo-vi-nghe-thuat-song-thuan-tu-nhien', needle: 'Vô Vi Nhi Vô Bất Vi' },
+      { slug: 'an-du-hang-dong-plato-thuc-tai-hay-ao-anh-thuat-toan', needle: 'Cái hang Plato' },
+    ];
+    for (const c of checks) {
+      const res = await request(app).get(`/blog/${c.slug}`);
+      expect(res.status).toBe(200);
+      expect(res.text).toContain(c.needle);
+      expect(res.text).toContain('Định nghĩa nhanh (AEO)');
+      expect(res.text).toContain('FAQPage');
+    }
+  });
 });

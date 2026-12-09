@@ -339,13 +339,23 @@ const PHILOSOPHY_DATA = {
   ]
 };
 
+// Tạo bản nhẹ (Metadata + Chương 1 preview + chaptersCount) cho frontend để giảm payload trang chủ từ ~395KB xuống ~25KB (CWV Mobile)
+// Toàn văn 124 chương vẫn được lưu đầy đủ trong SQLite (API /api/v1/books/:id) và public/js/books-data/*.js để lazy-load theo nhu cầu
+const LIGHTWEIGHT_PHILOSOPHY_DATA = {
+  ...PHILOSOPHY_DATA,
+  books: PHILOSOPHY_DATA.books.map(b => ({
+    ...b,
+    chaptersCount: Array.isArray(b.chapters) ? b.chapters.length : 0,
+    chapters: Array.isArray(b.chapters) ? b.chapters.slice(0, 1) : []
+  }))
+};
+
 const masterContentJs = `/**
- * SOPHIA CODEX - PHILOSOPHY DATABASE (BẢN TOÀN VĂN ĐẦY ĐỦ 100%)
- * Sách triết học kinh điển toàn văn: ${totalChapters} chương mục hoàn chỉnh không giản lược,
- * âm thanh phòng thu (Studio Audio) và triết gia bảo tàng.
+ * SOPHIA CODEX - PHILOSOPHY DATABASE (LIGHTWEIGHT INITIAL PAYLOAD - CWV OPTIMIZED)
+ * Sách triết học kinh điển toàn văn: ${totalChapters} chương mục được lazy-load theo nhu cầu qua API & /js/books-data/*.js
  */
 
-const PHILOSOPHY_DATA = ${JSON.stringify(PHILOSOPHY_DATA, null, 2)};
+const PHILOSOPHY_DATA = ${JSON.stringify(LIGHTWEIGHT_PHILOSOPHY_DATA)};
 
 if (typeof window !== 'undefined') {
   window.PHILOSOPHY_DATA = PHILOSOPHY_DATA;
@@ -358,7 +368,7 @@ if (typeof module !== 'undefined' && module.exports) {
 
 fs.writeFileSync(path.join(__dirname, '..', 'js', 'pages', 'data.js'), masterContentJs, 'utf8');
 fs.writeFileSync(path.join(__dirname, '..', 'js', 'data.js'), masterContentJs, 'utf8');
-console.log(`  ✓ Đã cập nhật js/pages/data.js và js/data.js (${totalChapters} chương)`);
+console.log(`  ✓ Đã cập nhật js/pages/data.js và js/data.js bản nhẹ CWV (${(Buffer.byteLength(masterContentJs, 'utf8') / 1024).toFixed(1)} KB, tổng ${totalChapters} chương)`);
 
 // 3. Reseed cơ sở dữ liệu SQLite sophia.db
 const dbPath = path.join(__dirname, '..', 'data', 'sophia.db');

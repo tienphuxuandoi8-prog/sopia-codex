@@ -24,6 +24,78 @@
       "permanent": true
     },
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "book",
+          "value": "(?<bookId>dao-duc-kinh|suy-tuong|cong-hoa|zarathustra|ban-ve-tu-do)"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "chat"
+        }
+      ],
+      "destination": "/kinh-dien/:bookId",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "book",
+          "value": "(?<bookId>dao-duc-kinh|suy-tuong|cong-hoa|zarathustra|ban-ve-tu-do)"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "chat"
+        }
+      ],
+      "destination": "/kinh-dien/:bookId",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "philosopher",
+          "value": "(?<philId>marcus-aurelius|socrates|lao-tzu|nietzsche|john-stuart-mill)"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "chat"
+        }
+      ],
+      "destination": "/triet-gia/:philId",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "philosopher",
+          "value": "(?<philId>marcus-aurelius|socrates|lao-tzu|nietzsche|john-stuart-mill)"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "chat"
+        }
+      ],
+      "destination": "/triet-gia/:philId",
+      "permanent": true
+    },
+    {
       "source": "/index.html",
       "destination": "/",
       "permanent": true

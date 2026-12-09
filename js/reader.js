@@ -164,6 +164,27 @@ class ReaderEngine {
     }
   }
 
+  async loadBookChaptersFallback(bookId) {
+    const varMap = {
+      'dao-duc-kinh': 'DAO_DUC_KINH_FULL_CHAPTERS',
+      'suy-tuong': 'SUY_TUONG_FULL_CHAPTERS',
+      'cong-hoa': 'CONG_HOA_FULL_CHAPTERS',
+      'zarathustra': 'ZARATHUSTRA_FULL_CHAPTERS',
+      'ban-ve-tu-do': 'BAN_VE_TU_DO_FULL_CHAPTERS',
+    };
+    const varName = varMap[bookId];
+    if (!varName) return null;
+    if (window[varName] && Array.isArray(window[varName])) return window[varName];
+    return new Promise((resolve) => {
+      const script = document.createElement('script');
+      script.src = `/js/books-data/${encodeURIComponent(bookId)}.js`;
+      script.async = true;
+      script.onload = () => resolve(Array.isArray(window[varName]) ? window[varName] : null);
+      script.onerror = () => resolve(null);
+      document.head.appendChild(script);
+    });
+  }
+
   async openBook(bookId, chapterIndex = 0) {
     let book = null;
     try {
@@ -173,11 +194,16 @@ class ReaderEngine {
       }
     } catch (e) {}
 
-    const localBook = (typeof PHILOSOPHY_DATA !== 'undefined' && PHILOSOPHY_DATA.books) 
-      ? PHILOSOPHY_DATA.books.find(b => b.id === bookId || b.slug === bookId) 
+    const localBook = (typeof PHILOSOPHY_DATA !== 'undefined' && PHILOSOPHY_DATA.books)
+      ? PHILOSOPHY_DATA.books.find(b => b.id === bookId || b.slug === bookId)
       : null;
 
     if (book) {
+      let resolvedChapters = (book.chapters && book.chapters.length > 0) ? book.chapters : (localBook?.chapters || []);
+      if (resolvedChapters.length <= 1 && (localBook?.chaptersCount || 0) > 1) {
+        const lazyChaps = await this.loadBookChaptersFallback(book.id || bookId);
+        if (lazyChaps && lazyChaps.length > 0) resolvedChapters = lazyChaps;
+      }
       book = {
         ...localBook,
         ...book,
@@ -193,10 +219,15 @@ class ReaderEngine {
         historicalContext: book.historicalContext || book.historical_context || localBook?.historicalContext || '',
         coreThesis: book.coreThesis || book.core_thesis || localBook?.coreThesis || '',
         modernRelevance: book.modernRelevance || book.modern_relevance || localBook?.modernRelevance || '',
-        chapters: (book.chapters && book.chapters.length > 0) ? book.chapters : (localBook?.chapters || [])
+        chapters: resolvedChapters
       };
-    } else {
-      book = localBook;
+    } else if (localBook) {
+      let resolvedChapters = localBook.chapters || [];
+      if (resolvedChapters.length <= 1 && (localBook.chaptersCount || 0) > 1) {
+        const lazyChaps = await this.loadBookChaptersFallback(localBook.id || bookId);
+        if (lazyChaps && lazyChaps.length > 0) resolvedChapters = lazyChaps;
+      }
+      book = { ...localBook, chapters: resolvedChapters };
     }
     if (!book) return;
 
