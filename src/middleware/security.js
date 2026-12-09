@@ -46,6 +46,7 @@ function securityMiddleware() {
             'https://www.googletagmanager.com',
             'https://www.google-analytics.com',
           ],
+          scriptSrcAttr: ["'unsafe-inline'"],
         },
       },
       crossOriginEmbedderPolicy: false,
