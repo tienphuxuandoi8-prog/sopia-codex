@@ -18,22 +18,34 @@ function escapeHtml(str) {
     .replace(/'/g, '&#039;');
 }
 
+function formatBrandTitle(rawTitle) {
+  const cleaned = String(rawTitle || '')
+    .trim()
+    .replace(/\s*(?:—|–|-|\|)\s*Sophia Codex\s*$/i, '')
+    .trim();
+  return `${cleaned} — Sophia Codex`;
+}
+
 // 1. Trang danh sách bài viết /blog
 router.get('/', (req, res) => {
   try {
-    const page = parseInt(req.query.page) || 1;
+    const page = Math.max(1, parseInt(req.query.page, 10) || 1);
     const limit = 24;
     const offset = (page - 1) * limit;
     const category = req.query.category || 'ALL';
     const search = req.query.q || '';
 
-    const posts = dbService.getAllBlogPosts({
+    const allMatching = dbService.getAllBlogPosts({
       status: 'PUBLISHED',
       category: category === 'ALL' ? null : category,
-      limit,
-      offset,
+      limit: 1000,
+      offset: 0,
       search: search || null
     });
+    const totalPosts = allMatching.length;
+    const totalPages = Math.max(1, Math.ceil(totalPosts / limit));
+    const currentPage = Math.min(page, totalPages);
+    const posts = allMatching.slice((currentPage - 1) * limit, currentPage * limit);
 
     // Lấy template danh sách blog
     const templatePath = path.join(viewsDir, 'blog-list.html');
@@ -86,7 +98,34 @@ router.get('/', (req, res) => {
       }).join('\n');
     }
 
+    let paginationHtml = '';
+    if (totalPages > 1) {
+      const buildPageUrl = (p) => {
+        const params = new URLSearchParams();
+        if (p > 1) params.set('page', String(p));
+        if (category && category !== 'ALL') params.set('category', category);
+        if (search) params.set('q', search);
+        const qs = params.toString();
+        return qs ? `/blog?${qs}` : '/blog';
+      };
+      const pageLinks = [];
+      for (let p = 1; p <= totalPages; p++) {
+        const activeClass = p === currentPage
+          ? 'bg-emerald-950 text-amber-300 border-emerald-950 dark:bg-amber-500 dark:text-emerald-950 dark:border-amber-500 font-bold'
+          : 'bg-white dark:bg-emerald-950/40 text-stone-700 dark:text-stone-300 border-stone-200 dark:border-emerald-800 hover:border-amber-500';
+        pageLinks.push(`<a href="${buildPageUrl(p)}" class="px-3.5 py-2 rounded-xl border text-xs transition-colors ${activeClass}"${p === currentPage ? ' aria-current="page"' : ''}>${p}</a>`);
+      }
+      paginationHtml = `
+        <nav aria-label="Phân trang Blog" class="mt-12 flex items-center justify-center gap-2 flex-wrap">
+          ${currentPage > 1 ? `<a href="${buildPageUrl(currentPage - 1)}" rel="prev" class="px-4 py-2 rounded-xl border border-stone-200 dark:border-emerald-800 bg-white dark:bg-emerald-950/40 text-xs font-semibold text-stone-700 dark:text-stone-200 hover:border-amber-500 transition-colors">&larr; Trang trước</a>` : ''}
+          ${pageLinks.join('\n          ')}
+          ${currentPage < totalPages ? `<a href="${buildPageUrl(currentPage + 1)}" rel="next" class="px-4 py-2 rounded-xl border border-stone-200 dark:border-emerald-800 bg-white dark:bg-emerald-950/40 text-xs font-semibold text-stone-700 dark:text-stone-200 hover:border-amber-500 transition-colors">Trang sau &rarr;</a>` : ''}
+        </nav>
+      `;
+    }
+
     html = html.replace('<!-- BLOG_CARDS_PLACEHOLDER -->', cardsHtml);
+    html = html.replace('<!-- BLOG_PAGINATION_PLACEHOLDER -->', paginationHtml);
     html = html.replace('{{SEARCH_VALUE}}', escapeHtml(search));
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.send(html);
@@ -167,24 +206,35 @@ router.get('/:slug', (req, res) => {
     const updateDateIso = new Date(post.updated_at || post.created_at).toISOString();
 
     // Dữ liệu có cấu trúc Schema.org Article
+    const authorName = (post.author || 'Sophia Codex').trim();
+    const isOrgAuthor = authorName.toLowerCase() === 'sophia codex';
     const articleSchema = {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
-      "headline": post.meta_title || post.title,
+      "headline": formatBrandTitle(post.meta_title || post.title).replace(/\s*—\s*Sophia Codex$/i, ''),
       "description": post.meta_desc || post.summary || "",
       "image": [coverImage],
       "datePublished": publishDateIso,
       "dateModified": updateDateIso,
-      "author": {
-        "@type": "Person",
-        "name": post.author || "Sophia Codex"
-      },
+      "author": isOrgAuthor
+        ? {
+            "@type": "Organization",
+            "name": "Sophia Codex",
+            "url": `${protocol}://${host}/`
+          }
+        : {
+            "@type": "Person",
+            "name": authorName
+          },
       "publisher": {
         "@type": "Organization",
         "name": "Sophia Codex",
+        "url": `${protocol}://${host}/`,
         "logo": {
           "@type": "ImageObject",
-          "url": `${protocol}://${host}/assets/images/logo.png`
+          "url": `${protocol}://${host}/assets/images/logo.png`,
+          "width": 256,
+          "height": 256
         }
       },
       "mainEntityOfPage": {
@@ -200,7 +250,47 @@ router.get('/:slug', (req, res) => {
     let socratesBookId = 'suy-tuong';
     let socratesPrompt = 'Socrates ơi, hãy giúp tôi phân tích sâu hơn góc nhìn triết học trong bài viết này!';
 
-    if (slugLower.includes('khac-ky') || contentLower.includes('marcus aurelius') || contentLower.includes('khắc kỷ')) {
+    if (
+      slugLower.includes('sach-triet-hoc-kinh-dien') ||
+      slugLower.includes('nhap-mon-triet-hoc') ||
+      slugLower.includes('cac-truong-phai') ||
+      slugLower.includes('so-sanh-triet-hoc')
+    ) {
+      socratesBookId = 'suy-tuong';
+      socratesPrompt = 'Socrates ơi, với một người đang tìm cuốn sách triết học kinh điển đầu tiên để đọc trọn văn bản, tôi nên bắt đầu từ Suy Tưởng, Đạo Đức Kinh hay Cộng Hòa?';
+      articleSchema.about = {
+        "@type": "Thing",
+        "name": "Triết học kinh điển Đông – Tây",
+        "sameAs": ["https://www.wikidata.org/wiki/Q5891", "https://vi.wikipedia.org/wiki/Tri%E1%BA%BFt_h%E1%BB%8Dc"]
+      };
+      articleSchema.mentions = [
+        { "@type": "Book", "name": "Suy Tưởng (Meditations)", "url": `${protocol}://${host}/kinh-dien/suy-tuong`, "sameAs": ["https://www.wikidata.org/wiki/Q660086"] },
+        { "@type": "Book", "name": "Đạo Đức Kinh (Tao Te Ching)", "url": `${protocol}://${host}/kinh-dien/dao-duc-kinh`, "sameAs": ["https://www.wikidata.org/wiki/Q129772"] },
+        { "@type": "Book", "name": "Cộng Hòa (The Republic)", "url": `${protocol}://${host}/kinh-dien/cong-hoa`, "sameAs": ["https://www.wikidata.org/wiki/Q123397"] },
+        { "@type": "Book", "name": "Zarathustra Đã Nói Như Thế", "url": `${protocol}://${host}/kinh-dien/zarathustra`, "sameAs": ["https://www.wikidata.org/wiki/Q193630"] },
+        { "@type": "Book", "name": "Bàn Về Tự Do (On Liberty)", "url": `${protocol}://${host}/kinh-dien/ban-ve-tu-do`, "sameAs": ["https://www.wikidata.org/wiki/Q1053913"] }
+      ];
+    } else if (
+      slugLower.includes('socrates') ||
+      slugLower.includes('tu-duy-phan-bien') ||
+      slugLower.includes('doi-thoai-triet-hoc')
+    ) {
+      socratesBookId = 'cong-hoa';
+      socratesPrompt = 'Socrates ơi, hãy dùng phương pháp truy vấn Elenchus đặt cho tôi 3 câu hỏi phản biện sắc bén để kiểm tra một niềm tin tôi đang cho là hiển nhiên!';
+      articleSchema.about = {
+        "@type": "Person",
+        "name": "Socrates",
+        "sameAs": ["https://www.wikidata.org/wiki/Q913", "https://vi.wikipedia.org/wiki/Socrates"]
+      };
+      articleSchema.mentions = [
+        {
+          "@type": "Book",
+          "name": "Cộng Hòa (The Republic)",
+          "url": `${protocol}://${host}/kinh-dien/cong-hoa`,
+          "sameAs": ["https://www.wikidata.org/wiki/Q123397"]
+        }
+      ];
+    } else if (slugLower.includes('khac-ky') || slugLower.includes('suy-tuong') || slugLower.includes('memento-mori') || slugLower.includes('marcus-aurelius') || contentLower.includes('marcus aurelius') || contentLower.includes('khắc kỷ')) {
       socratesBookId = 'suy-tuong';
       socratesPrompt = 'Socrates ơi, Marcus Aurelius dạy về Pháo đài nội tâm và buông bỏ điều bất như ý, trong hoàn cảnh áp lực hiện đại thì ta nên rèn luyện tâm trí thế nào?';
       articleSchema.about = {
@@ -322,7 +412,7 @@ router.get('/:slug', (req, res) => {
     // Lấy danh sách 3 bài viết liên quan
     let relatedHtml = '';
     try {
-      const allPosts = dbService.getAllBlogPosts({ status: 'PUBLISHED', limit: 12 });
+      const allPosts = dbService.getAllBlogPosts({ status: 'PUBLISHED', limit: 100 });
       const related = allPosts
         .filter(p => p.id !== post.id && p.slug !== post.slug)
         .sort((a, b) => {
@@ -393,7 +483,7 @@ router.get('/:slug', (req, res) => {
     const socratesCtaUrl = `/?chat=socrates&book=${socratesBookId}&prompt=${encodeURIComponent(socratesPrompt)}`;
 
     html = html
-      .replace(/{{PAGE_TITLE}}/g, escapeHtml(post.meta_title || post.title) + ' — Sophia Codex')
+      .replace(/{{PAGE_TITLE}}/g, escapeHtml(formatBrandTitle(post.meta_title || post.title)))
       .replace(/{{META_DESCRIPTION}}/g, escapeHtml(post.meta_desc || post.summary || ''))
       .replace(/{{CANONICAL_URL}}/g, canonicalUrl)
       .replace(/{{COVER_IMAGE}}/g, escapeHtml(coverImage))

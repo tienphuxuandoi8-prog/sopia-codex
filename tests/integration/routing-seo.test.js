@@ -79,24 +79,54 @@ describe('Routing, SSR SEO Metadata, Security & Anti-Regression Tests', () => {
     expect(rPhil.status).toBe(301);
     expect(rPhil.headers.location).toBe('/triet-gia/lao-tzu');
 
+    // Clean URL nhận query thừa từ Vercel redirect phải 301 dọn sạch query
+    const rCleanBookQuery = await request(app).get('/kinh-dien/dao-duc-kinh?book=dao-duc-kinh');
+    expect(rCleanBookQuery.status).toBe(301);
+    expect(rCleanBookQuery.headers.location).toBe('/kinh-dien/dao-duc-kinh');
+
+    const rCleanPhilQuery = await request(app).get('/triet-gia/marcus-aurelius?philosopher=marcus-aurelius');
+    expect(rCleanPhilQuery.status).toBe(301);
+    expect(rCleanPhilQuery.headers.location).toBe('/triet-gia/marcus-aurelius');
+
     const rChat = await request(app).get('/?chat=socrates&book=suy-tuong&prompt=test');
     expect(rChat.status).toBe(200);
   });
 
-  it('Upgraded Quick-Win SC-01..03 blog posts render AEO Direct Answer & FAQPage schema', async () => {
+  it('Upgraded Quick-Win & SC-04..08 blog posts render clean Title (no duplicate brand), AEO, H2 Dynamic TOC, Organization author & FAQPage schema', async () => {
     const checks = [
       { slug: 'y-chi-hung-cuong-amor-fati-nietzsche-nghe-thuat-yeu-nghich-canh', needle: 'Amor Fati Là Gì?' },
       { slug: 'dao-duc-kinh-triet-ly-vo-vi-nghe-thuat-song-thuan-tu-nhien', needle: 'Vô Vi Nhi Vô Bất Vi' },
       { slug: 'an-du-hang-dong-plato-thuc-tai-hay-ao-anh-thuat-toan', needle: 'Cái hang Plato' },
+      { slug: 'nghe-thuat-khac-ky-trong-doi-song-so', needle: 'Nghệ Thuật Khắc Kỷ Trong Đời Sống Số' },
+      { slug: 'khac-ky-tri-chung-overthinking-phao-dai-noi-tam-marcus-aurelius', needle: 'Overthinking' },
+      { slug: 'triet-ly-vo-vi-quan-tri-nang-luong-ca-nhan-nghe-thuat-buong-bo', needle: 'Vô Vi' },
+      { slug: 'marcus-aurelius-nghe-thuat-yeu-thuong-tha-nhan-tinh-yeu-khac-ky', needle: 'Marcus Aurelius' },
+      { slug: 'nguyen-ly-gay-hai-john-stuart-mill-ranh-gioi-tu-do-ca-nhan', needle: 'John Stuart Mill' },
       { slug: 'chu-nghia-khac-ky-la-gi-toan-tap', needle: 'Chủ Nghĩa Khắc Kỷ Là Gì?' },
       { slug: 'sach-triet-hoc-kinh-dien-nen-doc', needle: 'Top 5 Cuốn Sách Triết Học Kinh Điển' },
+      { slug: 'tom-tat-12-quyen-suy-tuong-marcus-aurelius', needle: 'Tóm Tắt 12 Quyển Suy Tưởng' },
+      { slug: 'phuong-phap-truy-van-socrates-tu-duy-phan-bien', needle: 'Phương Pháp Truy Vấn Socrates' },
+      { slug: 'giai-nghia-chuong-1-dao-duc-kinh-dao-kha-dao', needle: 'Đạo Khả Đạo' },
+      { slug: 'memento-mori-la-gi-triet-ly-khac-ky', needle: 'Memento Mori' },
+      { slug: '6-nhom-cau-hoi-socrates-ren-luyen-tu-duy', needle: '6 Nhóm Câu Hỏi Socrates' },
     ];
     for (const c of checks) {
       const res = await request(app).get(`/blog/${c.slug}`);
       expect(res.status).toBe(200);
       expect(res.text).toContain(c.needle);
+      expect(res.text).not.toContain('Sophia Codex — Sophia Codex');
       expect(res.text).toContain('Định nghĩa nhanh (AEO)');
       expect(res.text).toContain('FAQPage');
+      expect(res.text).toContain('"width": 256');
+      expect(res.text).toContain('socrates_cta_clicked');
+      const bodyMatch = res.text.match(/<div class="article-body">([\s\S]*?)<!-- FAQ SECTION/i);
+      const bodyH2Count = bodyMatch ? (bodyMatch[1].match(/<h2\b/gi) || []).length : 0;
+      expect(bodyH2Count, `Expected >=2 H2 in .article-body for ${c.slug}`).toBeGreaterThanOrEqual(2);
     }
+
+    // SC-12 Hub đa tác phẩm phải mentions đủ 5 kinh điển
+    const hubRes = await request(app).get('/blog/sach-triet-hoc-kinh-dien-nen-doc');
+    expect(hubRes.text).toContain('Triết học kinh điển Đông – Tây');
+    expect(hubRes.text).toContain('Bàn Về Tự Do (On Liberty)');
   });
 });

@@ -229,5 +229,20 @@
 
   window.addEventListener('scroll', handleScroll, { passive: true });
 
+  // ==========================================
+  // 5. SOCRATES DEEP-LINK CTA TRACKING (TOÀN SITE)
+  // ==========================================
+  document.addEventListener('click', function (e) {
+    const link = e.target && e.target.closest ? e.target.closest('a[href*="chat=socrates"]') : null;
+    if (!link || link.id === 'socrates-blog-cta') return;
+    try {
+      const url = new URL(link.href, window.location.origin);
+      trackEvent('socrates_cta_clicked', {
+        book_id: url.searchParams.get('book') || 'suy-tuong',
+        source_slug: window.location.pathname
+      });
+    } catch (err) {}
+  });
+
   console.log('[Sophia SEO & Retention Engine] Initialized successfully.');
 })();

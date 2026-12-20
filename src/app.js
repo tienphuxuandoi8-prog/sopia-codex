@@ -336,6 +336,11 @@ app.get('/kinh-dien/:bookId', (req, res) => {
       return sendNotFoundHtml(res);
     }
 
+    // Dọn query thừa (?book= / ?philosopher=) do Vercel redirect mang theo, vẫn bảo vệ ?chat=socrates
+    if ((req.query.book || req.query.philosopher) && !req.query.chat) {
+      return res.redirect(301, `/kinh-dien/${encodeURIComponent(book.id)}`);
+    }
+
     const canonicalUrl = `${CANONICAL_BASE}/kinh-dien/${encodeURIComponent(book.id)}`;
     const ogImage = BOOK_IMAGE_MAP[book.id] || `${CANONICAL_BASE}/assets/philosophers/marcus-aurelius.jpg`;
     const title = `${book.title} — ${book.author} | Bản Dịch Toàn Văn | Sophia Codex`;
@@ -383,6 +388,11 @@ app.get('/triet-gia/:philosopherId', (req, res) => {
     const phil = philosophers.find(p => p.id === philId);
     if (!phil) {
       return sendNotFoundHtml(res);
+    }
+
+    // Dọn query thừa (?philosopher= / ?book=) do Vercel redirect mang theo, vẫn bảo vệ ?chat=socrates
+    if ((req.query.philosopher || req.query.book) && !req.query.chat) {
+      return res.redirect(301, `/triet-gia/${encodeURIComponent(phil.id)}`);
     }
 
     const canonicalUrl = `${CANONICAL_BASE}/triet-gia/${encodeURIComponent(phil.id)}`;

@@ -54,6 +54,9 @@ requiredBots.forEach(bot => {
   if (!robotsTxt.includes(`User-agent: ${bot}`)) missingBot = true;
 });
 assert(!missingBot, 'robots.txt cho phép đầy đủ AI crawlers & Bingbot');
+const bingSection = robotsTxt.split(/User-agent:\s*Bingbot/i)[1]?.split(/User-agent:/i)[0] || '';
+assert(bingSection.includes('Disallow: /admin') && bingSection.includes('Disallow: /api/admin/'), 'robots.txt RFC 9309: Bingbot đồng bộ đầy đủ Disallow bảo mật');
+assert(fs.existsSync('public/robots.txt') && fs.readFileSync('public/robots.txt', 'utf8') === robotsTxt, 'robots.txt đồng bộ 100% giữa root và public/');
 assert(fs.existsSync('llms.txt'), 'llms.txt tồn tại tại root');
 assert(fs.existsSync('llms-full.txt'), 'llms-full.txt tồn tại tại root');
 
@@ -101,6 +104,7 @@ assert(trackingCode.includes('ai_dialogue_deep'), 'Tracking mã lắng nghe ai_d
 assert(trackingCode.includes('quote_highlighted'), 'Tracking mã lắng nghe quote_highlighted');
 assert(trackingCode.includes('audio_ambient_played'), 'Tracking mã lắng nghe audio_ambient_played');
 assert(trackingCode.includes('scroll_depth_90'), 'Tracking mã lắng nghe scroll_depth_90');
+assert(trackingCode.includes('socrates_cta_clicked'), 'Tracking mã lắng nghe socrates_cta_clicked');
 assert(trackingCode.includes('citationFooter'), 'Academic Citation Hook được tích hợp vào sự kiện copy');
 
 assert(indexHtml.includes('seo-tracking.js'), 'index.html đã nhúng seo-tracking.js');
@@ -127,6 +131,16 @@ const relMatches = publicIndexHtml.match(/(?:href|src)="(?:css\/|js\/|assets\/|l
 assert(relMatches.length === 0, 'public/index.html không còn đường dẫn tương đối vỡ subpath', `Còn ${relMatches.length} đường dẫn`);
 const dataJsContent = fs.readFileSync('public/js/pages/data.js', 'utf8');
 assert(!dataJsContent.includes('upload.wikimedia.org'), 'public/js/pages/data.js không còn link ảnh Wikimedia lỗi 400');
+
+// Guardrail DB Blog: H2 Dynamic TOC, không TOC cứng, không lặp thương hiệu trong meta_title
+const { DatabaseSync } = require('node:sqlite');
+const auditDb = new DatabaseSync(path.join(process.cwd(), 'data', 'sophia.db'), { readOnly: true });
+const pubPosts = auditDb.prepare("SELECT slug, meta_title, content FROM blog_posts WHERE status = 'PUBLISHED'").all();
+auditDb.close();
+const badTocPosts = pubPosts.filter(p => /^##\s*Mục Lục/im.test(p.content || '') || ((p.content || '').match(/^##\s+/gm) || []).length < 2);
+assert(badTocPosts.length === 0, '100% bài blog dùng H2 >= 2 chuẩn Dynamic TOC (0 TOC cứng)', badTocPosts.map(p => p.slug).join(', '));
+const dupBrandMeta = pubPosts.filter(p => /\s*(?:—|–|-|\|)\s*Sophia Codex\s*$/i.test(p.meta_title || ''));
+assert(dupBrandMeta.length === 0, '100% bài blog không lặp "— Sophia Codex" trong meta_title', dupBrandMeta.map(p => p.slug).join(', '));
 
 console.log('\n====================================================');
 console.log(`KẾT QUẢ KIỂM TOÁN: ${passCount} PASSED, ${failCount} FAILED.`);
