@@ -1,0 +1,87 @@
+name: Sophia Codex Daily SEO Autopilot (08:00 VN)
+
+on:
+  schedule:
+    # 01:00 UTC = 08:00 AM Asia/Ho_Chi_Minh (chạy ngầm 24/7 trên GitHub Cloud kể cả khi tắt máy)
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+    inputs:
+      force_publish_next:
+        description: 'Ép xuất bản ngay bài kế tiếp chưa đăng (bỏ qua kiểm tra ngày hẹn)'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sophia-daily-seo-autopilot
+  cancel-in-progress: false
+
+jobs:
+  daily-seo-autopilot:
+    name: Daily SEO Audit, Publish & Auto-Deploy (08:00 Asia/Ho_Chi_Minh)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js 24 (native node:sqlite)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Run Sophia Cloud Daily SEO Autopilot (Audit + Publish + 8 Quality Gates + Vitest)
+        id: autopilot
+        run: |
+          if [ "${{ inputs.force_publish_next }}" = "true" ]; then
+            node scripts/cloud_daily_seo_autopilot.js --force-next
+          else
+            node scripts/cloud_daily_seo_autopilot.js
+          fi
+
+      - name: Commit & Push Production Changes (Auto-Deploy to Vercel)
+        id: push_step
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add \
+            data/sophia.db \
+            sitemap.xml \
+            public/sitemap.xml \
+            llms.txt \
+            llms-full.txt \
+            public/llms.txt \
+            public/llms-full.txt \
+            docs/daily-seo-reports/
+
+          if git diff --cached --quiet; then
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            echo "No production changes to commit."
+          else
+            TODAY_VN=$(TZ='Asia/Ho_Chi_Minh' date +%Y-%m-%d)
+            git commit -m "feat(seo): daily cloud autopilot ${TODAY_VN}"
+            git push origin main
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
+            echo "Pushed commit to origin/main; Vercel auto-deploy triggered."
+          fi
+
+      - name: Wait for Vercel Production Deploy & Verify Gate 9 Live HTTP
+        if: steps.push_step.outputs.pushed == 'true'
+        run: |
+          echo "Waiting 75s for Vercel to finish deploying production..."
+          sleep 75
+          if ! node .agent/skills/sophia-website-report/scripts/generate-report.js --live; then
+            echo "First live check did not reach 100% yet (Vercel may still be propagating). Retrying in 45s..."
+            sleep 45
+            node .agent/skills/sophia-website-report/scripts/generate-report.js --live
+          fi
