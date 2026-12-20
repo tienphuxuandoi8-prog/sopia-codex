@@ -114,6 +114,16 @@ describe('Routing, SSR SEO Metadata, Security & Anti-Regression Tests', () => {
       { slug: 'nhap-mon-triet-hoc-cho-nguoi-moi', needle: 'Nhập Môn Triết Học Cho Người Mới' },
       { slug: 'so-sanh-dao-giao-va-phat-giao', needle: 'Đạo Giáo Và Phật Giáo' },
       { slug: 'ung-dung-khac-ky-trong-cong-viec', needle: 'Khắc Kỷ Ứng Dụng Trong Công Việc' },
+      { slug: 'ky-luat-noi-tam-marcus-aurelius', needle: 'Kỷ Luật Bản Thân Từ Marcus Aurelius' },
+      { slug: 'cac-cap-do-cua-tu-duy-phan-bien-va-cach-ren-luyen', needle: 'Tư Duy Phản Biện' },
+      { slug: 'so-sanh-triet-hoc-dong-tay-co-dai', needle: 'Triết Học Cổ Đại Phương Tây Và Phương Đông' },
+      { slug: 'sieu-nhan-ubermensch-nietzsche-y-nghia-hien-dai', needle: 'Übermensch' },
+      { slug: 'so-sanh-tu-tuong-khong-tu-va-lao-tu', needle: 'Khổng Tử Và Lão Tử' },
+      { slug: 'huong-dan-doc-suy-tuong-marcus-aurelius-cho-nguoi-moi', needle: 'Cách Đọc Sách Suy Tưởng' },
+      { slug: 'doi-thoai-triet-hoc-voi-socrates-ai-sophia-codex', needle: 'Đối Thoại Triết Học Với AI' },
+      { slug: 'cac-truong-phai-triet-hoc-kinh-dien', needle: '5 Trường Phái Triết Học Lớn' },
+      { slug: 'nhi-phan-quyen-kiem-soat-marcus-aurelius-va-epictetus', needle: 'Nhị Phân Quyền Kiểm Soát' },
+      { slug: 'trai-nghiem-thu-vien-triet-hoc-toan-van-audio-socrates-ai', needle: 'Nghe Sách Nói Triết Học' },
     ];
     for (const c of checks) {
       const res = await request(app).get(`/blog/${c.slug}`);
@@ -133,5 +143,19 @@ describe('Routing, SSR SEO Metadata, Security & Anti-Regression Tests', () => {
     const hubRes = await request(app).get('/blog/sach-triet-hoc-kinh-dien-nen-doc');
     expect(hubRes.text).toContain('Triết học kinh điển Đông – Tây');
     expect(hubRes.text).toContain('Bàn Về Tự Do (On Liberty)');
+  });
+
+  it('GET /blog renders SSR Pagination (page 1 -> rel=next, page 2 -> rel=prev) when exceeding 24 posts', async () => {
+    const p1 = await request(app).get('/blog');
+    expect(p1.status).toBe(200);
+    expect(p1.text).toContain('aria-label="Phân trang Blog"');
+    expect(p1.text).toContain('href="/blog?page=2"');
+    expect(p1.text).toContain('rel="next"');
+
+    const p2 = await request(app).get('/blog?page=2');
+    expect(p2.status).toBe(200);
+    expect(p2.text).toContain('aria-current="page"');
+    expect(p2.text).toContain('rel="prev"');
+    expect(p2.text).toContain('href="/blog"');
   });
 });

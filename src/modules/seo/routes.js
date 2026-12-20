@@ -171,7 +171,7 @@ router.get('/llms.txt', (req, res) => {
 
     // Nối thêm danh mục bài viết Blog phân tích học thuật mới nhất
     try {
-      const posts = dbService.getAllBlogPosts ? dbService.getAllBlogPosts({ status: 'PUBLISHED', limit: 20 }) : [];
+      const posts = dbService.getAllBlogPosts ? dbService.getAllBlogPosts({ status: 'PUBLISHED', limit: 100 }) : [];
       if (posts && posts.length > 0) {
         doc += `\n## Bài Viết & Phân Tích Học Thuật Mới Nhất\n\n`;
         for (const post of posts) {

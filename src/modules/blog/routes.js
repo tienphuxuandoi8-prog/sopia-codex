@@ -23,6 +23,9 @@ function formatBrandTitle(rawTitle) {
     .trim()
     .replace(/\s*(?:—|–|-|\|)\s*Sophia Codex\s*$/i, '')
     .trim();
+  if (/Sophia Codex$/i.test(cleaned)) {
+    return cleaned;
+  }
   return `${cleaned} — Sophia Codex`;
 }
 
@@ -243,19 +246,52 @@ router.get('/:slug', (req, res) => {
       }
     };
 
-    // Semantic Entity Grounding cho triết gia & tác phẩm (Wikidata IDs)
+    // Semantic Entity Grounding cho triết gia & tác phẩm (ưu tiên slug trước để link cầu nối Đông-Tây không làm lệch chủ đề)
     const slugLower = (post.slug || '').toLowerCase();
     const contentLower = ((post.title || '') + ' ' + (post.content || '')).toLowerCase();
 
     let socratesBookId = 'suy-tuong';
     let socratesPrompt = 'Socrates ơi, hãy giúp tôi phân tích sâu hơn góc nhìn triết học trong bài viết này!';
 
-    if (
+    const isMultiClassicHub =
       slugLower.includes('sach-triet-hoc-kinh-dien') ||
       slugLower.includes('nhap-mon-triet-hoc') ||
       slugLower.includes('cac-truong-phai') ||
-      slugLower.includes('so-sanh-triet-hoc')
-    ) {
+      slugLower.includes('so-sanh-triet-hoc') ||
+      slugLower.includes('thu-vien-triet-hoc');
+    const isSocratesCluster =
+      slugLower.includes('socrates') ||
+      slugLower.includes('tu-duy-phan-bien') ||
+      slugLower.includes('doi-thoai-triet-hoc');
+    const isDaoCluster =
+      slugLower.includes('dao-duc-kinh') ||
+      slugLower.includes('vo-vi') ||
+      slugLower.includes('dao-giao') ||
+      slugLower.includes('lao-tu') ||
+      slugLower.includes('khong-tu');
+    const isPlatoCluster =
+      slugLower.includes('hang-dong') ||
+      slugLower.includes('plato') ||
+      slugLower.includes('triet-gia-cai-tri');
+    const isNietzscheCluster =
+      slugLower.includes('nietzsche') ||
+      slugLower.includes('amor-fati') ||
+      slugLower.includes('hung-cuong') ||
+      slugLower.includes('ubermensch') ||
+      slugLower.includes('sieu-nhan');
+    const isMillCluster =
+      slugLower.includes('john-stuart-mill') ||
+      slugLower.includes('gay-hai') ||
+      slugLower.includes('ban-ve-tu-do');
+    const isStoicCluster =
+      slugLower.includes('khac-ky') ||
+      slugLower.includes('suy-tuong') ||
+      slugLower.includes('memento-mori') ||
+      slugLower.includes('marcus-aurelius') ||
+      slugLower.includes('epictetus') ||
+      slugLower.includes('ky-luat');
+
+    if (isMultiClassicHub) {
       socratesBookId = 'suy-tuong';
       socratesPrompt = 'Socrates ơi, với một người đang tìm cuốn sách triết học kinh điển đầu tiên để đọc trọn văn bản, tôi nên bắt đầu từ Suy Tưởng, Đạo Đức Kinh hay Cộng Hòa?';
       articleSchema.about = {
@@ -270,11 +306,7 @@ router.get('/:slug', (req, res) => {
         { "@type": "Book", "name": "Zarathustra Đã Nói Như Thế", "url": `${protocol}://${host}/kinh-dien/zarathustra`, "sameAs": ["https://www.wikidata.org/wiki/Q193630"] },
         { "@type": "Book", "name": "Bàn Về Tự Do (On Liberty)", "url": `${protocol}://${host}/kinh-dien/ban-ve-tu-do`, "sameAs": ["https://www.wikidata.org/wiki/Q1053913"] }
       ];
-    } else if (
-      slugLower.includes('socrates') ||
-      slugLower.includes('tu-duy-phan-bien') ||
-      slugLower.includes('doi-thoai-triet-hoc')
-    ) {
+    } else if (isSocratesCluster) {
       socratesBookId = 'cong-hoa';
       socratesPrompt = 'Socrates ơi, hãy dùng phương pháp truy vấn Elenchus đặt cho tôi 3 câu hỏi phản biện sắc bén để kiểm tra một niềm tin tôi đang cho là hiển nhiên!';
       articleSchema.about = {
@@ -290,23 +322,7 @@ router.get('/:slug', (req, res) => {
           "sameAs": ["https://www.wikidata.org/wiki/Q123397"]
         }
       ];
-    } else if (slugLower.includes('khac-ky') || slugLower.includes('suy-tuong') || slugLower.includes('memento-mori') || slugLower.includes('marcus-aurelius') || contentLower.includes('marcus aurelius') || contentLower.includes('khắc kỷ')) {
-      socratesBookId = 'suy-tuong';
-      socratesPrompt = 'Socrates ơi, Marcus Aurelius dạy về Pháo đài nội tâm và buông bỏ điều bất như ý, trong hoàn cảnh áp lực hiện đại thì ta nên rèn luyện tâm trí thế nào?';
-      articleSchema.about = {
-        "@type": "Person",
-        "name": "Marcus Aurelius",
-        "sameAs": ["https://www.wikidata.org/wiki/Q1430", "https://vi.wikipedia.org/wiki/Marcus_Aurelius"]
-      };
-      articleSchema.mentions = [
-        {
-          "@type": "Book",
-          "name": "Suy Tưởng (Meditations)",
-          "url": `${protocol}://${host}/kinh-dien/suy-tuong`,
-          "sameAs": ["https://www.wikidata.org/wiki/Q660086"]
-        }
-      ];
-    } else if (slugLower.includes('dao-duc-kinh') || slugLower.includes('vo-vi') || slugLower.includes('dao-giao') || contentLower.includes('lão tử')) {
+    } else if (isDaoCluster) {
       socratesBookId = 'dao-duc-kinh';
       socratesPrompt = 'Socrates ơi, triết lý Vô vi của Lão Tử khuyên ta sống thuận tự nhiên như nước, điều này khác gì với sự thụ động hay trốn tránh thực tế?';
       articleSchema.about = {
@@ -323,9 +339,9 @@ router.get('/:slug', (req, res) => {
           "sameAs": ["https://www.wikidata.org/wiki/Q129772"]
         }
       ];
-    } else if (slugLower.includes('hang-dong') || slugLower.includes('plato') || contentLower.includes('cộng hòa')) {
+    } else if (isPlatoCluster) {
       socratesBookId = 'cong-hoa';
-      socratesPrompt = 'Socrates ơi, trong ẩn dụ Hang động của Plato, làm sao để một người nhận biết mình đang bị giam cầm trong những ảo ảnh của thuật toán và định kiến số?';
+      socratesPrompt = 'Socrates ơi, trong ẩn dụ Hang động và Cộng Hòa của Plato, làm sao để một người phân biệt chân lý với ảo ảnh thuật toán và định kiến số?';
       articleSchema.about = {
         "@type": "Person",
         "name": "Plato",
@@ -339,9 +355,9 @@ router.get('/:slug', (req, res) => {
           "sameAs": ["https://www.wikidata.org/wiki/Q123397"]
         }
       ];
-    } else if (slugLower.includes('nietzsche') || slugLower.includes('amor-fati') || slugLower.includes('hung-cuong')) {
+    } else if (isNietzscheCluster) {
       socratesBookId = 'zarathustra';
-      socratesPrompt = 'Socrates ơi, triết lý Amor Fati và Ý chí hùng cường của Nietzsche dạy ta yêu lấy nghịch cảnh như thế nào khi cuộc sống gặp khủng hoảng?';
+      socratesPrompt = 'Socrates ơi, triết lý Amor Fati và lý tưởng Siêu nhân (Übermensch) của Nietzsche dạy ta tự vượt thắng chính mình như thế nào khi gặp khủng hoảng?';
       articleSchema.about = {
         "@type": "Person",
         "name": "Friedrich Nietzsche",
@@ -355,7 +371,7 @@ router.get('/:slug', (req, res) => {
           "sameAs": ["https://www.wikidata.org/wiki/Q193630"]
         }
       ];
-    } else if (slugLower.includes('john-stuart-mill') || slugLower.includes('gay-hai') || contentLower.includes('bàn về tự do')) {
+    } else if (isMillCluster) {
       socratesBookId = 'ban-ve-tu-do';
       socratesPrompt = 'Socrates ơi, Nguyên lý gây hại của John Stuart Mill định hình ranh giới tự do cá nhân ra sao trong một xã hội đầy rẫy dư luận và phán xét?';
       articleSchema.about = {
@@ -369,6 +385,39 @@ router.get('/:slug', (req, res) => {
           "name": "Bàn Về Tự Do (On Liberty)",
           "url": `${protocol}://${host}/kinh-dien/ban-ve-tu-do`,
           "sameAs": ["https://www.wikidata.org/wiki/Q1053913"]
+        }
+      ];
+    } else if (isStoicCluster || contentLower.includes('marcus aurelius') || contentLower.includes('khắc kỷ')) {
+      socratesBookId = 'suy-tuong';
+      socratesPrompt = 'Socrates ơi, Marcus Aurelius dạy về Pháo đài nội tâm và buông bỏ điều bất như ý, trong hoàn cảnh áp lực hiện đại thì ta nên rèn luyện tâm trí thế nào?';
+      articleSchema.about = {
+        "@type": "Person",
+        "name": "Marcus Aurelius",
+        "sameAs": ["https://www.wikidata.org/wiki/Q1430", "https://vi.wikipedia.org/wiki/Marcus_Aurelius"]
+      };
+      articleSchema.mentions = [
+        {
+          "@type": "Book",
+          "name": "Suy Tưởng (Meditations)",
+          "url": `${protocol}://${host}/kinh-dien/suy-tuong`,
+          "sameAs": ["https://www.wikidata.org/wiki/Q660086"]
+        }
+      ];
+    } else if (contentLower.includes('lão tử')) {
+      socratesBookId = 'dao-duc-kinh';
+      socratesPrompt = 'Socrates ơi, triết lý Vô vi của Lão Tử khuyên ta sống thuận tự nhiên như nước, điều này khác gì với sự thụ động hay trốn tránh thực tế?';
+      articleSchema.about = {
+        "@type": "Person",
+        "name": "Lão Tử",
+        "alternateName": "Laozi",
+        "sameAs": ["https://www.wikidata.org/wiki/Q9333", "https://vi.wikipedia.org/wiki/L%C3%A3o_T%E1%BB%AD"]
+      };
+      articleSchema.mentions = [
+        {
+          "@type": "Book",
+          "name": "Đạo Đức Kinh (Tao Te Ching)",
+          "url": `${protocol}://${host}/kinh-dien/dao-duc-kinh`,
+          "sameAs": ["https://www.wikidata.org/wiki/Q129772"]
         }
       ];
     }
