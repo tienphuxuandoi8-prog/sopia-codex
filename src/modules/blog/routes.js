@@ -306,7 +306,7 @@ router.get('/:slug', (req, res) => {
           "sameAs": ["https://www.wikidata.org/wiki/Q660086"]
         }
       ];
-    } else if (slugLower.includes('dao-duc-kinh') || slugLower.includes('vo-vi') || contentLower.includes('lão tử')) {
+    } else if (slugLower.includes('dao-duc-kinh') || slugLower.includes('vo-vi') || slugLower.includes('dao-giao') || contentLower.includes('lão tử')) {
       socratesBookId = 'dao-duc-kinh';
       socratesPrompt = 'Socrates ơi, triết lý Vô vi của Lão Tử khuyên ta sống thuận tự nhiên như nước, điều này khác gì với sự thụ động hay trốn tránh thực tế?';
       articleSchema.about = {

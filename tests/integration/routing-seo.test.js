@@ -109,6 +109,11 @@ describe('Routing, SSR SEO Metadata, Security & Anti-Regression Tests', () => {
       { slug: 'giai-nghia-chuong-1-dao-duc-kinh-dao-kha-dao', needle: 'Đạo Khả Đạo' },
       { slug: 'memento-mori-la-gi-triet-ly-khac-ky', needle: 'Memento Mori' },
       { slug: '6-nhom-cau-hoi-socrates-ren-luyen-tu-duy', needle: '6 Nhóm Câu Hỏi Socrates' },
+      { slug: 'trich-dan-hay-suy-tuong-marcus-aurelius', needle: '25 Trích Dẫn Hay Nhất Trong Sách Suy Tưởng' },
+      { slug: 'triet-gia-cai-tri-plato-cong-ly-nha-nuoc', needle: 'Triết Gia Cai Trị' },
+      { slug: 'nhap-mon-triet-hoc-cho-nguoi-moi', needle: 'Nhập Môn Triết Học Cho Người Mới' },
+      { slug: 'so-sanh-dao-giao-va-phat-giao', needle: 'Đạo Giáo Và Phật Giáo' },
+      { slug: 'ung-dung-khac-ky-trong-cong-viec', needle: 'Khắc Kỷ Ứng Dụng Trong Công Việc' },
     ];
     for (const c of checks) {
       const res = await request(app).get(`/blog/${c.slug}`);

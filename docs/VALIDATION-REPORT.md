@@ -12,24 +12,24 @@
 | Tiêu chuẩn kiểm định | Quy chuẩn Google & SOP | Kết quả thực tế | Trạng thái |
 | :--- | :--- | :--- | :---: |
 | **Định dạng XML** | XML 1.0 (UTF-8) + Image 1.1 | Hợp lệ tuyệt đối, đồng bộ root & `public/sitemap.xml` | ✅ PASS |
-| **Số lượng Clean URLs** | 100% Clean URL (0 `.html`, 0 `?book=`) | **31 Clean URLs** (6 tĩnh + 5 kinh điển + 5 triết gia + 15 blog) | ✅ PASS |
+| **Số lượng Clean URLs** | 100% Clean URL (0 `.html`, 0 `?book=`) | **36 Clean URLs** (6 tĩnh + 5 kinh điển + 5 triết gia + 20 blog) | ✅ PASS |
 | **Đồng nhất Canonical Domain** | 100% HTTPS + `www.` | 100% URL bắt đầu bằng `https://www.vusitien.click` | ✅ PASS |
 | **SSR Query Cleanup & 301/308** | Xóa query thừa, giữ `/?chat=socrates` | `/kinh-dien/:id?book=...` → `301` Clean URL; bảo toàn `?chat=socrates` | ✅ PASS |
 | **Bảo mật `robots.txt` (RFC 9309)** | Đồng bộ `Disallow` trên mọi bot | Đồng bộ 100% `Disallow` trên `*`, 6 AI bots, `Bingbot`, `YandexBot`, `Baiduspider`, `Yeti` | ✅ PASS |
 | **8 Quality Gates SOP** | `scripts/audit_quality_gates.js` | **43/43 PASSED (0 FAILED)** | ✅ PASS |
-| **Internal Link 4D & Zero-Orphan** | `scripts/sophia_internal_link_engine.js` | **15/15 bài PASS**, 0 Orphan Pages (Pillar `SC-09` & `SC-12` Inbound = 7) | ✅ PASS |
-| **Unit & Integration Tests** | `npm.cmd test` (Vitest + temp DB cô lập) | **11/11 suites — 124/124 PASSED** | ✅ PASS |
+| **Internal Link 4D & Zero-Orphan** | `scripts/sophia_internal_link_engine.js` | **20/20 bài PASS**, 0 Orphan Pages | ✅ PASS |
+| **Unit & Integration Tests** | `npm.cmd test` (Vitest + temp DB cô lập) | **11/11 suites — 149/149 PASSED** | ✅ PASS |
 
 ---
 
-## 2. DANH SÁCH 31 CLEAN URLS TRONG SITEMAP (`2026-12-20`)
+## 2. DANH SÁCH 36 CLEAN URLS TRONG SITEMAP (`2026-12-20`)
 
 - **Tầng 1 & 2 — Trang cố định & Hubs (6 URLs):**
   - `/` · `/thu-vien` · `/blog` · `/pricing` · `/privacy` · `/terms`
 - **Tầng 3 — Kinh điển toàn văn & Hồ sơ Triết gia (10 URLs, SSR Metadata + JSON-LD + Real 404):**
   - `/kinh-dien/dao-duc-kinh` · `/kinh-dien/suy-tuong` · `/kinh-dien/cong-hoa` · `/kinh-dien/zarathustra` · `/kinh-dien/ban-ve-tu-do`
   - `/triet-gia/marcus-aurelius` · `/triet-gia/socrates` · `/triet-gia/lao-tzu` · `/triet-gia/nietzsche` · `/triet-gia/john-stuart-mill`
-- **Tầng 4 — Topic Cluster Blogs (15 URLs, 100% AEO + `H2` Dynamic TOC + `FAQPage` + `Organization` Author + `logo 256x256`):**
+- **Tầng 4 — Topic Cluster Blogs (20 URLs, 100% AEO + `H2` Dynamic TOC + `FAQPage` + `Organization` Author + `logo 256x256`):**
   1. `SC-01`: `/blog/y-chi-hung-cuong-amor-fati-nietzsche-nghe-thuat-yeu-nghich-canh`
   2. `SC-02`: `/blog/dao-duc-kinh-triet-ly-vo-vi-nghe-thuat-song-thuan-tu-nhien`
   3. `SC-03`: `/blog/an-du-hang-dong-plato-thuc-tai-hay-ao-anh-thuat-toan`
@@ -45,6 +45,11 @@
   13. `SC-13` *(Wave 4)*: `/blog/giai-nghia-chuong-1-dao-duc-kinh-dao-kha-dao`
   14. `SC-14` *(Wave 4)*: `/blog/memento-mori-la-gi-triet-ly-khac-ky`
   15. `SC-15` *(Wave 4)*: `/blog/6-nhom-cau-hoi-socrates-ren-luyen-tu-duy`
+  16. `SC-16` *(Wave 5)*: `/blog/trich-dan-hay-suy-tuong-marcus-aurelius`
+  17. `SC-17` *(Wave 5)*: `/blog/triet-gia-cai-tri-plato-cong-ly-nha-nuoc`
+  18. `SC-18` *(Wave 5)*: `/blog/nhap-mon-triet-hoc-cho-nguoi-moi`
+  19. `SC-19` *(Wave 5)*: `/blog/so-sanh-dao-giao-va-phat-giao`
+  20. `SC-20` *(Wave 5)*: `/blog/ung-dung-khac-ky-trong-cong-viec`
 
 ---
 
