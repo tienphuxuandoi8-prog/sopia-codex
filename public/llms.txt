@@ -43,6 +43,7 @@ Sophia Codex số hóa và lưu trữ toàn bộ văn bản gốc với cấu tr
    - Trọng tâm: Tự do tư tưởng, tự do ngôn luận, nguyên lý gây hại (Harm Principle).
 
 ## Các Bài Phân Tích Học Thuật Trụ Cột (Topic Clusters)
+- [Vĩnh Cửu Luân Hồi (Eternal Recurrence) Của Nietzsche: Phép Thử Cho Một Cuộc Đời Đáng Sống](https://www.vusitien.click/blog/vinh-cuu-luan-hoi-nietzsche-phep-thu-cuoc-doi-dang-song)
 - [Chuyên Chế Của Số Đông (Tyranny of the Majority): Cảnh Báo Của John Stuart Mill Trước Đám Đông Mạng](https://www.vusitien.click/blog/chuyen-che-cua-so-dong-john-stuart-mill-va-mang-xa-hoi)
 - [Thượng Thiện Nhược Thủy (Chương 8 Đạo Đức Kinh): Bảy Đức Tính Của Nước Trong Đời Sống](https://www.vusitien.click/blog/thuong-thien-nhuoc-thuy-dao-duc-kinh-chuong-8)
 - [Ba Sự Biến Hình Của Tinh Thần (Nietzsche): Hành Trình Từ Lạc Đà, Sư Tử Đến Trẻ Thơ](https://www.vusitien.click/blog/ba-su-bien-hinh-cua-tinh-than-nietzsche-lac-da-su-tu-tre-tho)
