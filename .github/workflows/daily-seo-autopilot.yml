@@ -80,8 +80,8 @@ jobs:
         run: |
           echo "Waiting 75s for Vercel to finish deploying production..."
           sleep 75
-          if ! node .agent/skills/sophia-website-report/scripts/generate-report.js --live; then
+          if ! node scripts/live_http_gate.js --live; then
             echo "First live check did not reach 100% yet (Vercel may still be propagating). Retrying in 45s..."
             sleep 45
-            node .agent/skills/sophia-website-report/scripts/generate-report.js --live
+            node scripts/live_http_gate.js --live
           fi

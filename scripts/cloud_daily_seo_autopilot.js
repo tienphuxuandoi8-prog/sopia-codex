@@ -297,7 +297,7 @@ function main() {
   if (!skipLive) {
     preLiveResult = runCmd(
       process.execPath,
-      ['.agent/skills/sophia-website-report/scripts/generate-report.js', '--live'],
+      ['scripts/live_http_gate.js', '--live'],
       'Gate 9 Pre-Check Live HTTP',
       true
     );
