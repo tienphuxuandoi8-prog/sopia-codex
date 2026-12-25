@@ -202,9 +202,12 @@ router.get('/:slug', (req, res) => {
     const protocol = isLocal ? 'http' : 'https';
     const canonicalUrl = `${protocol}://${host}/blog/${post.slug}`;
     let rawCover = post.cover_image || '/assets/blog/blog-default.jpg';
-    const coverImage = (rawCover.startsWith('http://') || rawCover.startsWith('https://'))
+    const baseCover = (rawCover.startsWith('http://') || rawCover.startsWith('https://'))
       ? rawCover
       : `${protocol}://${host}${rawCover.startsWith('/') ? '' : '/'}${rawCover}`;
+    const coverImage = baseCover.includes('/assets/philosophers/') && !baseCover.includes('?')
+      ? `${baseCover}?v=2`
+      : baseCover;
     const publishDateIso = new Date(post.created_at).toISOString();
     const updateDateIso = new Date(post.updated_at || post.created_at).toISOString();
 
