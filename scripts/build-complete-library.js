@@ -161,7 +161,7 @@ const PHILOSOPHY_DATA = {
       coverImage: "/assets/covers/dao-duc-kinh.svg",
       fallbackCover: "/assets/covers/dao-duc-kinh.svg",
       bgmTheme: "Giai điệu Sáo Trúc & Chuông Thiền Ngũ Cung",
-      studioAudioUrl: "https://cdn.freesound.org/previews/416/416174_5121236-lq.mp3",
+      studioAudioUrl: "",
       coverTheme: {
         bg: "linear-gradient(135deg, #0A2114 0%, #030D07 100%)",
         accent: "#48CAE4",
@@ -193,7 +193,7 @@ const PHILOSOPHY_DATA = {
       coverImage: "/assets/covers/suy-tuong.svg",
       fallbackCover: "/assets/covers/suy-tuong.svg",
       bgmTheme: "Giai điệu Đàn Hạc Thư Phòng & Sa Trường",
-      studioAudioUrl: "https://cdn.freesound.org/previews/519/519065_9329737-lq.mp3",
+      studioAudioUrl: "",
       coverTheme: {
         bg: "linear-gradient(135deg, #0F2318 0%, #06100B 100%)",
         accent: "#C59B4B",
@@ -225,7 +225,7 @@ const PHILOSOPHY_DATA = {
       coverImage: "/assets/covers/cong-hoa.svg",
       fallbackCover: "/assets/covers/cong-hoa.svg",
       bgmTheme: "Giai điệu Đàn Lia Hy Lạp Cổ",
-      studioAudioUrl: "https://cdn.freesound.org/previews/588/588234_11861866-lq.mp3",
+      studioAudioUrl: "",
       coverTheme: {
         bg: "linear-gradient(135deg, #131E2E 0%, #080D14 100%)",
         accent: "#64B5F6",
@@ -257,7 +257,7 @@ const PHILOSOPHY_DATA = {
       coverImage: "/assets/covers/zarathustra.svg",
       fallbackCover: "/assets/covers/zarathustra.svg",
       bgmTheme: "Giai điệu Vĩ Cầm Trầm Mặc Đỉnh Núi Tuyết",
-      studioAudioUrl: "https://cdn.freesound.org/previews/469/469989_9083316-lq.mp3",
+      studioAudioUrl: "",
       coverTheme: {
         bg: "linear-gradient(135deg, #2A1010 0%, #0E0505 100%)",
         accent: "#FF7B54",
@@ -289,7 +289,7 @@ const PHILOSOPHY_DATA = {
       coverImage: "/assets/covers/ban-ve-tu-do.svg",
       fallbackCover: "/assets/covers/ban-ve-tu-do.svg",
       bgmTheme: "Giai điệu Thính Phòng Cổ Điển Oxford",
-      studioAudioUrl: "https://cdn.freesound.org/previews/519/519065_9329737-lq.mp3",
+      studioAudioUrl: "",
       coverTheme: {
         bg: "linear-gradient(135deg, #15222E 0%, #080E14 100%)",
         accent: "#E2B659",
@@ -485,7 +485,7 @@ if (fs.existsSync(publicDir)) {
     fs.copyFileSync(path.join(booksDataDir, f), path.join(pubBooksData, f));
   });
 
-  // Đồng bộ app.js và reader.js từ js/pages sang public và js/
+  // Đồng bộ app.js, reader.js, audio.js, quote-card.js, admin.js, ai-chat.js, bgm.js từ js/pages sang public và js/
   const jsPagesDir = path.join(__dirname, '..', 'js', 'pages');
   const rootJsDir = path.join(__dirname, '..', 'js');
   ['app.js', 'reader.js'].forEach(f => {
@@ -496,6 +496,24 @@ if (fs.existsSync(publicDir)) {
       fs.copyFileSync(srcF, path.join(rootJsDir, f));
     }
   });
+  ['audio.js', 'quote-card.js', 'admin.js', 'ai-chat.js', 'bgm.js'].forEach(f => {
+    const srcF = path.join(jsPagesDir, f);
+    if (fs.existsSync(srcF)) {
+      fs.copyFileSync(srcF, path.join(pubJsPages, f));
+    }
+  });
+
+  // Đồng bộ CSS (style.css & tailwind.min.css mirror từ app.css)
+  const rootCssDir = path.join(__dirname, '..', 'css');
+  const pubCssDir = path.join(publicDir, 'css');
+  if (fs.existsSync(path.join(rootCssDir, 'style.css'))) {
+    fs.copyFileSync(path.join(rootCssDir, 'style.css'), path.join(pubCssDir, 'style.css'));
+  }
+  if (fs.existsSync(path.join(pubCssDir, 'app.css'))) {
+    fs.copyFileSync(path.join(pubCssDir, 'app.css'), path.join(pubCssDir, 'tailwind.min.css'));
+    fs.copyFileSync(path.join(pubCssDir, 'app.css'), path.join(rootCssDir, 'app.css'));
+    fs.copyFileSync(path.join(pubCssDir, 'app.css'), path.join(rootCssDir, 'tailwind.min.css'));
+  }
 
   // Đồng bộ core scripts
   const rootCoreDir = path.join(__dirname, '..', 'js', 'core');

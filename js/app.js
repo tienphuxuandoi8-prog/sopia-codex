@@ -7,11 +7,11 @@ document.addEventListener('DOMContentLoaded', () => {
   initApp();
 });
 
-function initApp() {
+async function initApp() {
   renderHeaderStats();
   renderCategoryPills();
   renderBooksGrid();
-  renderPhilosophers();
+  const philPromise = renderPhilosophers();
   renderDailyQuote();
   initSearch();
   initMobileMenu();
@@ -48,9 +48,10 @@ function initApp() {
         if (window.openBookReader) window.openBookReader(bookParam);
       }, 400);
     } else if (philosopherParam) {
+      await philPromise;
       setTimeout(() => {
         handlePhilosopherHighlight(philosopherParam);
-      }, 400);
+      }, 150);
     } else if (schoolParam) {
       setTimeout(() => {
         if (window.selectSidebarMenu) window.selectSidebarMenu(schoolParam);
@@ -357,20 +358,25 @@ async function renderPhilosophers() {
   container.innerHTML = '';
   philosophers.forEach(phil => {
     const card = document.createElement('div');
+    card.setAttribute('data-philosopher-id', phil.id);
     card.className = 'flex flex-col justify-between p-4 rounded-3xl bg-white dark:bg-[#111E17] border border-stone-200/90 dark:border-emerald-900/60 shadow-sm hover:shadow-xl transition-all group shrink-0 w-64 md:w-72';
+    const rawAvatar = phil.avatar || '';
+    const avatarSrc = rawAvatar.includes('/assets/philosophers/') && !rawAvatar.includes('?') ? `${rawAvatar}?v=2` : rawAvatar;
+    const rawFallback = phil.fallbackAvatar || '';
+    const fallbackSrc = rawFallback.includes('/assets/philosophers/') && !rawFallback.includes('?') ? `${rawFallback}?v=2` : rawFallback;
     
     card.innerHTML = `
       <div>
         <div class="flex items-center gap-3 mb-3">
           <div class="relative w-14 h-14 rounded-full p-1 border-2 border-amber-500/50 group-hover:border-amber-500 transition-all shadow-md overflow-hidden bg-stone-200 shrink-0">
-            <img src="${phil.avatar}" 
+            <img src="${avatarSrc}" 
                  alt="${phil.name}" 
                  width="56"
                  height="56"
                  loading="lazy"
                  decoding="async"
-                 class="w-full h-full object-cover rounded-full filter contrast-105"
-                 onerror="this.onerror=null; this.src='${phil.fallbackAvatar}'">
+                 class="w-full h-full object-cover object-top rounded-full filter contrast-105"
+                 onerror="this.onerror=null; this.src='${fallbackSrc}'">
           </div>
           <div>
             <h3 class="font-display font-bold text-sm text-stone-900 dark:text-stone-100 group-hover:text-emerald-900 dark:group-hover:text-amber-300 transition-colors">
@@ -582,18 +588,32 @@ function handlePhilosopherHighlight(philosopherId) {
 
     const keywords = idMap[philosopherId] || [philosopherId];
     const cards = section.querySelectorAll('div.flex-col');
-    for (const card of cards) {
-      const text = card.textContent.toLowerCase();
-      const match = keywords.some(k => text.includes(k));
-      if (match) {
-        card.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-        card.classList.add('ring-4', 'ring-amber-500', 'shadow-2xl', 'scale-[1.03]');
-        card.style.transition = 'all 0.5s ease';
-        setTimeout(() => {
-          card.classList.remove('scale-[1.03]');
-        }, 2000);
-        break;
+    let matchedCard = section.querySelector(`[data-philosopher-id="${CSS && CSS.escape ? CSS.escape(philosopherId) : philosopherId}"]`);
+    if (!matchedCard) {
+      for (const card of cards) {
+        const text = card.textContent.toLowerCase();
+        if (keywords.some(k => text.includes(k))) {
+          matchedCard = card;
+          break;
+        }
       }
+    }
+    if (matchedCard) {
+      matchedCard.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'center' });
+      matchedCard.classList.add('ring-4', 'ring-amber-500', 'shadow-2xl', 'scale-[1.03]');
+      matchedCard.style.transition = 'all 0.5s ease';
+      // Hiển thị banner spotlight ngay đầu mục triết gia để người đọc từ /triet-gia/:id nhận diện tức thì
+      const existingBanner = document.getElementById('philosopher-spotlight-banner');
+      if (existingBanner) existingBanner.remove();
+      const philName = matchedCard.querySelector('h3, h5')?.textContent?.trim() || philosopherId;
+      const banner = document.createElement('div');
+      banner.id = 'philosopher-spotlight-banner';
+      banner.className = 'mb-4 px-4 py-3 rounded-2xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-between gap-3 text-xs md:text-sm text-stone-800 dark:text-amber-100';
+      banner.innerHTML = `<span><strong>Đang tiêu điểm triết gia:</strong> ${philName} — Khám phá trích dẫn, tiểu sử và tác phẩm kinh điển ngay bên dưới.</span><button type="button" class="text-xs font-semibold text-amber-800 dark:text-amber-300 hover:underline shrink-0" onclick="this.parentElement.remove()">Đóng</button>`;
+      section.parentNode?.insertBefore(banner, section);
+      setTimeout(() => {
+        matchedCard.classList.remove('scale-[1.03]');
+      }, 2000);
     }
   } catch(e) {
     console.warn('Lỗi định vị triết gia:', e);

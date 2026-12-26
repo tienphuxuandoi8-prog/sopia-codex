@@ -6,6 +6,10 @@
   <title>Blog Minh Triết & Chiêm Nghiệm Cuộc Sống — Sophia Codex</title>
   <meta name="description" content="Khám phá các bài viết sâu sắc về triết học phương Đông, phương Tây, chủ nghĩa Khắc kỷ và nghệ thuật sống an nhiên thời hiện đại.">
   <link rel="canonical" href="https://www.vusitien.click/blog">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 
   <!-- OpenGraph / Facebook -->
   <meta property="og:type" content="website">
@@ -122,11 +126,20 @@
           <i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
           <i data-lucide="sun" class="w-5 h-5 hidden dark:block text-amber-400"></i>
         </button>
-        <a href="/login" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-emerald-950 hover:bg-emerald-900 text-amber-200 border border-amber-600/30 transition-all shadow-sm">
+        <a href="/login" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-emerald-950 hover:bg-emerald-900 text-amber-200 border border-amber-600/30 transition-all shadow-sm whitespace-nowrap">
           Đăng Nhập
         </a>
+        <button id="blog-mobile-menu-btn" type="button" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="blog-mobile-nav" class="md:hidden min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full hover:bg-stone-200 dark:hover:bg-emerald-900 text-stone-700 dark:text-stone-200 transition-colors">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
       </div>
     </div>
+    <nav id="blog-mobile-nav" class="hidden md:hidden border-t border-stone-200 dark:border-emerald-900/60 bg-parchment-50 dark:bg-[#0A1610] px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="/" class="block py-1.5 text-stone-700 dark:text-stone-200 hover:text-amber-600">Trang Chủ</a>
+      <a href="/thu-vien" class="block py-1.5 text-stone-700 dark:text-stone-200 hover:text-amber-600">Tủ Sách</a>
+      <a href="/blog" class="block py-1.5 text-amber-600 dark:text-amber-400 font-bold">Blog & Chiêm Nghiệm</a>
+      <a href="/pricing" class="block py-1.5 text-stone-700 dark:text-stone-200 hover:text-amber-600">Gói Hội Viên</a>
+    </nav>
   </header>
 
   <!-- HERO SECTION -->
@@ -163,7 +176,15 @@
 
   <!-- FOOTER -->
   <footer class="bg-stone-100 dark:bg-[#07100B] border-t border-stone-200 dark:border-emerald-900/60 py-10 mt-auto">
-    <div class="max-w-7xl mx-auto px-4 text-center">
+    <div class="max-w-7xl mx-auto px-4 text-center space-y-3">
+      <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-medium text-stone-600 dark:text-stone-300">
+        <a href="/" class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">Trang Chủ</a>
+        <a href="/thu-vien" class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">Tủ Sách</a>
+        <a href="/blog" class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">Blog Minh Triết</a>
+        <a href="/pricing" class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">Gói Hội Viên</a>
+        <a href="/privacy" class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">Chính sách bảo mật</a>
+        <a href="/terms" class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">Điều khoản dịch vụ</a>
+      </div>
       <p class="text-xs text-stone-500 dark:text-stone-400">© 2026 Sophia Codex. Nền tảng triết học toàn văn & chiêm nghiệm thông minh.</p>
     </div>
   </footer>
@@ -171,6 +192,14 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       if (window.lucide) window.lucide.createIcons();
+      const mobBtn = document.getElementById('blog-mobile-menu-btn');
+      const mobNav = document.getElementById('blog-mobile-nav');
+      if (mobBtn && mobNav) {
+        mobBtn.addEventListener('click', () => {
+          const isHidden = mobNav.classList.toggle('hidden');
+          mobBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+      }
     });
     const themeToggle = document.getElementById('theme-toggle');
     themeToggle.addEventListener('click', () => {

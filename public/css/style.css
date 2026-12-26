@@ -75,6 +75,47 @@ body {
 .font-reading { font-family: var(--font-reading); }
 .font-serif { font-family: var(--font-serif); }
 
+/* Theme Modes (Light / Sepia / Dark) — preserve layout classes */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #0A1610;
+  color: #E7E5E4;
+}
+
+html.dark header {
+  background-color: rgba(14, 26, 19, 0.95);
+  border-color: rgba(6, 78, 59, 0.6);
+}
+
+html.dark .bg-\[\#F8F5EE\],
+html.dark .bg-\[\#FAF7F2\] {
+  background-color: #0A1610;
+}
+
+html.dark #view-reader {
+  background-color: #0B1510;
+  color: #E7E5E4;
+}
+
+body.theme-sepia {
+  background-color: #F2E7D0 !important;
+  color: #2B2118 !important;
+}
+
+body.theme-sepia header {
+  background-color: rgba(238, 224, 195, 0.95) !important;
+  border-color: #D7C29E !important;
+}
+
+body.theme-sepia #view-reader,
+body.theme-sepia #reader-body {
+  background-color: #F5EBD6 !important;
+  color: #2B2118 !important;
+}
+
 /* Standalone Card & Form Rules */
 .auth-container {
   min-height: 100vh;

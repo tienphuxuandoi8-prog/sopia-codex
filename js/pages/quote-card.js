@@ -85,6 +85,11 @@ class QuoteCardGenerator {
     // Đóng modal
     document.getElementById('quote-modal-close')?.addEventListener('click', () => this.close());
     document.getElementById('quote-modal-backdrop')?.addEventListener('click', () => this.close());
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && this.modal && !this.modal.classList.contains('hidden')) {
+        this.close();
+      }
+    });
 
     // Nút chuyển định dạng Feed / Story
     document.querySelectorAll('.quote-format-btn').forEach(btn => {
@@ -381,7 +386,7 @@ class QuoteCardGenerator {
     ctx.fillStyle = watermarkColor;
     if ('letterSpacing' in ctx) ctx.letterSpacing = "0px";
     const footerY = height - margin - 32;
-    ctx.fillText("📖 Sophia Codex • Triết Học Toàn Văn & Chiêm Nghiệm Sống • sophiacodex.vn", width / 2, footerY);
+    ctx.fillText("📖 Sophia Codex • Triết Học Toàn Văn & Chiêm Nghiệm Sống • vusitien.click", width / 2, footerY);
 
     // Cập nhật xem trước ảnh
     const previewImg = document.getElementById('quote-preview-image');
@@ -490,7 +495,7 @@ class QuoteCardGenerator {
   }
 
   copyToClipboard() {
-    const shareText = `"${this.quoteText}"\n— ${this.authorName} (${this.bookTitle})\n\nĐọc sách triết học toàn văn tại: https://sophiacodex.vn #SophiaCodex #TrietHoc #ChiaSeTriThuc`;
+    const shareText = `"${this.quoteText}"\n— ${this.authorName} (${this.bookTitle})\n\nĐọc sách triết học toàn văn tại: https://www.vusitien.click #SophiaCodex #TrietHoc #ChiaSeTriThuc`;
     navigator.clipboard.writeText(shareText).then(() => {
       fetch('/api/quotes/1/share', { method: 'POST' }).catch(() => {});
       if (window.readerEngine) {

@@ -62,11 +62,34 @@ class ReaderEngine {
       });
     });
 
-    // Theme togglers
+    // Theme togglers (Light / Sepia / Dark — never wipe body layout classes)
+    const applyTheme = (theme) => {
+      const normalized = ['light', 'sepia', 'dark'].includes(theme) ? theme : 'light';
+      document.documentElement.classList.toggle('dark', normalized === 'dark');
+      document.body.classList.toggle('theme-sepia', normalized === 'sepia');
+      document.body.classList.toggle('theme-dark', normalized === 'dark');
+      try {
+        localStorage.setItem('theme', normalized);
+      } catch (e) {}
+      document.querySelectorAll('.theme-btn').forEach(b => {
+        const isActive = b.getAttribute('data-theme') === normalized;
+        b.classList.toggle('bg-white', isActive && normalized !== 'dark');
+        b.classList.toggle('bg-emerald-900', isActive && normalized === 'dark');
+        b.classList.toggle('shadow-sm', isActive);
+        b.classList.toggle('ring-1', isActive);
+        b.classList.toggle('ring-amber-500/50', isActive);
+      });
+    };
+
+    try {
+      const savedTheme = localStorage.getItem('theme') || 'light';
+      applyTheme(savedTheme);
+    } catch (e) {}
+
     document.querySelectorAll('.theme-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const theme = btn.getAttribute('data-theme');
-        document.body.className = theme === 'light' ? '' : `theme-${theme}`;
+        applyTheme(theme);
       });
     });
 

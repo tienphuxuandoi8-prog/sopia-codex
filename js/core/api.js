@@ -74,7 +74,7 @@ const API = (() => {
         // Chỉ chuyển sang trang login nếu 401 xảy ra ở trang khác và không phải request đăng nhập
         if (res.status === 401 && !isAuthRequest && !isLoginPage) {
           const currentPath = window.location.pathname + window.location.search;
-          window.location.href = `login.html?next=${encodeURIComponent(currentPath)}`;
+          window.location.href = `/login?next=${encodeURIComponent(currentPath)}`;
         }
 
         throw new ApiError(

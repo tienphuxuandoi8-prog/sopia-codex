@@ -9,6 +9,10 @@
     <meta name="author" content="Sophia Codex Academy">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://www.vusitien.click/thu-vien">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website">
@@ -16,7 +20,7 @@
     <meta property="og:site_name" content="Sophia Codex">
     <meta property="og:title" content="Tủ Sách Tri Thức &amp; Sổ Tay Chiêm Nghiệm — Sophia Codex">
     <meta property="og:description" content="Không gian lưu trữ tiến trình đọc toàn văn kinh điển, ghi chú chiêm nghiệm và danh ngôn triết học cá nhân của bạn.">
-    <meta property="og:image" content="https://www.vusitien.click/assets/philosophers/marcus-aurelius.jpg">
+    <meta property="og:image" content="https://www.vusitien.click/assets/philosophers/marcus-aurelius.jpg?v=2">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="vi_VN">
@@ -25,7 +29,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Tủ Sách Tri Thức &amp; Sổ Tay Chiêm Nghiệm — Sophia Codex">
     <meta name="twitter:description" content="Quản lý tiến trình đọc toàn văn kinh điển phương Đông &amp; Tây và sổ tay ghi chú chiêm nghiệm cá nhân.">
-    <meta name="twitter:image" content="https://www.vusitien.click/assets/philosophers/marcus-aurelius.jpg">
+    <meta name="twitter:image" content="https://www.vusitien.click/assets/philosophers/marcus-aurelius.jpg?v=2">
 
     <!-- Google tag (gtag.js) - Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-S9D1Q8DP1L"></script>
@@ -237,13 +241,17 @@
                         <span class="font-serif text-xl font-bold tracking-wider text-gold-500">Sophia Codex</span>
                     </a>
                 </div>
-                <div class="flex items-center space-x-4 sm:space-x-6">
-                    <a href="/" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-gold-500/20 hover:bg-gold-500/30 text-gold-400 border border-gold-500/30 transition-all">
+                <div class="flex items-center space-x-2 sm:space-x-4 shrink-0">
+                    <a href="/" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-gold-500/20 hover:bg-gold-500/30 text-gold-400 border border-gold-500/30 transition-all whitespace-nowrap">
                         <i class="fas fa-arrow-left"></i>
-                        <span>Về Khám Phá Sách</span>
+                        <span class="hidden sm:inline">Về Khám Phá Sách</span>
+                        <span class="sm:hidden">Trang Chủ</span>
                     </a>
-                    <a href="/account" class="hover:text-gold-500 transition-colors text-sm"><i class="fas fa-user-circle mr-1"></i> <span id="navUserName">Tài Khoản</span></a>
-                    <button id="logoutBtn" class="text-xs sm:text-sm border border-parchment-300 hover:bg-parchment-200 hover:text-forest-900 px-3 py-1 rounded transition-colors">Đăng xuất</button>
+                    <a id="navGuestLogin" href="/login?next=/thu-vien" class="hidden px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-amber-500 text-emerald-950 hover:bg-amber-400 transition-colors whitespace-nowrap">Đăng Nhập</a>
+                    <div id="navAuthControls" class="hidden flex items-center space-x-2 sm:space-x-4">
+                        <a href="/account" class="hover:text-gold-500 transition-colors text-xs sm:text-sm whitespace-nowrap"><i class="fas fa-user-circle mr-1"></i> <span id="navUserName">Tài Khoản</span></a>
+                        <button id="logoutBtn" class="text-xs sm:text-sm border border-parchment-300 hover:bg-parchment-200 hover:text-forest-900 px-2.5 sm:px-3 py-1 rounded transition-colors whitespace-nowrap">Đăng xuất</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -274,8 +282,8 @@
     <!-- Main Content -->
     <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
         <!-- Tabs Navigation -->
-        <div class="border-b border-parchment-300 mb-8">
-            <nav class="flex space-x-6 sm:space-x-8" aria-label="Tabs">
+        <div class="border-b border-parchment-300 mb-8 overflow-x-auto">
+            <nav class="flex space-x-5 sm:space-x-8 min-w-max" aria-label="Tabs">
                 <button onclick="switchTab('shelves')" class="tab-btn active whitespace-nowrap py-3 sm:py-4 px-1 border-b-2 border-transparent font-medium text-base sm:text-lg text-forest-700 hover:text-forest-900 hover:border-parchment-400 transition-colors" data-target="tab-shelves">
                     <i class="fas fa-layer-group mr-2"></i>Tủ Sách
                 </button>
@@ -378,14 +386,20 @@
             ...(token ? { 'Authorization': `Bearer ${token}` } : {})
         };
 
-        // Update nav user display
+        // Update nav user display & auth state
+        const isAuthenticated = Boolean(currentUser || token);
         const navUserName = document.getElementById('navUserName');
-        if (currentUser && navUserName) {
-            navUserName.textContent = currentUser.displayName || currentUser.name || 'Tài Khoản';
-        }
-
-        // Show guest notice if not logged in
-        if (!currentUser && !token) {
+        const navAuthControls = document.getElementById('navAuthControls');
+        const navGuestLogin = document.getElementById('navGuestLogin');
+        if (isAuthenticated) {
+            navAuthControls?.classList.remove('hidden');
+            navGuestLogin?.classList.add('hidden');
+            if (currentUser && navUserName) {
+                navUserName.textContent = currentUser.displayName || currentUser.name || 'Tài Khoản';
+            }
+        } else {
+            navAuthControls?.classList.add('hidden');
+            navGuestLogin?.classList.remove('hidden');
             document.getElementById('guestModeBanner')?.classList.remove('hidden');
         }
 
@@ -444,7 +458,7 @@
                 title: 'Suy Tưởng (Meditations)',
                 author: 'Marcus Aurelius',
                 school: 'Chủ nghĩa Khắc Kỷ',
-                coverUrl: 'assets/covers/suy-tuong.svg',
+                coverUrl: '/assets/covers/suy-tuong.svg',
                 progressPct: 65,
                 status: 'reading',
                 isFavorite: true,
@@ -455,7 +469,7 @@
                 title: 'Đạo Đức Kinh',
                 author: 'Lão Tử',
                 school: 'Triết học Phương Đông',
-                coverUrl: 'assets/covers/dao-duc-kinh.svg',
+                coverUrl: '/assets/covers/dao-duc-kinh.svg',
                 progressPct: 100,
                 status: 'completed',
                 isFavorite: true,
@@ -466,7 +480,7 @@
                 title: 'Zarathustra Đã Nói Như Thế',
                 author: 'Friedrich Nietzsche',
                 school: 'Chủ nghĩa Hiện sinh',
-                coverUrl: 'assets/covers/zarathustra.svg',
+                coverUrl: '/assets/covers/zarathustra.svg',
                 progressPct: 25,
                 status: 'reading',
                 isFavorite: false,
@@ -477,7 +491,7 @@
                 title: 'Cộng Hòa (The Republic)',
                 author: 'Plato & Socrates',
                 school: 'Hy Lạp & La Mã Cổ Đại',
-                coverUrl: 'assets/covers/cong-hoa.svg',
+                coverUrl: '/assets/covers/cong-hoa.svg',
                 progressPct: 10,
                 status: 'wantToRead',
                 isFavorite: false,
@@ -488,7 +502,7 @@
                 title: 'Bàn Về Tự Do (On Liberty)',
                 author: 'John Stuart Mill',
                 school: 'Thời kỳ Khai Sáng',
-                coverUrl: 'assets/covers/ban-ve-tu-do.svg',
+                coverUrl: '/assets/covers/ban-ve-tu-do.svg',
                 progressPct: 0,
                 status: 'wantToRead',
                 isFavorite: false,
@@ -545,7 +559,7 @@
         // 1. Load Bookshelf
         async function loadBookshelf() {
             try {
-                if (window.location.protocol.startsWith('http')) {
+                if (isAuthenticated && window.location.protocol.startsWith('http')) {
                     const res = await fetch('/api/v1/reader/bookshelf', { headers: apiHeaders });
                     if (res.ok) {
                         const data = await res.json();
@@ -684,7 +698,7 @@
         // 2. Load Highlights
         async function loadHighlights() {
             try {
-                if (window.location.protocol.startsWith('http')) {
+                if (isAuthenticated && window.location.protocol.startsWith('http')) {
                     const res = await fetch('/api/v1/reader/highlights', { headers: apiHeaders });
                     if (res.ok) {
                         const data = await res.json();

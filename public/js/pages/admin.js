@@ -1881,7 +1881,7 @@ function renderAdminQuoteCanvas() {
   ctx.fillStyle = watermarkColor;
   if ('letterSpacing' in ctx) ctx.letterSpacing = "0px";
   const footerY = height - margin - 32;
-  ctx.fillText("📖 Sophia Codex • Triết Học Toàn Văn & Chiêm Nghiệm Sống • sophiacodex.vn", width / 2, footerY);
+  ctx.fillText("📖 Sophia Codex • Triết Học Toàn Văn & Chiêm Nghiệm Sống • vusitien.click", width / 2, footerY);
 
   // Render to preview image
   const previewImg = document.getElementById('admin-quote-preview-image');
@@ -1992,7 +1992,7 @@ async function downloadAdminQuotePNG() {
 }
 
 function copyAdminQuoteToClipboard() {
-  const shareText = `"${adminCardQuoteText}"\n— ${adminCardAuthor} (${adminCardBook})\n\nĐọc sách triết học toàn văn tại: https://sophiacodex.vn #SophiaCodex #TrietHoc #ChiaSeTriThuc`;
+  const shareText = `"${adminCardQuoteText}"\n— ${adminCardAuthor} (${adminCardBook})\n\nĐọc sách triết học toàn văn tại: https://www.vusitien.click #SophiaCodex #TrietHoc #ChiaSeTriThuc`;
   navigator.clipboard.writeText(shareText).then(() => {
     showToast('📋 Đã sao chép trích dẫn & hashtag Facebook!');
   });

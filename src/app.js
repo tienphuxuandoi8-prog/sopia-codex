@@ -214,11 +214,11 @@ app.get('/admin.html', requireAdminSession, (req, res) => {
 // --- 8. Clean URL Routing, SSR SEO Metadata & Real HTTP 404 ---
 const CANONICAL_BASE = 'https://www.vusitien.click';
 const BOOK_IMAGE_MAP = {
-  'dao-duc-kinh': `${CANONICAL_BASE}/assets/philosophers/lao-tzu.jpg`,
-  'suy-tuong': `${CANONICAL_BASE}/assets/philosophers/marcus-aurelius.jpg`,
-  'cong-hoa': `${CANONICAL_BASE}/assets/philosophers/socrates-plato.jpg`,
-  'zarathustra': `${CANONICAL_BASE}/assets/philosophers/nietzsche.jpg`,
-  'ban-ve-tu-do': `${CANONICAL_BASE}/assets/philosophers/john-stuart-mill.jpg`,
+  'dao-duc-kinh': `${CANONICAL_BASE}/assets/philosophers/lao-tzu.jpg?v=2`,
+  'suy-tuong': `${CANONICAL_BASE}/assets/philosophers/marcus-aurelius.jpg?v=2`,
+  'cong-hoa': `${CANONICAL_BASE}/assets/philosophers/socrates-plato.jpg?v=2`,
+  'zarathustra': `${CANONICAL_BASE}/assets/philosophers/nietzsche.jpg?v=2`,
+  'ban-ve-tu-do': `${CANONICAL_BASE}/assets/philosophers/john-stuart-mill.jpg?v=2`,
 };
 const BOOK_WIKIDATA_MAP = {
   'dao-duc-kinh': 'https://www.wikidata.org/wiki/Q129772',
@@ -228,11 +228,11 @@ const BOOK_WIKIDATA_MAP = {
   'ban-ve-tu-do': 'https://www.wikidata.org/wiki/Q1053913',
 };
 const PHILOSOPHER_IMAGE_MAP = {
-  'marcus-aurelius': `${CANONICAL_BASE}/assets/philosophers/marcus-aurelius.jpg`,
-  'socrates': `${CANONICAL_BASE}/assets/philosophers/socrates-plato.jpg`,
-  'lao-tzu': `${CANONICAL_BASE}/assets/philosophers/lao-tzu.jpg`,
-  'nietzsche': `${CANONICAL_BASE}/assets/philosophers/nietzsche.jpg`,
-  'john-stuart-mill': `${CANONICAL_BASE}/assets/philosophers/john-stuart-mill.jpg`,
+  'marcus-aurelius': `${CANONICAL_BASE}/assets/philosophers/marcus-aurelius.jpg?v=2`,
+  'socrates': `${CANONICAL_BASE}/assets/philosophers/socrates-plato.jpg?v=2`,
+  'lao-tzu': `${CANONICAL_BASE}/assets/philosophers/lao-tzu.jpg?v=2`,
+  'nietzsche': `${CANONICAL_BASE}/assets/philosophers/nietzsche.jpg?v=2`,
+  'john-stuart-mill': `${CANONICAL_BASE}/assets/philosophers/john-stuart-mill.jpg?v=2`,
 };
 const PHILOSOPHER_WIKIDATA_MAP = {
   'marcus-aurelius': ['https://www.wikidata.org/wiki/Q1430', 'https://vi.wikipedia.org/wiki/Marcus_Aurelius'],
@@ -266,7 +266,7 @@ function renderIndexWithSeo(res, { title, description, canonicalUrl, ogImage, sc
   const safeTitle = escapeAttr(title);
   const safeDesc = escapeAttr(description);
   const safeUrl = escapeAttr(canonicalUrl);
-  const safeImg = escapeAttr(ogImage || `${CANONICAL_BASE}/assets/philosophers/marcus-aurelius.jpg`);
+  const safeImg = escapeAttr(ogImage || `${CANONICAL_BASE}/assets/philosophers/marcus-aurelius.jpg?v=2`);
 
   html = html
     .replace(/<title>[\s\S]*?<\/title>/i, `<title>${safeTitle}</title>`)
@@ -342,7 +342,7 @@ app.get('/kinh-dien/:bookId', (req, res) => {
     }
 
     const canonicalUrl = `${CANONICAL_BASE}/kinh-dien/${encodeURIComponent(book.id)}`;
-    const ogImage = BOOK_IMAGE_MAP[book.id] || `${CANONICAL_BASE}/assets/philosophers/marcus-aurelius.jpg`;
+    const ogImage = BOOK_IMAGE_MAP[book.id] || `${CANONICAL_BASE}/assets/philosophers/marcus-aurelius.jpg?v=2`;
     const title = `${book.title} — ${book.author} | Bản Dịch Toàn Văn | Sophia Codex`;
     const description = (book.summary || book.tagline || `Đọc trọn bộ tác phẩm ${book.title} của ${book.author} kèm âm thanh thiền định và đối thoại Socrates AI tại Sophia Codex.`).slice(0, 160);
     const schemaObj = {
@@ -396,7 +396,7 @@ app.get('/triet-gia/:philosopherId', (req, res) => {
     }
 
     const canonicalUrl = `${CANONICAL_BASE}/triet-gia/${encodeURIComponent(phil.id)}`;
-    const ogImage = PHILOSOPHER_IMAGE_MAP[phil.id] || `${CANONICAL_BASE}/assets/philosophers/marcus-aurelius.jpg`;
+    const ogImage = PHILOSOPHER_IMAGE_MAP[phil.id] || `${CANONICAL_BASE}/assets/philosophers/marcus-aurelius.jpg?v=2`;
     const title = `${phil.name} — ${phil.title || 'Triết Gia Kinh Điển'} | Sophia Codex`;
     const description = (phil.bio || `Khám phá cuộc đời, tư tưởng và tác phẩm kinh điển của ${phil.name} tại Thư viện Triết học Sophia Codex.`).slice(0, 160);
     const schemaObj = {

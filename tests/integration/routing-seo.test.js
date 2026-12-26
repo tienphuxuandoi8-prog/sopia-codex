@@ -145,17 +145,40 @@ describe('Routing, SSR SEO Metadata, Security & Anti-Regression Tests', () => {
     expect(hubRes.text).toContain('Bàn Về Tự Do (On Liberty)');
   });
 
-  it('GET /blog renders SSR Pagination (page 1 -> rel=next, page 2 -> rel=prev) when exceeding 24 posts', async () => {
+  it('GET /blog renders SSR Pagination (page 1 -> rel=next, page 2 -> rel=prev) and dynamic canonical', async () => {
     const p1 = await request(app).get('/blog');
     expect(p1.status).toBe(200);
+    expect(p1.text).toContain('<link rel="canonical" href="https://www.vusitien.click/blog">');
     expect(p1.text).toContain('aria-label="Phân trang Blog"');
     expect(p1.text).toContain('href="/blog?page=2"');
-    expect(p1.text).toContain('rel="next"');
+    expect(p1.text).toContain('<link rel="next" href="https://www.vusitien.click/blog?page=2">');
 
     const p2 = await request(app).get('/blog?page=2');
     expect(p2.status).toBe(200);
+    expect(p2.text).toContain('<link rel="canonical" href="https://www.vusitien.click/blog?page=2">');
+    expect(p2.text).toContain('<link rel="prev" href="https://www.vusitien.click/blog">');
     expect(p2.text).toContain('aria-current="page"');
     expect(p2.text).toContain('rel="prev"');
     expect(p2.text).toContain('href="/blog"');
+  });
+
+  it('GET /blog/cong-ly-la-gi-theo-plato-trong-cong-hoa parses nested bold/italic, ordered lists, ISO date and strips duplicate boxes', async () => {
+    const res = await request(app).get('/blog/cong-ly-la-gi-theo-plato-trong-cong-hoa');
+    expect(res.status).toBe(200);
+    expect(res.text).toMatch(/<meta property="article:published_time" content="\d{4}-\d{2}-\d{2}T/);
+    expect(res.text).toContain('<strong>Công lý theo Plato (<em>Dikaiosyne</em>)</strong>');
+    expect(res.text).not.toContain('Epithymia*');
+    expect(res.text).toContain('<ol>');
+    expect(res.text).not.toContain('font-family: \'"Playfair Display"\'');
+    const takeawayMatches = res.text.match(/Điểm cốt lõi/g) || [];
+    expect(takeawayMatches.length).toBe(1);
+    const citationBoxMatches = res.text.match(/Trích Dẫn Học Thuật \(Academic Citation\)/g) || [];
+    expect(citationBoxMatches.length).toBe(1);
+  });
+
+  it('GET /blog/:nonexistent returns real HTTP 404 with X-Robots-Tag noindex', async () => {
+    const res = await request(app).get('/blog/bai-viet-khong-ton-tai-xyz');
+    expect(res.status).toBe(404);
+    expect(res.headers['x-robots-tag']).toContain('noindex');
   });
 });

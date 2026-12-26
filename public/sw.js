@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sophia-codex-v2-static';
+const CACHE_NAME = 'sophia-codex-v3-static';
 const PRECACHE_ASSETS = [
   '/',
   '/css/app.css',
@@ -31,38 +31,53 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const request = event.request;
+  if (request.method !== 'GET') {
+    return;
+  }
+
   const url = new URL(request.url);
-
-  // Never cache requests with Authorization header
-  if (request.headers.has('Authorization')) {
+  if (url.origin !== self.location.origin) {
     return;
   }
 
-  // API requests: ALWAYS bypass cache (network-only)
-  if (url.pathname.includes('/api/')) {
-    event.respondWith(fetch(request));
+  // Never intercept authenticated or API requests
+  if (request.headers.has('Authorization') || url.pathname.includes('/api/')) {
     return;
   }
 
-  // HTML Navigation: Network-first with cache fallback
-  if (request.mode === 'navigate' || request.headers.get('accept').includes('text/html')) {
+  const accept = request.headers.get('accept') || '';
+  const isHtmlNav = request.mode === 'navigate' || accept.includes('text/html');
+  const isCodeAsset = url.pathname.startsWith('/css/') || url.pathname.startsWith('/js/');
+
+  // HTML, CSS, and JS: Network-first with cache update & offline fallback
+  if (isHtmlNav || isCodeAsset) {
     event.respondWith(
-      fetch(request).catch(() => {
-        return caches.match(request).then((cachedResponse) => {
-          if (cachedResponse) return cachedResponse;
-        });
-      })
+      fetch(request)
+        .then((response) => {
+          if (response && response.ok && response.type === 'basic') {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match(request))
     );
     return;
   }
 
-  // Static assets (images, fonts, scripts): Cache-first with network fallback
+  // Static immutable media/icons under /assets/: Cache-first with network fallback
   event.respondWith(
     caches.match(request).then((cachedResponse) => {
       if (cachedResponse) {
         return cachedResponse;
       }
-      return fetch(request);
+      return fetch(request).then((response) => {
+        if (response && response.ok && response.type === 'basic' && url.pathname.startsWith('/assets/')) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+        }
+        return response;
+      });
     })
   );
 });

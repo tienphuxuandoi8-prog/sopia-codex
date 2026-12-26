@@ -189,7 +189,7 @@ const Auth = (() => {
     _user = null;
     _permissions = [];
     _isPremium = false;
-    window.location.href = 'index.html';
+    window.location.href = '/';
   }
 
   return {
@@ -213,32 +213,7 @@ const Auth = (() => {
 const AuthStore = (() => {
   const DB_KEY = 'sophia_accounts_db';
 
-  const SEED_ACCOUNTS = [
-    {
-      id: 'usr_seed_admin',
-      email: 'admin@sophiacodex.vn',
-      passwordHash: '8430bd3e52374280cfacef6bc53c63c78d6f605b98bb4cd5cce8b41315d857ee', // Admin@Sophia2026!
-      displayName: 'Quản Trị Viên',
-      isSuperAdmin: true,
-      permissions: ['*'],
-      roles: ['admin'],
-      level: 5,
-      xp: 9999,
-      createdAt: '2026-10-09T00:00:00.000Z'
-    },
-    {
-      id: 'usr_demo_reader',
-      email: 'docgia@sophiacodex.vn',
-      passwordHash: '86faec2ad09e51f68e06bf29ca048dcbb12265cbda2587b6e135213f3dbe588a', // Docgia@Sophia2026!
-      displayName: 'Độc Giả Triết Học',
-      isSuperAdmin: false,
-      permissions: ['reader.read'],
-      roles: ['member'],
-      level: 1,
-      xp: 150,
-      createdAt: '2026-10-09T00:00:00.000Z'
-    }
-  ];
+  const SEED_ACCOUNTS = [];
 
   async function hashPassword(str) {
     if (typeof window !== 'undefined' && window.crypto && window.crypto.subtle) {

@@ -159,10 +159,15 @@ class AudioEngine {
       this.chapterTitleEl.textContent = `${this.currentChapter.number}: ${this.currentChapter.title}`;
     }
     
-    // Nạp source âm thanh phòng thu nếu có
-    const audioSrc = book?.studioAudioUrl || book?.studio_audio_url;
-    if (audioSrc) {
+    // Nạp source âm thanh phòng thu nếu có (tránh URL chết gây 404)
+    const audioSrc = (book?.studioAudioUrl || book?.studio_audio_url || '').trim();
+    if (audioSrc && !audioSrc.includes('cdn.freesound.org')) {
       this.studioAudio.src = audioSrc;
+    } else {
+      this.studioAudio.removeAttribute('src');
+      if (this.playbackMode === 'studio') {
+        this.playbackMode = 'tts';
+      }
     }
 
     if (window.bgmEngine && book) {
@@ -205,7 +210,7 @@ class AudioEngine {
       window.bgmEngine.play(this.currentBook ? this.currentBook.id : 'suy-tuong');
     }
 
-    if (this.playbackMode === 'studio' && this.studioAudio.src) {
+    if (this.playbackMode === 'studio' && this.studioAudio.getAttribute('src')) {
       this.studioAudio.playbackRate = this.playbackRate;
       this.studioAudio.play().catch(() => {
         // Fallback sang TTS giọng trầm nếu file audio bị chặn

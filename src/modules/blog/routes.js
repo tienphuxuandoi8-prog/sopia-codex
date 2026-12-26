@@ -18,6 +18,24 @@ function escapeHtml(str) {
     .replace(/'/g, '&#039;');
 }
 
+function formatCoverUrl(rawUrl) {
+  const url = rawUrl || '/assets/blog/blog-default.jpg';
+  if (url.includes('/assets/philosophers/') && !url.includes('?')) {
+    return `${url}?v=2`;
+  }
+  return url;
+}
+
+function stripDuplicateTemplateBlocks(rawMd) {
+  if (!rawMd) return '';
+  let md = rawMd.replace(/\r\n/g, '\n');
+  // Strip leading Key Takeaways blockquote (template renders its own styled Key Takeaways box)
+  md = md.replace(/^\s*>\s*\*\*✦\s*Điểm cốt lõi\s*\(Key Takeaways\):?\*\*[ \t]*(?:\n>.*)*(?:\n+)?/i, '');
+  // Strip trailing horizontal rule + Academic Citation blockquote (template renders interactive citation box)
+  md = md.replace(/\n+(?:---\s*\n+)?\s*>\s*\*\*🔖\s*Trích Dẫn Học Thuật\s*\(Academic Citation\):?\*\*[ \t]*(?:\n>.*)*\s*$/i, '');
+  return md.trim();
+}
+
 function formatBrandTitle(rawTitle) {
   const cleaned = String(rawTitle || '')
     .trim()
@@ -65,12 +83,13 @@ router.get('/', (req, res) => {
       `;
     } else {
       cardsHtml = posts.map(post => {
-        const coverImg = post.cover_image || '/assets/blog/blog-default.jpg';
+        const coverImg = formatCoverUrl(post.cover_image);
+        const imgPosClass = coverImg.includes('/assets/philosophers/') ? 'object-cover object-top' : 'object-cover';
         const dateStr = new Date(post.created_at).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
         return `
           <article class="group bg-white dark:bg-emerald-950/40 rounded-2xl border border-stone-200 dark:border-emerald-800/60 overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col h-full">
             <a href="/blog/${escapeHtml(post.slug)}" class="block aspect-video overflow-hidden relative">
-              <img src="${escapeHtml(coverImg)}" alt="${escapeHtml(post.title)}" onerror="this.onerror=null; this.src='/assets/blog/blog-default.jpg';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+              <img src="${escapeHtml(coverImg)}" alt="${escapeHtml(post.title)}" onerror="this.onerror=null; this.src='/assets/blog/blog-default.jpg';" class="w-full h-full ${imgPosClass} group-hover:scale-105 transition-transform duration-500" loading="lazy">
               <span class="absolute top-3 left-3 px-2.5 py-1 text-[11px] font-semibold bg-emerald-950/80 backdrop-blur-md text-amber-300 rounded-full border border-amber-500/30">
                 ${escapeHtml(post.category)}
               </span>
@@ -102,15 +121,15 @@ router.get('/', (req, res) => {
     }
 
     let paginationHtml = '';
+    const buildPageUrl = (p) => {
+      const params = new URLSearchParams();
+      if (p > 1) params.set('page', String(p));
+      if (category && category !== 'ALL') params.set('category', category);
+      if (search) params.set('q', search);
+      const qs = params.toString();
+      return qs ? `/blog?${qs}` : '/blog';
+    };
     if (totalPages > 1) {
-      const buildPageUrl = (p) => {
-        const params = new URLSearchParams();
-        if (p > 1) params.set('page', String(p));
-        if (category && category !== 'ALL') params.set('category', category);
-        if (search) params.set('q', search);
-        const qs = params.toString();
-        return qs ? `/blog?${qs}` : '/blog';
-      };
       const pageLinks = [];
       for (let p = 1; p <= totalPages; p++) {
         const activeClass = p === currentPage
@@ -125,6 +144,32 @@ router.get('/', (req, res) => {
           ${currentPage < totalPages ? `<a href="${buildPageUrl(currentPage + 1)}" rel="next" class="px-4 py-2 rounded-xl border border-stone-200 dark:border-emerald-800 bg-white dark:bg-emerald-950/40 text-xs font-semibold text-stone-700 dark:text-stone-200 hover:border-amber-500 transition-colors">Trang sau &rarr;</a>` : ''}
         </nav>
       `;
+    }
+
+    // Dynamic canonical & rel="prev"/"next" for paginated /blog?page=N
+    const canonicalBase = 'https://www.vusitien.click';
+    const selfCanonical = `${canonicalBase}${buildPageUrl(currentPage)}`;
+    let paginationHeadLinks = '';
+    if (totalPages > 1) {
+      if (currentPage > 1) {
+        paginationHeadLinks += `\n  <link rel="prev" href="${canonicalBase}${buildPageUrl(currentPage - 1)}">`;
+      }
+      if (currentPage < totalPages) {
+        paginationHeadLinks += `\n  <link rel="next" href="${canonicalBase}${buildPageUrl(currentPage + 1)}">`;
+      }
+    }
+    if (currentPage > 1 && !search && (!category || category === 'ALL')) {
+      html = html.replace(
+        /<link\s+rel="canonical"\s+href="https:\/\/www\.vusitien\.click\/blog"\s*\/?>/i,
+        `<link rel="canonical" href="${escapeHtml(selfCanonical)}">`
+      );
+      html = html.replace(
+        /<meta\s+property="og:url"\s+content="https:\/\/www\.vusitien\.click\/blog"\s*\/?>/i,
+        `<meta property="og:url" content="${escapeHtml(selfCanonical)}">`
+      );
+    }
+    if (paginationHeadLinks) {
+      html = html.replace('</head>', `${paginationHeadLinks}\n</head>`);
     }
 
     html = html.replace('<!-- BLOG_CARDS_PLACEHOLDER -->', cardsHtml);
@@ -144,15 +189,16 @@ router.get('/:slug', (req, res) => {
     const slug = req.params.slug;
     const post = dbService.getBlogPostBySlug(slug);
 
-    if (!post || post.status === 'ARCHIVED') {
+    if (!post || post.status !== 'PUBLISHED') {
+      res.setHeader('X-Robots-Tag', 'noindex, nofollow');
       return res.status(404).sendFile(path.join(__dirname, '..', '..', '..', 'public', '404.html'));
     }
 
     // Tăng lượt xem
     dbService.incrementPostViews(post.id);
 
-    // Render Markdown nội dung sang HTML
-    const contentHtml = marked.parse(post.content || '');
+    // Render Markdown nội dung sang HTML (khử trùng block Key Takeaways & Citation đã có ở template)
+    const contentHtml = marked.parse(stripDuplicateTemplateBlocks(post.content || ''));
 
     // Tạo FAQ JSON-LD nếu có
     let faqList = [];
@@ -487,10 +533,13 @@ router.get('/:slug', (req, res) => {
             </a>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            ${related.map(r => `
+            ${related.map(r => {
+              const relCover = formatCoverUrl(r.cover_image);
+              const relImgPos = relCover.includes('/assets/philosophers/') ? 'object-cover object-top' : 'object-cover';
+              return `
               <article class="group bg-white dark:bg-emerald-950/40 rounded-xl border border-stone-200 dark:border-emerald-800/60 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
                 <a href="/blog/${escapeHtml(r.slug)}" class="block aspect-video overflow-hidden relative">
-                  <img src="${escapeHtml(r.cover_image || '/assets/blog/blog-default.jpg')}" alt="${escapeHtml(r.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.src='/assets/blog/blog-default.jpg';">
+                  <img src="${escapeHtml(relCover)}" alt="${escapeHtml(r.title)}" class="w-full h-full ${relImgPos} group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.src='/assets/blog/blog-default.jpg';">
                   <span class="absolute top-2 left-2 px-2 py-0.5 text-[10px] font-semibold bg-emerald-950/80 backdrop-blur-md text-amber-300 rounded-full border border-amber-500/30">
                     ${escapeHtml(r.category || 'Triết học')}
                   </span>
@@ -512,7 +561,8 @@ router.get('/:slug', (req, res) => {
                   </div>
                 </div>
               </article>
-            `).join('')}
+            `;
+            }).join('')}
           </div>
         </section>
         `;
@@ -542,6 +592,7 @@ router.get('/:slug', (req, res) => {
       .replace(/{{POST_TITLE}}/g, escapeHtml(post.title))
       .replace(/{{POST_SUMMARY}}/g, escapeHtml(post.summary || ''))
       .replace(/{{POST_AUTHOR}}/g, escapeHtml(post.author || 'Sophia Codex'))
+      .replace(/{{POST_DATE_ISO}}/g, publishDateIso)
       .replace(/{{POST_DATE}}/g, dateFormatted)
       .replace(/{{POST_READING_TIME}}/g, String(post.reading_time || 5))
       .replace(/{{POST_CATEGORY}}/g, escapeHtml(post.category || 'Triết học'))

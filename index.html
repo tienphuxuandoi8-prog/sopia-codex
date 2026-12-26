@@ -29,7 +29,7 @@
   <meta property="og:site_name" content="Sophia Codex">
   <meta property="og:title" content="Sophia Codex – Thư Viện Triết Học Số &amp; Sách Kinh Điển">
   <meta property="og:description" content="Thư viện triết học số tinh hoa với văn bản toàn văn, giọng đọc Audio Studio, nhạc nền thiền và trợ lý AI Socrates đồng hành chiêm nghiệm.">
-  <meta property="og:image" content="https://www.vusitien.click/assets/philosophers/marcus-aurelius.jpg">
+  <meta property="og:image" content="https://www.vusitien.click/assets/philosophers/marcus-aurelius.jpg?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="vi_VN">
@@ -38,7 +38,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Sophia Codex – Thư Viện Triết Học Số &amp; Sách Kinh Điển">
   <meta name="twitter:description" content="Đọc toàn văn kiệt tác triết học phương Đông &amp; Tây kết hợp hỏi đáp phản tư cùng hiền triết Socrates AI.">
-  <meta name="twitter:image" content="https://www.vusitien.click/assets/philosophers/marcus-aurelius.jpg">
+  <meta name="twitter:image" content="https://www.vusitien.click/assets/philosophers/marcus-aurelius.jpg?v=2">
 
   <!-- AI Engine & LLM Search Discovery (AEO / GEO Standard) -->
   <link rel="alternate" type="text/plain" href="https://www.vusitien.click/llms.txt" title="Sophia Codex AI Summary">
@@ -329,12 +329,12 @@
   <!-- Google Fonts: 6 Bộ Font Học Viện & Triết Học Toàn Cầu (Đầy đủ biến thể tiếng Việt) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
   
   <!-- Preload Critical LCP Asset -->
   <link rel="preload" as="image" href="/assets/covers/suy-tuong.svg" type="image/svg+xml" fetchpriority="high">
   <!-- Pre-compiled Static Tailwind CSS (High Performance) -->
-  <link rel="stylesheet" href="/css/tailwind.min.css">
+  <link rel="stylesheet" href="/css/app.css">
 
   <!-- PWA App Manifest & Theme Color -->
   <link rel="manifest" href="/manifest.json">
@@ -348,7 +348,7 @@
   <!-- Custom Styles -->
   <link rel="stylesheet" href="/css/style.css">
 </head>
-<body class="min-h-screen flex flex-col bg-[#F8F5EE] text-[#181E1A] selection:bg-amber-200 selection:text-emerald-950 font-ui">
+<body class="min-h-screen flex flex-col bg-[#F8F5EE] dark:bg-[#0A1610] text-[#181E1A] dark:text-stone-100 selection:bg-amber-200 selection:text-emerald-950 font-ui transition-colors">
 
   <!-- Reading Scroll Progress Bar -->
   <div id="reading-scroll-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-amber-500 via-amber-400 to-emerald-600 z-50 transition-all duration-150" style="width: 0%;"></div>
@@ -384,23 +384,23 @@
         </a>
       </div>
 
-      <!-- Quick Library Stats (Desktop) -->
-      <div class="hidden lg:flex items-center gap-4 text-xs text-stone-600 dark:text-stone-400 border-x border-stone-200 dark:border-emerald-900/60 px-4">
-        <div class="flex items-center gap-1.5 font-medium">
+      <!-- Quick Library Stats (Desktop XL+) -->
+      <div class="hidden xl:flex items-center gap-3 text-xs text-stone-600 dark:text-stone-400 border-x border-stone-200 dark:border-emerald-900/60 px-3 shrink-0">
+        <div class="flex items-center gap-1.5 font-medium whitespace-nowrap">
           <i data-lucide="library" class="w-4 h-4 text-amber-600"></i>
           <span id="stat-books-count">5 Tác Phẩm Toàn Văn</span>
         </div>
-        <div class="flex items-center gap-1.5 font-medium">
+        <div class="flex items-center gap-1.5 font-medium whitespace-nowrap">
           <i data-lucide="layers" class="w-4 h-4 text-emerald-700"></i>
           <span id="stat-chapters-count">124 Chương Kinh Điển</span>
         </div>
       </div>
 
       <!-- Live Search Bar Desktop -->
-      <div class="flex-1 max-w-sm hidden md:block">
+      <div class="flex-1 min-w-[200px] max-w-sm hidden md:block">
         <div class="relative">
           <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-          <input type="text" id="search-input" placeholder="Tìm tác phẩm, triết gia, hoặc trường phái... (/)" 
+          <input type="text" id="search-input" placeholder="Tìm tác phẩm, triết gia... (/)" 
                  class="w-full pl-10 pr-10 py-2 rounded-full text-xs md:text-sm bg-white/90 dark:bg-emerald-950/60 border border-stone-200 dark:border-emerald-800/60 focus:outline-none focus:ring-2 focus:ring-amber-500/50 shadow-inner">
           <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-stone-400 bg-stone-100 dark:bg-emerald-900 px-1.5 py-0.5 rounded border border-stone-200 dark:border-emerald-800 font-mono">/</span>
         </div>
@@ -444,7 +444,7 @@
         </a>
 
         <!-- Blog Link -->
-        <a href="/blog" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-full text-xs font-semibold bg-stone-200/80 dark:bg-emerald-900/60 hover:bg-stone-300 dark:hover:bg-emerald-900 text-stone-800 dark:text-stone-200 border border-stone-300/60 dark:border-emerald-800/60 transition-all whitespace-nowrap" title="Blog Minh Triết">
+        <a href="/blog" class="hidden sm:flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-full text-xs font-semibold bg-stone-200/80 dark:bg-emerald-900/60 hover:bg-stone-300 dark:hover:bg-emerald-900 text-stone-800 dark:text-stone-200 border border-stone-300/60 dark:border-emerald-800/60 transition-all whitespace-nowrap" title="Blog Minh Triết">
           <i data-lucide="newspaper" class="w-3.5 h-3.5 text-amber-700 dark:text-amber-400"></i>
           <span>Blog</span>
         </a>
@@ -966,7 +966,7 @@
               <div>
                 <div class="flex items-center gap-3 mb-3">
                   <div class="relative w-14 h-14 rounded-full p-1 border-2 border-amber-500/50 group-hover:border-amber-500 transition-all shadow-md overflow-hidden bg-stone-200 shrink-0">
-                    <img src="/assets/philosophers/marcus-aurelius.jpg" alt="Marcus Aurelius" class="w-full h-full object-cover rounded-full filter contrast-105" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=300&auto=format&fit=crop&q=80'">
+                    <img src="/assets/philosophers/marcus-aurelius.jpg?v=2" alt="Marcus Aurelius" class="w-full h-full object-cover object-top rounded-full filter contrast-105" onerror="this.onerror=null; this.src='/assets/philosophers/marcus-aurelius.jpg?v=2'">
                   </div>
                   <div>
                     <h5 class="font-display font-bold text-sm text-stone-900 dark:text-stone-100 group-hover:text-emerald-900 dark:group-hover:text-amber-300 transition-colors">Marcus Aurelius</h5>
@@ -985,7 +985,7 @@
               <div>
                 <div class="flex items-center gap-3 mb-3">
                   <div class="relative w-14 h-14 rounded-full p-1 border-2 border-amber-500/50 group-hover:border-amber-500 transition-all shadow-md overflow-hidden bg-stone-200 shrink-0">
-                    <img src="/assets/philosophers/socrates-plato.jpg" alt="Plato & Socrates" class="w-full h-full object-cover rounded-full filter contrast-105" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1544717305-2782549b5136?w=300&auto=format&fit=crop&q=80'">
+                    <img src="/assets/philosophers/socrates-plato.jpg?v=2" alt="Plato & Socrates" class="w-full h-full object-cover object-top rounded-full filter contrast-105" onerror="this.onerror=null; this.src='/assets/philosophers/socrates-plato.jpg?v=2'">
                   </div>
                   <div>
                     <h5 class="font-display font-bold text-sm text-stone-900 dark:text-stone-100 group-hover:text-emerald-900 dark:group-hover:text-amber-300 transition-colors">Plato & Socrates</h5>
@@ -1004,7 +1004,7 @@
               <div>
                 <div class="flex items-center gap-3 mb-3">
                   <div class="relative w-14 h-14 rounded-full p-1 border-2 border-amber-500/50 group-hover:border-amber-500 transition-all shadow-md overflow-hidden bg-stone-200 shrink-0">
-                    <img src="/assets/philosophers/lao-tzu.jpg" alt="Lão Tử" class="w-full h-full object-cover rounded-full filter contrast-105" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=300&auto=format&fit=crop&q=80'">
+                    <img src="/assets/philosophers/lao-tzu.jpg?v=2" alt="Lão Tử" class="w-full h-full object-cover object-top rounded-full filter contrast-105" onerror="this.onerror=null; this.src='/assets/philosophers/lao-tzu.jpg?v=2'">
                   </div>
                   <div>
                     <h5 class="font-display font-bold text-sm text-stone-900 dark:text-stone-100 group-hover:text-emerald-900 dark:group-hover:text-amber-300 transition-colors">Lão Tử</h5>
@@ -1023,7 +1023,7 @@
               <div>
                 <div class="flex items-center gap-3 mb-3">
                   <div class="relative w-14 h-14 rounded-full p-1 border-2 border-amber-500/50 group-hover:border-amber-500 transition-all shadow-md overflow-hidden bg-stone-200 shrink-0">
-                    <img src="/assets/philosophers/nietzsche.jpg" alt="Friedrich Nietzsche" class="w-full h-full object-cover rounded-full filter contrast-105" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=300&auto=format&fit=crop&q=80'">
+                    <img src="/assets/philosophers/nietzsche.jpg?v=2" alt="Friedrich Nietzsche" class="w-full h-full object-cover object-top rounded-full filter contrast-105" onerror="this.onerror=null; this.src='/assets/philosophers/nietzsche.jpg?v=2'">
                   </div>
                   <div>
                     <h5 class="font-display font-bold text-sm text-stone-900 dark:text-stone-100 group-hover:text-emerald-900 dark:group-hover:text-amber-300 transition-colors">Friedrich Nietzsche</h5>
@@ -1501,8 +1501,8 @@
           <span class="equalizer-bar"></span>
         </div>
 
-        <div class="min-w-0">
-          <h5 id="audio-book-title" class="font-display font-bold text-xs md:text-sm text-amber-300 truncate">
+        <div class="min-w-0 flex-1">
+          <h5 id="audio-book-title" class="font-display font-bold text-xs md:text-sm text-amber-300 truncate max-w-[200px] sm:max-w-[260px]">
             Suy Tưởng (Meditations)
           </h5>
           <p id="audio-chapter-title" class="text-[11px] text-stone-300 truncate">
@@ -1591,10 +1591,10 @@
       <div class="space-y-2 text-xs font-ui">
         <h3 class="font-display font-bold text-amber-300 uppercase tracking-wider text-sm">Trường Phái Triết Học</h3>
         <ul class="space-y-1 text-stone-300">
-          <li><a href="#school-stoicism" onclick="filterBooks('stoicism')" class="inline-block py-1.5 hover:text-amber-200">Chủ nghĩa Khắc Kỷ (Stoicism)</a></li>
-          <li><a href="#school-eastern" onclick="filterBooks('eastern')" class="inline-block py-1.5 hover:text-amber-200">Đạo Gia & Phương Đông</a></li>
-          <li><a href="#school-existentialism" onclick="filterBooks('existentialism')" class="inline-block py-1.5 hover:text-amber-200">Chủ nghĩa Hiện sinh</a></li>
-          <li><a href="#school-classical" onclick="filterBooks('classical')" class="inline-block py-1.5 hover:text-amber-200">Hy Lạp & La Mã Cổ Đại</a></li>
+          <li><a href="/#school-stoicism" onclick="event.preventDefault(); if(window.readerEngine) window.readerEngine.closeReader(); filterBooks('stoicism'); document.getElementById('books-grid')?.scrollIntoView({behavior:'smooth'});" class="inline-block py-1.5 hover:text-amber-200">Chủ nghĩa Khắc Kỷ (Stoicism)</a></li>
+          <li><a href="/#school-eastern" onclick="event.preventDefault(); if(window.readerEngine) window.readerEngine.closeReader(); filterBooks('eastern'); document.getElementById('books-grid')?.scrollIntoView({behavior:'smooth'});" class="inline-block py-1.5 hover:text-amber-200">Đạo Gia & Phương Đông</a></li>
+          <li><a href="/#school-existentialism" onclick="event.preventDefault(); if(window.readerEngine) window.readerEngine.closeReader(); filterBooks('existentialism'); document.getElementById('books-grid')?.scrollIntoView({behavior:'smooth'});" class="inline-block py-1.5 hover:text-amber-200">Chủ nghĩa Hiện sinh</a></li>
+          <li><a href="/#school-classical" onclick="event.preventDefault(); if(window.readerEngine) window.readerEngine.closeReader(); filterBooks('classical'); document.getElementById('books-grid')?.scrollIntoView({behavior:'smooth'});" class="inline-block py-1.5 hover:text-amber-200">Hy Lạp & La Mã Cổ Đại</a></li>
         </ul>
       </div>
 
@@ -2256,7 +2256,7 @@
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js').then(reg => {
+        navigator.serviceWorker.register('/sw.js').then(reg => {
           console.log('🏛️ Sophia Codex PWA Service Worker đã sẵn sàng:', reg.scope);
         }).catch(err => {
           console.warn('⚠️ Service Worker không thể đăng ký:', err);
@@ -2280,7 +2280,7 @@
           window.location.href = '/admin';
         } else if (!localUser) {
           sessionStorage.setItem('auth_redirect_msg', 'Vui lòng đăng nhập tài khoản Quản trị để truy cập trang này.');
-          window.location.href = 'login.html?next=/admin';
+          window.location.href = '/login?next=/admin';
         } else {
           if (typeof Toast !== 'undefined') {
             Toast.error('Khu vực này chỉ dành riêng cho Quản trị viên (Admin). Tài khoản Độc giả không có quyền truy cập.');
@@ -2289,7 +2289,7 @@
           }
         }
       } catch (e) {
-        window.location.href = 'login.html?next=/admin';
+        window.location.href = '/login?next=/admin';
       }
     }
   </script>
