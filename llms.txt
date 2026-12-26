@@ -43,6 +43,7 @@ Sophia Codex số hóa và lưu trữ toàn bộ văn bản gốc với cấu tr
    - Trọng tâm: Tự do tư tưởng, tự do ngôn luận, nguyên lý gây hại (Harm Principle).
 
 ## Các Bài Phân Tích Học Thuật Trụ Cột (Topic Clusters)
+- [Công Lý Là Gì Theo Plato? Giải Mã Khái Niệm Công Lý Từ Cá Nhân Đến Nhà Nước Trong Cộng Hòa](https://www.vusitien.click/blog/cong-ly-la-gi-theo-plato-trong-cong-hoa)
 - [Vĩnh Cửu Luân Hồi (Eternal Recurrence) Của Nietzsche: Phép Thử Cho Một Cuộc Đời Đáng Sống](https://www.vusitien.click/blog/vinh-cuu-luan-hoi-nietzsche-phep-thu-cuoc-doi-dang-song)
 - [Chuyên Chế Của Số Đông (Tyranny of the Majority): Cảnh Báo Của John Stuart Mill Trước Đám Đông Mạng](https://www.vusitien.click/blog/chuyen-che-cua-so-dong-john-stuart-mill-va-mang-xa-hoi)
 - [Thượng Thiện Nhược Thủy (Chương 8 Đạo Đức Kinh): Bảy Đức Tính Của Nước Trong Đời Sống](https://www.vusitien.click/blog/thuong-thien-nhuoc-thuy-dao-duc-kinh-chuong-8)
