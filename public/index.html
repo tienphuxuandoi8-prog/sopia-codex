@@ -334,7 +334,7 @@
   <!-- Preload Critical LCP Asset -->
   <link rel="preload" as="image" href="/assets/covers/suy-tuong.svg" type="image/svg+xml" fetchpriority="high">
   <!-- Pre-compiled Static Tailwind CSS (High Performance) -->
-  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/app.css?v=20261226">
 
   <!-- PWA App Manifest & Theme Color -->
   <link rel="manifest" href="/manifest.json">
@@ -346,7 +346,7 @@
   <script defer src="https://unpkg.com/lucide@latest"></script>
 
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/style.css?v=20261226">
 </head>
 <body class="min-h-screen flex flex-col bg-[#F8F5EE] dark:bg-[#0A1610] text-[#181E1A] dark:text-stone-100 selection:bg-amber-200 selection:text-emerald-950 font-ui transition-colors">
 
@@ -384,8 +384,8 @@
         </a>
       </div>
 
-      <!-- Quick Library Stats (Desktop XL+) -->
-      <div class="hidden xl:flex items-center gap-3 text-xs text-stone-600 dark:text-stone-400 border-x border-stone-200 dark:border-emerald-900/60 px-3 shrink-0">
+      <!-- Quick Library Stats (Desktop 2XL+) -->
+      <div class="hidden 2xl:flex items-center gap-3 text-xs text-stone-600 dark:text-stone-400 border-x border-stone-200 dark:border-emerald-900/60 px-3 shrink-0">
         <div class="flex items-center gap-1.5 font-medium whitespace-nowrap">
           <i data-lucide="library" class="w-4 h-4 text-amber-600"></i>
           <span id="stat-books-count">5 Tác Phẩm Toàn Văn</span>
@@ -1486,13 +1486,13 @@
 
   <!-- ==================== FLOATING AUDIO DOCK (Text-to-Speech & BGM Player) ==================== -->
   <div id="audio-player-dock" 
-       class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[95%] max-w-3xl bg-emerald-950/95 text-stone-100 backdrop-blur-md rounded-2xl p-3 md:p-4 shadow-2xl border border-amber-600/40 translate-y-full opacity-0 pointer-events-none transition-all duration-300 flex flex-col gap-2.5">
+       class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[95%] max-w-4xl bg-emerald-950/95 text-stone-100 backdrop-blur-md rounded-2xl p-3 md:p-4 shadow-2xl border border-amber-600/40 translate-y-full opacity-0 pointer-events-none transition-all duration-300 flex flex-col gap-2.5">
     
     <!-- Top Player Row -->
     <div class="flex flex-wrap items-center justify-between gap-3">
       
       <!-- Book & Chapter info -->
-      <div class="flex items-center gap-3 min-w-0 flex-1">
+      <div class="flex items-center gap-3 min-w-[190px] flex-1">
         <div id="audio-equalizer" class="flex items-end h-5 w-6 audio-paused shrink-0">
           <span class="equalizer-bar"></span>
           <span class="equalizer-bar"></span>
@@ -2239,18 +2239,18 @@
 
 
   <!-- Application Scripts (Deferred for Performance) -->
-  <script defer src="/js/core/api.js"></script>
-  <script defer src="/js/core/auth.js"></script>
-  <script defer src="/js/core/payment-config.js"></script>
-  <script defer src="/js/core/dom.js"></script>
-  <script defer src="/js/pages/data.js"></script>
-  <script defer src="/js/pages/bgm.js"></script>
-  <script defer src="/js/pages/audio.js"></script>
-  <script defer src="/js/pages/quote-card.js"></script>
-  <script defer src="/js/pages/ai-chat.js"></script>
-  <script defer src="/js/pages/reader.js"></script>
-  <script defer src="/js/pages/app.js"></script>
-  <script defer src="/js/seo-tracking.js"></script>
+  <script defer src="/js/core/api.js?v=20261226"></script>
+  <script defer src="/js/core/auth.js?v=20261226"></script>
+  <script defer src="/js/core/payment-config.js?v=20261226"></script>
+  <script defer src="/js/core/dom.js?v=20261226"></script>
+  <script defer src="/js/pages/data.js?v=20261226"></script>
+  <script defer src="/js/pages/bgm.js?v=20261226"></script>
+  <script defer src="/js/pages/audio.js?v=20261226"></script>
+  <script defer src="/js/pages/quote-card.js?v=20261226"></script>
+  <script defer src="/js/pages/ai-chat.js?v=20261226"></script>
+  <script defer src="/js/pages/reader.js?v=20261226"></script>
+  <script defer src="/js/pages/app.js?v=20261226"></script>
+  <script defer src="/js/seo-tracking.js?v=20261226"></script>
 
   <!-- PWA Service Worker Registration -->
   <script>
