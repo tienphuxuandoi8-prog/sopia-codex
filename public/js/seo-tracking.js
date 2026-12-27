@@ -239,7 +239,9 @@
       const url = new URL(link.href, window.location.origin);
       trackEvent('socrates_cta_clicked', {
         book_id: url.searchParams.get('book') || 'suy-tuong',
-        source_slug: window.location.pathname
+        source_slug: window.location.pathname,
+        cta_position: (link.dataset && link.dataset.ctaPosition) || 'inline',
+        transport_type: 'beacon'
       });
     } catch (err) {}
   });
